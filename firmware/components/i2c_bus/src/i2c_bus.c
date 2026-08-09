@@ -175,6 +175,7 @@ void i2c_bus_scan(i2c_bus_handle_t handle)
 
     i2c_bus_t *bus = (i2c_bus_t *)handle;
     int count = 0;
+    // I2C chuẩn -> 7bit address -> quét từ 0x00 -> 0x7F
     for (uint8_t addr = 0x01; addr < 0x7F; addr++)
     {
         i2c_cmd_handle_t cmd = i2c_cmd_link_create();

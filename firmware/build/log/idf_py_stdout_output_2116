@@ -1,0 +1,59 @@
+[1/5] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Asus ROG\Desktop\WearableMonitorDevice\firmware\build\esp-idf\esptool_py" && C:\ESP_IDF\Env\python_env\idf5.4_py3.11_env\Scripts\python.exe C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/partition_table/check_sizes.py --offset 0x8000 partition --type app "C:/Users/Asus ROG/Desktop/WearableMonitorDevice/firmware/build/partition_table/partition-table.bin" "C:/Users/Asus ROG/Desktop/WearableMonitorDevice/firmware/build/WearableMonitorDevice.bin""
+WearableMonitorDevice.bin binary size 0x7d8a0 bytes. Smallest app partition is 0x100000 bytes. 0x82760 bytes (51%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Asus ROG\Desktop\WearableMonitorDevice\firmware\build\bootloader\esp-idf\esptool_py" && C:\ESP_IDF\Env\python_env\idf5.4_py3.11_env\Scripts\python.exe C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 "C:/Users/Asus ROG/Desktop/WearableMonitorDevice/firmware/build/bootloader/bootloader.bin""
+Bootloader binary size 0x6570 bytes. 0xa90 bytes (9%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\ESP_IDF\Env\frameworks\esp-idf-v5.4.3\components\esptool_py && C:\ESP_IDF\Env\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3 -D SERIAL_TOOL=C:/ESP_IDF/Env/python_env/idf5.4_py3.11_env/Scripts/python.exe;;C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/esptool_py/esptool/esptool.py;--chip;esp32 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D "WORKING_DIRECTORY=C:/Users/Asus ROG/Desktop/WearableMonitorDevice/firmware/build" -P C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/esptool_py/run_serial_tool.cmake"
+esptool.py --chip esp32 -p COM3 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 4MB 0x1000 bootloader/bootloader.bin 0x10000 WearableMonitorDevice.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.10.0
+Serial port COM3
+Connecting......
+Chip is ESP32-D0WD-V3 (revision v3.1)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: 30:76:f5:93:63:a0
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00001000 to 0x00007fff...
+Flash will be erased from 0x00010000 to 0x0008dfff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 25968 bytes to 16377...
+Writing at 0x00001000... (100 %)
+Wrote 25968 bytes (16377 compressed) at 0x00001000 in 0.9 seconds (effective 239.4 kbit/s)...
+Hash of data verified.
+Compressed 514208 bytes to 299649...
+Writing at 0x00010000... (5 %)
+Writing at 0x0001c2e0... (10 %)
+Writing at 0x00025369... (15 %)
+Writing at 0x0002b2e2... (21 %)
+Writing at 0x0003138d... (26 %)
+Writing at 0x00037000... (31 %)
+Writing at 0x0003d29b... (36 %)
+Writing at 0x00042bbf... (42 %)
+Writing at 0x00048b14... (47 %)
+Writing at 0x0004efd3... (52 %)
+Writing at 0x00054ae0... (57 %)
+Writing at 0x0005a9e4... (63 %)
+Writing at 0x00060aac... (68 %)
+Writing at 0x00066cc9... (73 %)
+Writing at 0x0006edfa... (78 %)
+Writing at 0x0007682d... (84 %)
+Writing at 0x0007c8a9... (89 %)
+Writing at 0x00085268... (94 %)
+Writing at 0x0008bade... (100 %)
+Wrote 514208 bytes (299649 compressed) at 0x00010000 in 7.0 seconds (effective 590.0 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 103...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.0 seconds (effective 519.7 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
