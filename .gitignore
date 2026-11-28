@@ -1,0 +1,50 @@
+# ==============================================================================
+# KxWatch Thesis Repository - .gitignore
+# ==============================================================================
+
+# --- ESP-IDF Firmware ---
+firmware/build/
+firmware/managed_components/
+firmware/sdkconfig.old
+firmware/.cache/
+
+# --- Datasets (keep README.md only) ---
+datasets/*
+!datasets/README.md
+
+# --- Flutter Mobile App ---
+monitor_app/build/
+monitor_app/.dart_tool/
+monitor_app/.flutter-plugins-dependencies
+
+# --- Python / ML / Sleep Engine / Backend ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- Raw Binary Logs & Trained Model Artifacts ---
+*.kxb
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.onnx
+*.h5
+
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
