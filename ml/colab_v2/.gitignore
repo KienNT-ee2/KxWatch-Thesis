@@ -1,0 +1,35 @@
+# Python / Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Đóng gói zip tạm (không đẩy lên GitHub khi đã quản lý bằng Git)
+*.zip
+
+# Dữ liệu thô & trung gian nặng (lưu trên Google Drive 5TB: 02_data_raw/ & 03_data_processed/)
+data/motion/*
+data/heart_rate/*
+data/labels/*
+data/steps/*
+data/circadian_predictions/*
+data/mesa/*
+data/dreamt/*
+!data/**/.gitkeep
+
+outputs/cropped/*
+outputs/figures/*
+outputs/tables/*
+outputs/features_dreamt/*
+!outputs/**/.gitkeep
+
+# Lưu ý: outputs/features/ (155 file Apple Watch ~1.24 MB) rất nhẹ.
+# Nếu muốn quản lý features trên Google Drive thay vì Git, bỏ comment 2 dòng dưới:
+# outputs/features/*
+# !outputs/features/.gitkeep
+
+# Biến môi trường & secrets
+.env
+*.pem
+*.key
