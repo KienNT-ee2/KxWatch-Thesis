@@ -46,9 +46,9 @@ MyDrive/sleep_research/
 
 ## 3. Quy trình làm việc hằng ngày (cực gọn)
 
-1. **Đưa `colab_v2/` vào repo `KxWatch-Thesis`** (ví dụ đặt ở `KxWatch-Thesis/colab_v2/` — đã có sẵn `.gitignore` chặn file nặng và `.zip`) rồi `git push`.
+1. **Đưa `colab_v2/` vào repo `KxWatch-Thesis`** (đặt tại `KxWatch-Thesis/ml/colab_v2/` — đã có sẵn `.gitignore` chặn file nặng và `.zip`) rồi `git push`.
 2. **Mở notebook trực tiếp từ GitHub trên Google Colab**:
-   - Truy cập `https://colab.research.google.com/github/KienNT-ee2/KxWatch-Thesis/blob/main/colab_v2/run_on_colab.ipynb` (nếu repo Public) hoặc tải `run_on_colab.ipynb` mở trên Colab.
+   - Truy cập `https://colab.research.google.com/github/KienNT-ee2/KxWatch-Thesis/blob/main/ml/colab_v2/run_on_colab.ipynb` (nếu repo Public) hoặc mở tab GitHub / Upload trên Colab.
    - Nếu repo là **Private**: bật `IS_PRIVATE_REPO = True` ở Cell 2 và thêm GitHub Personal Access Token vào mục **Secrets** (biểu tượng hình chìa khóa bên trái Colab) với tên `GITHUB_TOKEN` (tuyệt đối không dán token trực tiếp vào code!).
 3. **Vòng lặp phát triển:**
    - Đọc & sửa code trên máy bằng IDE → chạy test local → `git commit && git push`.
