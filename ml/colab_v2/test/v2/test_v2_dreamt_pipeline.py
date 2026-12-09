@@ -11,6 +11,7 @@ from source.analysis.classification.classifier_summary_builder import (
     ThreeClassClassifierSummaryBuilder,
 )
 from source.analysis.performance.sleep_metrics_summarizer import SleepMetricsSummarizer
+from source.analysis.setup.feature_set_service import FeatureSetService
 from source.analysis.setup.feature_type import FeatureType
 from source.constants import Constants
 from source.dreamt.dreamt_data_service import DreamtDataService
@@ -73,6 +74,27 @@ def _write_synthetic_dreamt_csv(csv_path: Path, n_valid_epochs: int = 30, raw_e4
 
 
 class TestV2DreamtPipeline(TestCase):
+
+    def test_kxwatch_dreamt_feature_sets_and_eda_toggle(self):
+        kxwatch_set = [
+            FeatureType.count,
+            FeatureType.heart_rate,
+            FeatureType.cosine,
+            FeatureType.hrv,
+            FeatureType.temperature,
+        ]
+        all_sets = utils.get_dreamt_feature_sets(include_multimodal=True, include_eda=True)
+        self.assertEqual(len(all_sets), 7)
+        self.assertIn(kxwatch_set, all_sets)
+        self.assertTrue(any(FeatureType.eda in fs for fs in all_sets))
+
+        no_eda_sets = utils.get_dreamt_feature_sets(include_multimodal=True, include_eda=False)
+        self.assertEqual(len(no_eda_sets), 6)
+        self.assertIn(kxwatch_set, no_eda_sets)
+        self.assertFalse(any(FeatureType.eda in fs for fs in no_eda_sets))
+
+        self.assertIn('KxWatch', FeatureSetService.get_label(kxwatch_set))
+        self.assertEqual(FeatureSetService.get_color(kxwatch_set), '#ff6f00')
 
     def test_acc_unit_auto_normalization(self):
         n = 100

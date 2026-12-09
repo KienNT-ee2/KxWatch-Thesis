@@ -162,11 +162,14 @@ def get_base_feature_sets() -> list[list[FeatureType]]:
     ]
 
 
-def get_dreamt_feature_sets(include_multimodal: bool = True) -> list[list[FeatureType]]:
+def get_dreamt_feature_sets(include_multimodal: bool = True, include_eda: bool = True) -> list[list[FeatureType]]:
     """
     Các bộ đặc trưng cho bộ dữ liệu DREAMT:
     - 4 bộ tương thích trực tiếp với Apple Watch (dùng cho đối chiếu / cross-dataset).
-    - 2 bộ mở rộng đa cảm biến (HRV từ IBI/BVP, EDA, Temperature).
+    - Bộ mở rộng HRV (`Motion, HR, Cosine, HRV`).
+    - Bộ tương đương phần cứng KxWatch (`LIS2DW12` + `MAX30102` + `TMP117`, không có `EDA`):
+      `Motion, HR, Cosine, HRV, Temp`.
+    - Bộ đầy đủ Empatica E4 (`+ EDA`) nếu `include_eda=True` để đối chiếu trực tiếp có/không EDA.
     """
     sets = get_base_feature_sets()
     if include_multimodal:
@@ -177,10 +180,18 @@ def get_dreamt_feature_sets(include_multimodal: bool = True) -> list[list[Featur
                 FeatureType.heart_rate,
                 FeatureType.cosine,
                 FeatureType.hrv,
-                FeatureType.eda,
                 FeatureType.temperature,
             ],
         ])
+        if include_eda:
+            sets.append([
+                FeatureType.count,
+                FeatureType.heart_rate,
+                FeatureType.cosine,
+                FeatureType.hrv,
+                FeatureType.eda,
+                FeatureType.temperature,
+            ])
     return sets
 
 

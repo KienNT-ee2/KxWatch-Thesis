@@ -16,9 +16,16 @@ class FeatureSetService:
             FeatureType.heart_rate,
             FeatureType.cosine,
             FeatureType.hrv,
+            FeatureType.temperature,
+        }): 'KxWatch (Motion, HR, Cos, HRV, Temp)',
+        frozenset({
+            FeatureType.count,
+            FeatureType.heart_rate,
+            FeatureType.cosine,
+            FeatureType.hrv,
             FeatureType.eda,
             FeatureType.temperature,
-        }): 'Multimodal (All DREAMT)',
+        }): 'Multimodal (All DREAMT + EDA)',
     }
 
     _COLORS = {
@@ -29,6 +36,13 @@ class FeatureSetService:
         frozenset({FeatureType.count, FeatureType.heart_rate, FeatureType.cosine}): '#580f41',  # plum
         frozenset({FeatureType.count, FeatureType.heart_rate, FeatureType.time}): '#a8a495',  # greyish
         frozenset({FeatureType.count, FeatureType.heart_rate, FeatureType.cosine, FeatureType.hrv}): '#029386',  # teal
+        frozenset({
+            FeatureType.count,
+            FeatureType.heart_rate,
+            FeatureType.cosine,
+            FeatureType.hrv,
+            FeatureType.temperature,
+        }): '#ff6f00',  # vibrant orange (KxWatch 3-sensor suite, no EDA)
         frozenset({
             FeatureType.count,
             FeatureType.heart_rate,

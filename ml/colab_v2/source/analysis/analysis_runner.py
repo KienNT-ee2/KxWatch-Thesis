@@ -132,10 +132,11 @@ def figures_dreamt_sleep_wake(
     n_splits: int = 5,
     max_subjects: Optional[int] = None,
     include_multimodal: bool = True,
+    include_eda: bool = True,
     include_hgb: bool = True,
     use_loso: bool = False,
 ):
-    """Đánh giá phân loại 2 lớp (Sleep/Wake) trên bộ dữ liệu DREAMT (hỗ trợ đặc trưng đa cảm biến HRV/EDA/TEMP)."""
+    """Đánh giá phân loại 2 lớp (Sleep/Wake) trên bộ dữ liệu DREAMT (gồm bộ KxWatch không EDA và/hoặc full E4)."""
     dreamt_subjects = DreamtDataService.get_subject_dictionary(max_subjects=max_subjects)
     if len(dreamt_subjects) < 2:
         raise RuntimeError(
@@ -144,7 +145,7 @@ def figures_dreamt_sleep_wake(
         )
 
     classifiers = utils.get_classifiers(include_hgb=include_hgb)
-    feature_sets = utils.get_dreamt_feature_sets(include_multimodal=include_multimodal)
+    feature_sets = utils.get_dreamt_feature_sets(include_multimodal=include_multimodal, include_eda=include_eda)
     classifier_summaries = []
     description = '_dreamt'
     trial_count = len(dreamt_subjects) if use_loso else n_splits
@@ -178,6 +179,7 @@ def figures_dreamt_three_class(
     n_splits: int = 5,
     max_subjects: Optional[int] = None,
     include_multimodal: bool = True,
+    include_eda: bool = True,
     include_hgb: bool = True,
 ):
     """Đánh giá phân loại 3 lớp (Wake/NREM/REM) trên bộ dữ liệu DREAMT."""
@@ -189,7 +191,7 @@ def figures_dreamt_three_class(
         )
 
     classifiers = utils.get_classifiers(include_hgb=include_hgb)
-    feature_sets = utils.get_dreamt_feature_sets(include_multimodal=include_multimodal)
+    feature_sets = utils.get_dreamt_feature_sets(include_multimodal=include_multimodal, include_eda=include_eda)
     description = '_dreamt'
     three_class_summaries = []
 
@@ -311,6 +313,7 @@ def parse_args():
     parser.add_argument('--trials', type=int, default=20, help='Số lượt Monte Carlo (mặc định: 20).')
     parser.add_argument('--folds', type=int, default=5, help='Số fold cho K-Fold DREAMT (mặc định: 5).')
     parser.add_argument('--dreamt-loso', action='store_true', help='Dùng LOSO thay vì K-Fold cho DREAMT SW.')
+    parser.add_argument('--exclude-eda', action='store_true', help='Loại bỏ tổ hợp có EDA trên DREAMT (chỉ giữ tới bộ KxWatch: ACC+HR+Cosine+HRV+Temp).')
     parser.add_argument('--max-dreamt-subjects', type=int, default=None, help='Giới hạn số đối tượng DREAMT để test nhanh.')
     parser.add_argument('--workers', type=int, default=None, help='Ghi đè số nhân CPU chạy song song.')
     return parser.parse_args()
@@ -346,6 +349,7 @@ def main():
         figures_dreamt_sleep_wake(
             n_splits=args.folds,
             max_subjects=args.max_dreamt_subjects,
+            include_eda=not args.exclude_eda,
             include_hgb=include_hgb,
             use_loso=args.dreamt_loso,
         )
@@ -353,6 +357,7 @@ def main():
         figures_dreamt_three_class(
             n_splits=args.folds,
             max_subjects=args.max_dreamt_subjects,
+            include_eda=not args.exclude_eda,
             include_hgb=include_hgb,
         )
     elif args.mode == 'cross_aw_to_dreamt':
