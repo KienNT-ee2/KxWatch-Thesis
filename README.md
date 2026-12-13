@@ -28,7 +28,9 @@ KxWatch-Thesis/
 │   ├── 01_architecture_and_power_budget.md
 │   ├── 02_binary_protocol.md
 │   ├── 03_ml_sleep_wake_spec.md
-│   └── 04_sleep_scoring_and_validation_spec.md
+│   ├── 04_sleep_scoring_and_validation_spec.md
+│   └── 05_firmware_architecture.md    # Kiến trúc Firmware Lai Dual-Plane, 5 FreeRTOS Task & Timestamp 3 tầng
+├── AGENTS.md                          # Ngữ cảnh tự động cho AI Agent giữa các phiên làm việc
 ├── hardware/
 │   ├── bringup_checklist.md           # Quy trình kiểm tra & bring-up bo gerber-kxwatch_Y2
 │   └── schematics/                    # <-- Đặt Schematic PDF, BOM, Layout PDF vào đây
@@ -62,4 +64,5 @@ KxWatch-Thesis/
 2. [`docs/02_binary_protocol.md`](docs/02_binary_protocol.md) — Giao thức nhị phân (`kx_session_header_t`, `kx_epoch_record_t`, `kx_alert_packet_t`), CRC-16 & đồng bộ Store-and-Forward
 3. [`docs/03_ml_sleep_wake_spec.md`](docs/03_ml_sleep_wake_spec.md) — Pipeline ML/DL phân loại Sleep/Wake (30s epoch), chuẩn hóa DREAMT 2.2.0 & Sleep-Accel, đặc trưng 2 tầng chống Domain Shift
 4. [`docs/04_sleep_scoring_and_validation_spec.md`](docs/04_sleep_scoring_and_validation_spec.md) — Engine tính TST/SOL/SE/WASO, Rolling Baseline 14 ngày, 6 trục RU-SATED, CSD/PSQI & kịch bản kiểm định với Garmin Forerunner 165
-5. [`hardware/bringup_checklist.md`](hardware/bringup_checklist.md) — Quy trình kiểm tra an toàn và bring-up phần cứng `gerber-kxwatch_Y2`
+5. [`docs/05_firmware_architecture.md`](docs/05_firmware_architecture.md) — Kiến trúc Firmware Lai "Dual-Plane" (Active FSM + Producer–Consumer Pipeline), phân bổ 5 Task / Core / PM Lock, chiến lược Timestamp 3 tầng không cần RTC ngoài & cấu trúc 4 tầng component
+6. [`hardware/PINOUT_AND_ROADMAP.md`](hardware/PINOUT_AND_ROADMAP.md) & [`hardware/bringup_checklist.md`](hardware/bringup_checklist.md) — Bảng Pinout thực tế từ Schematic, Hardware Gotchas & quy trình kiểm tra an toàn bo `gerber-kxwatch_Y2`

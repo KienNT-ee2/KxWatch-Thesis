@@ -21,6 +21,7 @@ class DreamtDataService:
         max_subjects: Optional[int] = None,
         use_cache: bool = True,
         save_to_cache: bool = True,
+        min_schema_version: Optional[int] = DreamtSubjectBuilder.CACHE_SCHEMA_VERSION,
     ) -> dict[str, Subject]:
         csv_files = DreamtLoader.list_subject_files(data_dir=data_dir, prefer_rate=prefer_rate)
         subject_dictionary: dict[str, Subject] = {}
@@ -33,7 +34,9 @@ class DreamtDataService:
                 cache_files = cache_files[:max_subjects]
             for cache_file in cache_files:
                 sid = cache_file.name.replace('_dreamt_features.npz', '')
-                subject = DreamtSubjectBuilder.load_cache(sid, cache_dir=resolved_cache)
+                subject = DreamtSubjectBuilder.load_cache(
+                    sid, cache_dir=resolved_cache, min_schema_version=min_schema_version
+                )
                 if subject is not None:
                     subject_dictionary[sid] = subject
             return subject_dictionary
@@ -47,6 +50,7 @@ class DreamtDataService:
                 use_cache=use_cache,
                 save_to_cache=save_to_cache,
                 cache_dir=cache_dir,
+                min_schema_version=min_schema_version if min_schema_version is not None else 1,
             )
             if subject is not None:
                 subject_dictionary[subject.subject_id] = subject

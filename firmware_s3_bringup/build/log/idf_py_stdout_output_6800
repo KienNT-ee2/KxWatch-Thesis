@@ -1,0 +1,157 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037863a
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xec8
+load:0x403cb700,len:0x3160
+entry 0x403c8950
+[0;32mI (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 13 2026 19:40:25[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (28) boot: chip revision: v0.2[0m
+[0;32mI (31) boot: efuse block revision: v1.4[0m
+[0;32mI (34) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (39) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (43) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (46) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (50) boot: Enabling RNG early entropy source...[0m
+[0;32mI (55) boot: Partition Table:[0m
+[0;32mI (57) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (64) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (70) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (77) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (83) boot: End of partition table[0m
+[0;32mI (86) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=0b3d4h ( 46036) map[0m
+[0;32mI (101) esp_image: segment 1: paddr=0001b3fc vaddr=3fc93900 size=02fd8h ( 12248) load[0m
+[0;32mI (103) esp_image: segment 2: paddr=0001e3dc vaddr=40374000 size=01c3ch (  7228) load[0m
+[0;32mI (110) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=15aech ( 88812) map[0m
+[0;32mI (129) esp_image: segment 4: paddr=00035b14 vaddr=40375c3c size=0dbb8h ( 56248) load[0m
+[0;32mI (141) esp_image: segment 5: paddr=000436d4 vaddr=50000000 size=0001ch (    28) load[0m
+[0;32mI (147) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (147) boot: Disabling RNG early entropy source...[0m
+[0;32mI (158) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (158) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (159) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (161) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (165) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (169) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (173) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (178) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (183) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (188) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (193) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (198) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (201) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (205) esp_psram: Speed: 80MHz[0m
+[0;32mI (208) cpu_start: Multicore app[0m
+[0;32mI (637) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (646) cpu_start: Pro cpu start user code[0m
+[0;32mI (646) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (646) app_init: Application information:[0m
+[0;32mI (646) app_init: Project name:     kxwatch_s3_n16r8_test[0m
+[0;32mI (651) app_init: App version:      9b0b643-dirty[0m
+[0;32mI (655) app_init: Compile time:     Dec 13 2026 19:39:22[0m
+[0;32mI (660) app_init: ELF file SHA256:  827c948f0...[0m
+[0;32mI (665) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (670) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (673) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (677) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (681) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (687) heap_init: At 3FC97250 len 000524C0 (329 KiB): RAM[0m
+[0;32mI (693) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (698) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (703) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (708) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (715) spi_flash: detected chip: gd[0m
+[0;32mI (718) spi_flash: flash io: qio[0m
+[0;32mI (721) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (727) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (734) main_task: Started on CPU0[0m
+[0;32mI (744) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (744) main_task: Calling app_main()[0m
+[0;32mI (2244) S3_N16R8_TEST: ==========================================[0m
+[0;32mI (2244) S3_N16R8_TEST:    ESP32-S3-N16R8 BRING-UP SMOKE TEST     [0m
+[0;32mI (2244) S3_N16R8_TEST: ==========================================[0m
+[0;32mI (2244) S3_N16R8_TEST: Chip: esp32s3 | Cores: 2 | Rev: v0.2 | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (2254) S3_N16R8_TEST: Flash: 16 MB (External)[0m
+[0;32mI (2254) S3_N16R8_TEST: Internal RAM Free: 373 KB[0m
+[0;32mI (2264) S3_N16R8_TEST: PSRAM: Total = 8.00 MB | Free = 8.00 MB[0m
+[0;32mI (2334) S3_N16R8_TEST: PSRAM R/W Test (1 MB): PASS (0 loi)[0m
+[0;32mI (2334) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (2334) temperature_sensor: Range [-10°C ~ 80°C], error < 1°C[0m
+[0;32mI (2344) S3_N16R8_TEST: San sang! Nhan nut BOOT (GPIO0) de test input...[0m
+[0;32mI (2354) S3_N16R8_TEST: [#0001] Uptime: 1 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (3354) S3_N16R8_TEST: [#0002] Uptime: 2 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (4354) S3_N16R8_TEST: [#0003] Uptime: 3 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (5354) S3_N16R8_TEST: [#0004] Uptime: 4 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (6354) S3_N16R8_TEST: [#0005] Uptime: 5 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (7354) S3_N16R8_TEST: [#0006] Uptime: 6 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (8354) S3_N16R8_TEST: [#0007] Uptime: 7 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (9354) S3_N16R8_TEST: [#0008] Uptime: 8 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (10354) S3_N16R8_TEST: [#0009] Uptime: 9 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (11354) S3_N16R8_TEST: [#0010] Uptime: 10 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (12354) S3_N16R8_TEST: [#0011] Uptime: 11 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (13354) S3_N16R8_TEST: [#0012] Uptime: 12 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (14354) S3_N16R8_TEST: [#0013] Uptime: 13 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (15354) S3_N16R8_TEST: [#0014] Uptime: 14 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (16354) S3_N16R8_TEST: [#0015] Uptime: 15 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (17354) S3_N16R8_TEST: [#0016] Uptime: 16 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (18354) S3_N16R8_TEST: [#0017] Uptime: 17 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (19354) S3_N16R8_TEST: [#0018] Uptime: 18 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (20354) S3_N16R8_TEST: [#0019] Uptime: 19 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (21354) S3_N16R8_TEST: [#0020] Uptime: 20 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (22354) S3_N16R8_TEST: [#0021] Uptime: 21 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (23354) S3_N16R8_TEST: [#0022] Uptime: 22 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (24354) S3_N16R8_TEST: [#0023] Uptime: 23 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (25354) S3_N16R8_TEST: [#0024] Uptime: 24 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (26354) S3_N16R8_TEST: [#0025] Uptime: 25 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (27354) S3_N16R8_TEST: [#0026] Uptime: 26 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (28354) S3_N16R8_TEST: [#0027] Uptime: 27 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (29354) S3_N16R8_TEST: [#0028] Uptime: 28 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (30354) S3_N16R8_TEST: [#0029] Uptime: 29 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (31354) S3_N16R8_TEST: [#0030] Uptime: 30 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (32354) S3_N16R8_TEST: [#0031] Uptime: 31 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (33354) S3_N16R8_TEST: [#0032] Uptime: 32 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (34354) S3_N16R8_TEST: [#0033] Uptime: 33 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (35354) S3_N16R8_TEST: [#0034] Uptime: 34 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (36354) S3_N16R8_TEST: [#0035] Uptime: 35 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (37354) S3_N16R8_TEST: [#0036] Uptime: 36 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (38354) S3_N16R8_TEST: [#0037] Uptime: 37 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (39354) S3_N16R8_TEST: [#0038] Uptime: 38 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (40354) S3_N16R8_TEST: [#0039] Uptime: 39 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (41354) S3_N16R8_TEST: [#0040] Uptime: 40 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (42354) S3_N16R8_TEST: [#0041] Uptime: 41 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (43354) S3_N16R8_TEST: [#0042] Uptime: 42 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (44354) S3_N16R8_TEST: [#0043] Uptime: 43 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (45354) S3_N16R8_TEST: [#0044] Uptime: 44 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (46354) S3_N16R8_TEST: [#0045] Uptime: 45 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (47354) S3_N16R8_TEST: [#0046] Uptime: 46 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (48354) S3_N16R8_TEST: [#0047] Uptime: 47 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (49354) S3_N16R8_TEST: [#0048] Uptime: 48 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (50354) S3_N16R8_TEST: [#0049] Uptime: 49 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (51354) S3_N16R8_TEST: [#0050] Uptime: 50 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (52354) S3_N16R8_TEST: [#0051] Uptime: 51 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (53354) S3_N16R8_TEST: [#0052] Uptime: 52 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (54354) S3_N16R8_TEST: [#0053] Uptime: 53 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (55354) S3_N16R8_TEST: [#0054] Uptime: 54 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (56354) S3_N16R8_TEST: [#0055] Uptime: 55 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (57354) S3_N16R8_TEST: [#0056] Uptime: 56 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (58354) S3_N16R8_TEST: [#0057] Uptime: 57 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (59354) S3_N16R8_TEST: [#0058] Uptime: 58 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (60354) S3_N16R8_TEST: [#0059] Uptime: 59 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (61354) S3_N16R8_TEST: [#0060] Uptime: 60 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (62354) S3_N16R8_TEST: [#0061] Uptime: 61 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (63354) S3_N16R8_TEST: [#0062] Uptime: 62 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (64354) S3_N16R8_TEST: [#0063] Uptime: 63 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (65354) S3_N16R8_TEST: [#0064] Uptime: 64 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (66354) S3_N16R8_TEST: [#0065] Uptime: 65 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (67354) S3_N16R8_TEST: [#0066] Uptime: 66 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (68354) S3_N16R8_TEST: [#0067] Uptime: 67 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (69354) S3_N16R8_TEST: [#0068] Uptime: 68 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (70354) S3_N16R8_TEST: [#0069] Uptime: 69 s | Chip Temp: 28.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (71354) S3_N16R8_TEST: [#0070] Uptime: 70 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m
+[0;32mI (72354) S3_N16R8_TEST: [#0071] Uptime: 71 s | Chip Temp: 29.2 C | BOOT(GPIO0): RELEASED[0m

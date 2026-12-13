@@ -1,0 +1,11 @@
+idf_component_register(
+    SRCS
+        "src/kx_bringup.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        kx_board
+        kx_drivers
+        esp_timer
+        driver
+)

@@ -1,0 +1,67 @@
+menu "KxWatch Firmware Configuration"
+
+    config KX_BRINGUP_MODE
+        bool "Enable Hardware Bring-up CLI Mode (hardware/bringup_checklist.md)"
+        default n
+        help
+            Boot straight into interactive hardware bring-up CLI over serial/USB-JTAG
+            instead of the Dual-Plane production/mock application.
+
+    config KX_MOCK_MODE
+        bool "Enable Mock/Replay Sensor Mode (Test on bare ESP32-S3-N16R8 dev kit)"
+        default y
+        help
+            Use kx_mock_source (realistic synthetic ACC 25Hz, PPG 50Hz, TMP117 1/30s)
+            instead of physical I2C0 sensors, headless console UI, and dev kit BOOT
+            button (GPIO0) + Serial CLI triggers.
+
+    config KX_MOCK_FAST_EPOCH_SEC
+        int "Mock Mode Epoch Duration Override (seconds, 30 = standard spec)"
+        depends on KX_MOCK_MODE
+        range 5 30
+        default 30
+        help
+            Set to 30 for standard specification timing (30.000s per epoch).
+            Lower values (e.g. 5 or 10) accelerate epoch generation during bench testing
+            while keeping protocol header epoch_sec = 30.
+
+    config KX_PM_LIGHT_SLEEP
+        bool "Enable Automatic Light Sleep in SLEEP_MONITORING"
+        default n
+        help
+            Disable (=n) while debugging logs over USB-JTAG / UART on bench.
+            Enable (=y) for power profiling and overnight battery runs (< 4.5 mA target).
+
+    config KX_ENABLE_A3_ML
+        bool "Enable Phase 2 On-Device Sleep/Wake Inference Hook (A3)"
+        default y
+        help
+            Run kx_sleep_algo on each 30s epoch inside dsp_epoch_task and populate
+            edge_sleep_prob + KX_FLAG_EDGE_PRED_VALID.
+
+    menu "Network & Backend Sync Settings"
+        config KX_WIFI_ENABLE_SYNC
+            bool "Attempt real Wi-Fi HTTP/MQTT upload in SYNC_BATCH"
+            default n
+            help
+                When disabled in Mock Mode, SYNC_BATCH verifies the .kxb file on LittleFS,
+                prints protocol/CRC summary, and simulates server_utc ACK without Wi-Fi.
+
+        config KX_WIFI_SSID
+            string "Wi-Fi SSID"
+            default "KxWatch_Lab"
+
+        config KX_WIFI_PASSWORD
+            string "Wi-Fi Password"
+            default ""
+
+        config KX_BACKEND_SYNC_URL
+            string "Backend Binary Sync Endpoint"
+            default "http://192.168.1.100:8000/api/v1/sessions/binary"
+
+        config KX_MQTT_BROKER_URI
+            string "MQTT Broker URI"
+            default "mqtt://192.168.1.100:1883"
+    endmenu
+
+endmenu

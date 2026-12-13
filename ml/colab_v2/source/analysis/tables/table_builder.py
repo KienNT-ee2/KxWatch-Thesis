@@ -16,16 +16,30 @@ class TableBuilder(object):
         return Constants.TABLE_FILE_PATH
 
     @staticmethod
+    def _resolve_dataset_caption(description: str) -> str:
+        desc_low = (description or '').lower()
+        if 'aw_to_dreamt' in desc_low:
+            return 'Apple Watch to DREAMT cross-dataset evaluation'
+        if 'dreamt_tier1' in desc_low:
+            return 'DREAMT dataset (KxWatch Tier 1 ACC-first multimodal features)'
+        if 'dreamt' in desc_low:
+            return 'DREAMT dataset (Empatica E4, clinical PSG)'
+        if 'mesa' in desc_low:
+            return 'MESA dataset'
+        return 'Apple Watch (PPG, MEMS) dataset'
+
+    @staticmethod
     def print_table_sw(classifier_summary, description=''):
         performance_dictionary = classifier_summary.performance_dictionary
         attributed_classifier = classifier_summary.attributed_classifier
+        dataset_label = TableBuilder._resolve_dataset_caption(description)
 
         latex_lines = []
         csv_rows = []
 
         frontmatter = '\\begin{table}  \\caption{Sleep/wake differentiation performance by ' \
                       + attributed_classifier.name \
-                      + ' across different feature inputs in the Apple Watch (PPG, MEMS) dataset} ' \
+                      + f' across different feature inputs in the {dataset_label}' + '} ' \
                         '\\begin{tabular}{l*{5}{c}} & Accuracy & Wake correct (specificity) ' \
                         '& Sleep correct (sensitivity) & $\\kappa$ & AUC \\\\ '
 
@@ -115,10 +129,10 @@ class TableBuilder(object):
             performance_dictionary = classifier_summary.performance_dictionary
             attributed_classifier = classifier_summary.attributed_classifier
 
-            for feature_set in performance_dictionary:
+            for feat_idx, feature_set in enumerate(performance_dictionary):
                 feature_label = FeatureSetService.get_label(list(feature_set))
 
-                if list(feature_set) == [FeatureType.count]:
+                if feat_idx == 0:
                     latex_lines.append('\\hline ' + attributed_classifier.name + ' & ' + feature_label + ' & ')
                 else:
                     latex_lines.append(' & ' + feature_label + ' & ')
@@ -281,10 +295,11 @@ class TableBuilder(object):
             else 'WASO includes all wake epochs after first sleep onset.'
         )
 
+        dataset_label = TableBuilder._resolve_dataset_caption(description)
         frontmatter = (
             '\\begin{table} \\caption{Sleep macro-architecture metrics (TIB, TST, WASO, SE) for '
             + attributed_classifier.name
-            + f' across feature sets and thresholds (LOSO, n = {number_of_subjects})'
+            + f' across feature sets and thresholds on {dataset_label} (per-night, n = {number_of_subjects})'
             + '} \\begin{tabular}{lllccccc} '
             'Feature Set & Threshold & Metric & Actual (Mean $\\pm$ SD) & Predicted (Mean $\\pm$ SD) '
             '& Bias & MAE & RMSE \\\\'
@@ -358,9 +373,10 @@ class TableBuilder(object):
             else 'WASO includes all wake epochs after first sleep onset.'
         )
 
+        dataset_label = TableBuilder._resolve_dataset_caption(description)
         frontmatter = (
             '\\begin{table} \\caption{Combined sleep macro-architecture metrics (TIB, TST, WASO, SE) '
-            f'across classifiers, feature sets, and thresholds (LOSO, n = {number_of_subjects})'
+            f'across classifiers, feature sets, and thresholds on {dataset_label} (per-night, n = {number_of_subjects})'
             + '} \\begin{tabular}{llllccccc} '
             'Classifier & Feature Set & Threshold & Metric & Actual (Mean $\\pm$ SD) & Predicted (Mean $\\pm$ SD) '
             '& Bias & MAE & RMSE \\\\'

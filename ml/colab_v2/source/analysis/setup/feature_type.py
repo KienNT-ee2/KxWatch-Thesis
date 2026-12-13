@@ -12,3 +12,6 @@ class FeatureType(Enum):
     hrv = "hrv"
     eda = "eda"
     temperature = "temperature"
+    # Tầng 1 KxWatch (ACC-First, PPG-Optional, Missing-Aware)
+    acc_3axis = "acc_3axis"
+    hr_robust = "hr_robust"

@@ -2,15 +2,13 @@ idf_component_register(
     SRCS
         "main.c"
     INCLUDE_DIRS
-        "." 
-    PRIV_REQUIRES esp_timer
+        "."
     REQUIRES
-        sensor_max30102
-        health_data
-        i2c_bus
-        driver
-        spi_bus
-        bmi160_step_service
-        BMI160
-        demo_ui
+        kx_board
+        kx_sys_fsm
+        kx_pipeline
+        kx_storage_sync
+        kx_ui
+        kx_bringup
+        esp_hw_support
 )

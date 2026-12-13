@@ -51,5 +51,20 @@ class DreamtConfig:
     IBI_MIN_SECONDS = 0.30
     IBI_MAX_SECONDS = 2.00
 
-    # Cửa sổ trích xuất đặc trưng 600 giây (khớp với ActivityCountFeatureService & HeartRateFeatureService)
-    WINDOW_HALF_SECONDS = 10 * 30 - 15  # 285 giây mỗi phía quanh epoch 30s -> tổng 600s
+    # Ngưỡng sinh lý hợp lệ cho HR (bpm) và nhiệt độ da cổ tay (°C)
+    HR_MIN_BPM = 35.0
+    HR_MAX_BPM = 180.0
+    TEMP_MIN_CELSIUS = 25.0
+    TEMP_MAX_CELSIUS = 42.0
+
+    # Ngưỡng cắt outlier sau robust z-score (chống méo thang đo trên MLP/LR/kNN)
+    ROBUST_Z_CLIP = 5.0
+
+    # Cửa sổ trích xuất đặc trưng (giây mỗi phía quanh epoch 30s)
+    WINDOW_HALF_SECONDS = 10 * 30 - 15  # 285 giây mỗi phía -> tổng 600s (10 phút)
+    ACC_MEDIUM_HALF_SECONDS = 120.0     # 120 giây mỗi phía -> tổng 270s (4.5 phút)
+    HR_MEDIUM_HALF_SECONDS = 135.0      # 135 giây mỗi phía -> tổng 300s (5 phút)
+
+    # Ngưỡng bất động chuẩn GGIR / van Hees cho gia tốc 3 trục
+    ENMO_INACTIVITY_THRESHOLD_G = 0.02
+    ANGLEZ_INACTIVITY_THRESHOLD_DEG = 5.0

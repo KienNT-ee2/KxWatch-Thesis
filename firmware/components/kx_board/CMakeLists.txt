@@ -1,0 +1,16 @@
+idf_component_register(
+    SRCS
+        "kx_board.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        driver
+        esp_driver_i2c
+        esp_driver_spi
+        esp_driver_gpio
+        esp_adc
+        esp_hw_support
+    PRIV_REQUIRES
+        spi_flash
+        esp_timer
+)

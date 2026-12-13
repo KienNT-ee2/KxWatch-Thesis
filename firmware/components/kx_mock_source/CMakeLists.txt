@@ -1,0 +1,9 @@
+idf_component_register(
+    SRCS
+        "kx_mock_source.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        kx_drivers
+        esp_timer
+)

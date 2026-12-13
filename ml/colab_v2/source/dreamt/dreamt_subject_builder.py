@@ -16,6 +16,9 @@ class DreamtSubjectBuilder:
     tại `outputs/features_dreamt/` để nạp lại siêu nhanh trên Google Colab.
     """
 
+    # Phiên bản schema cache: v2 bổ sung `acc_3axis`, `hr_robust` và sửa chuẩn hóa/clip `temperature`
+    CACHE_SCHEMA_VERSION = 2
+
     @staticmethod
     def get_cache_path(subject_id: str, cache_dir: Optional[Path] = None) -> Path:
         base_dir = Path(cache_dir) if cache_dir is not None else Constants.DREAMT_FEATURE_PATH
@@ -25,7 +28,10 @@ class DreamtSubjectBuilder:
     def save_cache(subject: Subject, cache_dir: Optional[Path] = None) -> Path:
         out_path = DreamtSubjectBuilder.get_cache_path(subject.subject_id, cache_dir)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        payload = {'labeled_sleep': subject.labeled_sleep}
+        payload = {
+            'labeled_sleep': subject.labeled_sleep,
+            'schema_version': np.array([DreamtSubjectBuilder.CACHE_SCHEMA_VERSION], dtype=int),
+        }
         for feature_type, array in subject.feature_dictionary.items():
             if array is not None:
                 payload[f'feat__{feature_type.name}'] = np.asarray(array, dtype=float)
@@ -33,11 +39,36 @@ class DreamtSubjectBuilder:
         return out_path
 
     @staticmethod
-    def load_cache(subject_id: str, cache_dir: Optional[Path] = None) -> Optional[Subject]:
+    def get_cache_schema_version(subject_id: str, cache_dir: Optional[Path] = None) -> int:
+        cache_path = DreamtSubjectBuilder.get_cache_path(subject_id, cache_dir)
+        if not cache_path.is_file():
+            return 0
+        with np.load(str(cache_path), allow_pickle=False) as data:
+            if 'schema_version' in data.files:
+                return int(np.asarray(data['schema_version']).ravel()[0])
+            return 1
+
+    @staticmethod
+    def has_valid_cache(
+        subject_id: str,
+        cache_dir: Optional[Path] = None,
+        min_schema_version: int = CACHE_SCHEMA_VERSION,
+    ) -> bool:
+        return DreamtSubjectBuilder.get_cache_schema_version(subject_id, cache_dir=cache_dir) >= min_schema_version
+
+    @staticmethod
+    def load_cache(
+        subject_id: str,
+        cache_dir: Optional[Path] = None,
+        min_schema_version: Optional[int] = None,
+    ) -> Optional[Subject]:
         cache_path = DreamtSubjectBuilder.get_cache_path(subject_id, cache_dir)
         if not cache_path.is_file():
             return None
         with np.load(str(cache_path), allow_pickle=False) as data:
+            version = int(np.asarray(data['schema_version']).ravel()[0]) if 'schema_version' in data.files else 1
+            if min_schema_version is not None and version < min_schema_version:
+                return None
             labeled_sleep = data['labeled_sleep']
             feature_dictionary = {}
             for key in data.files:
@@ -56,12 +87,15 @@ class DreamtSubjectBuilder:
         use_cache: bool = True,
         save_to_cache: bool = True,
         cache_dir: Optional[Path] = None,
+        min_schema_version: int = CACHE_SCHEMA_VERSION,
     ) -> Optional[Subject]:
         csv_path = Path(csv_path)
         subject_id = DreamtLoader.extract_subject_id(csv_path)
 
         if use_cache:
-            cached = DreamtSubjectBuilder.load_cache(subject_id, cache_dir=cache_dir)
+            cached = DreamtSubjectBuilder.load_cache(
+                subject_id, cache_dir=cache_dir, min_schema_version=min_schema_version
+            )
             if cached is not None:
                 return cached
 

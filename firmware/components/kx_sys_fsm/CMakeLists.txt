@@ -1,0 +1,18 @@
+idf_component_register(
+    SRCS
+        "src/kx_time.c"
+        "src/kx_sys_fsm.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        kx_board
+        kx_drivers
+        kx_mock_source
+        kx_protocol
+        esp_event
+        esp_pm
+        esp_timer
+        esp_hw_support
+        soc
+        driver
+)

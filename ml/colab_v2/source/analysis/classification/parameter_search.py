@@ -30,9 +30,12 @@ class ParameterSearch:
                 valid_ks = [max(1, min(5, min_fold_train))]
             raw_grid = {'n_neighbors': valid_ks}
         elif classifier_name == 'Neural Net':
-            raw_grid = {'alpha': [0.1, 0.01, 0.001, 0.0001, 0.00001]}
+            raw_grid = {'alpha': [10.0, 1.0, 0.1, 0.01, 0.001]}
         elif classifier_name == 'HistGradientBoosting':
-            raw_grid = {'max_depth': [4, 6, 10], 'learning_rate': [0.05, 0.1]}
+            raw_grid = {
+                'max_depth': [4, 6, 8],
+                'learning_rate': [0.05, 0.1],
+            }
         else:
             raw_grid = {}
 

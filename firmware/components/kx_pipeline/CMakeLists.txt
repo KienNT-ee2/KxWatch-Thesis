@@ -1,0 +1,19 @@
+idf_component_register(
+    SRCS
+        "src/kx_sensor_acq_task.c"
+        "src/kx_dsp_epoch_task.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        kx_board
+        kx_drivers
+        kx_mock_source
+        kx_protocol
+        kx_dsp
+        kx_sleep_algo
+        kx_sys_fsm
+        esp_event
+        esp_pm
+        esp_timer
+        driver
+)

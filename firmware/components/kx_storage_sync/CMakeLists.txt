@@ -1,0 +1,20 @@
+idf_component_register(
+    SRCS
+        "src/kx_storage_sync.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        kx_board
+        kx_protocol
+        kx_sleep_algo
+        kx_sys_fsm
+        kx_pipeline
+        esp_event
+        esp_pm
+        esp_wifi
+        esp_http_client
+        esp_netif
+        nvs_flash
+        mqtt
+        json
+)

@@ -27,6 +27,10 @@
 #define KX_MAGIC_SESSION  0x4B58  // "KX"
 #define KX_PROTO_VERSION  0x01
 
+// Bitmask cho trường header_flags (byte [29])
+#define KX_HDR_FLAG_TIME_UNSYNCED  (1U << 0) // 1 = Phiên bắt đầu khi chưa có giờ UTC (timestamp tương đối từ lúc boot)
+#define KX_HDR_FLAG_CRASH_RECOVER  (1U << 1) // 1 = Header được khôi phục sau reset/mất nguồn đột ngột
+
 typedef enum {
     KX_TRIG_UNKNOWN     = 0,
     KX_TRIG_HOTKEY      = 1,  // Nhấn giữ phím cứng 2s
@@ -51,7 +55,7 @@ typedef struct __attribute__((packed)) {
     uint8_t  battery_end_pct;  // [26]     % pin cuối phiên (0..100)
     uint8_t  fw_ver_major;     // [27]     Phiên bản firmware major
     uint8_t  fw_ver_minor;     // [28]     Phiên bản firmware minor
-    uint8_t  reserved;         // [29]     0x00
+    uint8_t  header_flags;     // [29]     Bitmask KX_HDR_FLAG_* (giữ nguyên kích thước 32B)
     uint16_t crc16;            // [30..31] CRC-16/CCITT-FALSE tính trên bytes [0..29]
 } kx_session_header_t;         // sizeof == 32 bytes
 ```
@@ -141,14 +145,17 @@ typedef struct __attribute__((packed)) {
    - RAM đệm 8 epochs (256 bytes, tương đương 4 phút) rồi ghi nối (append) xuống Flash để giảm chu kỳ xóa/ghi Flash và tiết kiệm pin.
    - Khi kết thúc phiên ngủ (`TIB_END`), cập nhật lại `tib_end_ts`, `epoch_count`, `end_trigger`, `battery_end_pct`, `crc16` ở 32 bytes đầu file.
 2. **Đồng bộ lên Backend (`SYNC_BATCH`):**
-   - **Endpoint HTTP chính:** `POST /api/v1/sessions/binary` với `Content-Type: application/octet-stream`, header `X-Device-ID` và `X-Session-ID`.
+   - **Endpoint HTTP chính:** `POST /api/v1/sessions/binary` với `Content-Type: application/octet-stream`, kèm các HTTP header:
+     - `X-Device-ID`: 4 byte cuối MAC ESP32-S3 (hex)
+     - `X-Session-ID`: `session_id` của phiên ngủ
+     - `X-Device-Now-UTC`: giá trị `time(NULL)` trên ESP32-S3 ngay lúc gửi request (dùng để Backend tính độ trôi RTC nội $\Delta_{\text{drift}}$ và nội suy tuyến tính lại `epoch_ts`, hoặc bù offset toàn phiên nếu `KX_HDR_FLAG_TIME_UNSYNCED == 1`)
    - **Phản hồi ACK từ Backend (JSON nhỏ):**
 
 ```json
-{"status": "ok", "session_id": 1795820400, "accepted_epochs": 960, "crc_errors": 0}
+{"status": "ok", "session_id": 1795820400, "accepted_epochs": 960, "crc_errors": 0, "server_utc": 1795850412}
 ```
 
-   - Chỉ sau khi nhận `HTTP 200` + `accepted_epochs == epoch_count`, KxWatch mới đánh dấu file là đã đồng bộ / xóa khỏi vòng đệm. Nếu rớt Wi-Fi, file vẫn nằm an toàn trong Flash (lưu tối thiểu **7–14 đêm** trên phân vùng 1 MB LittleFS) và tự thử đồng bộ lại lần sau.
+   - Ngay sau khi nhận `HTTP 200` + `accepted_epochs == epoch_count`: KxWatch cập nhật đồng hồ hệ thống bằng `settimeofday()` từ `server_utc` (nếu có), sau đó mới đánh dấu file là đã đồng bộ / xóa khỏi vòng đệm. Nếu rớt Wi-Fi, file vẫn nằm an toàn trong Flash (lưu tối thiểu **7–14 đêm** trên phân vùng LittleFS) và tự thử đồng bộ lại lần sau.
 3. **Kênh MQTT (kế thừa Đồ án 2):**
    - `kxwatch/<device_id>/alert` (QoS 1): gửi `kx_alert_packet_t` (nhị phân 24B hoặc JSON nhẹ tương thích App cũ).
    - `kxwatch/<device_id>/status` (QoS 0, retain): pin, trạng thái `ACTIVE`/`SLEEP`/`SYNC`, thời gian đồng bộ gần nhất.

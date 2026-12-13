@@ -26,6 +26,34 @@ class FeatureSetService:
             FeatureType.eda,
             FeatureType.temperature,
         }): 'Multimodal (All DREAMT + EDA)',
+        # Tầng 1 KxWatch (ACC-First, PPG-Optional, Missing-Aware)
+        frozenset({FeatureType.acc_3axis}): 'KxWatch ACC-3axis only',
+        frozenset({
+            FeatureType.acc_3axis,
+            FeatureType.cosine,
+            FeatureType.time,
+        }): 'KxWatch ACC-3axis + Time (No PPG)',
+        frozenset({
+            FeatureType.acc_3axis,
+            FeatureType.temperature,
+            FeatureType.cosine,
+            FeatureType.time,
+        }): 'KxWatch ACC-3axis + Temp + Time',
+        frozenset({
+            FeatureType.acc_3axis,
+            FeatureType.hr_robust,
+            FeatureType.temperature,
+            FeatureType.cosine,
+            FeatureType.time,
+        }): 'KxWatch Tier1 Full (ACC3 + HR + Temp)',
+        frozenset({
+            FeatureType.acc_3axis,
+            FeatureType.hr_robust,
+            FeatureType.hrv,
+            FeatureType.temperature,
+            FeatureType.cosine,
+            FeatureType.time,
+        }): 'KxWatch Tier1 + HRV',
     }
 
     _COLORS = {
@@ -51,6 +79,34 @@ class FeatureSetService:
             FeatureType.eda,
             FeatureType.temperature,
         }): '#e50000',  # crimson/red
+        # Tầng 1 KxWatch
+        frozenset({FeatureType.acc_3axis}): '#1f77b4',  # royal blue
+        frozenset({
+            FeatureType.acc_3axis,
+            FeatureType.cosine,
+            FeatureType.time,
+        }): '#2ca02c',  # forest green
+        frozenset({
+            FeatureType.acc_3axis,
+            FeatureType.temperature,
+            FeatureType.cosine,
+            FeatureType.time,
+        }): '#9467bd',  # purple
+        frozenset({
+            FeatureType.acc_3axis,
+            FeatureType.hr_robust,
+            FeatureType.temperature,
+            FeatureType.cosine,
+            FeatureType.time,
+        }): '#ff6f00',  # vibrant orange (KxWatch Tier 1 target)
+        frozenset({
+            FeatureType.acc_3axis,
+            FeatureType.hr_robust,
+            FeatureType.hrv,
+            FeatureType.temperature,
+            FeatureType.cosine,
+            FeatureType.time,
+        }): '#d62728',  # crimson
     }
 
     @staticmethod

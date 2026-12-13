@@ -1,5 +1,7 @@
 from typing import Optional
 
+import numpy as np
+
 from source.analysis.classification.classifier_input_builder import ClassifierInputBuilder
 from source.analysis.classification.classifier_service import ClassifierService
 from source.analysis.classification.classifier_summary import ClassifierSummary
@@ -65,6 +67,63 @@ class SleepWakeClassifierSummaryBuilder:
         data_splits = TrainTestSplitter.k_fold(subject_ids, n_splits=n_splits, random_state=random_state)
         return SleepWakeClassifierSummaryBuilder.run_feature_sets(
             data_splits, subject_dictionary, attributed_classifier, feature_sets
+        )
+
+    @staticmethod
+    def build_k_fold_with_per_subject(
+        attributed_classifier: AttributedClassifier,
+        feature_sets: list[list[FeatureType]],
+        subject_dictionary: dict,
+        n_splits: int = 5,
+        random_state: Optional[int] = Constants.RANDOM_STATE,
+    ) -> tuple[ClassifierSummary, ClassifierSummary]:
+        """
+        Chạy K-Fold theo nhóm đối tượng (chỉ fit 1 lần mỗi fold) và trả về đồng thời:
+        1) `fold_summary`: kết quả gộp theo từng fold (để vẽ ROC/PR & bảng Sleep/Wake).
+        2) `subject_summary`: kết quả tách riêng từng đêm/bệnh nhân (để tính bảng AASM TIB/TST/WASO/SE).
+        """
+        subject_ids = list(subject_dictionary.keys())
+        data_splits = TrainTestSplitter.k_fold(subject_ids, n_splits=n_splits, random_state=random_state)
+
+        fold_perf_dict = {}
+        subject_perf_dict = {}
+
+        for feature_set in feature_sets:
+            fold_raws = []
+            subject_raws = []
+
+            for data_split in data_splits:
+                train_x, train_y, train_groups = ClassifierInputBuilder.get_sleep_wake_inputs_with_groups(
+                    data_split.training_set, subject_dictionary, feature_set
+                )
+                fitted = ClassifierService.train_classifier(
+                    train_x, train_y, attributed_classifier, scoring='roc_auc', groups=train_groups
+                )
+
+                fold_true_parts = []
+                fold_prob_parts = []
+                for test_sid in data_split.testing_set:
+                    test_x, test_y = ClassifierInputBuilder.get_sleep_wake_inputs(
+                        [test_sid], subject_dictionary, feature_set
+                    )
+                    probs = fitted.predict_proba(test_x)
+                    subject_raws.append(RawPerformance(true_labels=test_y, class_probabilities=probs))
+                    fold_true_parts.append(test_y)
+                    fold_prob_parts.append(probs)
+
+                fold_raws.append(
+                    RawPerformance(
+                        true_labels=np.concatenate(fold_true_parts),
+                        class_probabilities=np.vstack(fold_prob_parts),
+                    )
+                )
+
+            fold_perf_dict[tuple(feature_set)] = fold_raws
+            subject_perf_dict[tuple(feature_set)] = subject_raws
+
+        return (
+            ClassifierSummary(attributed_classifier, fold_perf_dict),
+            ClassifierSummary(attributed_classifier, subject_perf_dict),
         )
 
     @staticmethod

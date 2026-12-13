@@ -5,11 +5,12 @@ from typing import Optional
 import numpy as np
 import sklearn
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import RobustScaler, StandardScaler
 
 from source.analysis.setup.attributed_classifier import AttributedClassifier
 from source.analysis.setup.feature_type import FeatureType
@@ -32,9 +33,23 @@ def is_sklearn_1_8_or_newer() -> bool:
     return get_sklearn_version_tuple() >= (1, 8)
 
 
-def _maybe_wrap_scaler(estimator, use_pipeline: bool):
+def _maybe_wrap_scaler(estimator, use_pipeline: bool, use_robust_scaler: bool = True):
     if use_pipeline:
-        return Pipeline([('scaler', StandardScaler()), ('clf', estimator)])
+        scaler = RobustScaler() if use_robust_scaler else StandardScaler()
+        return Pipeline([
+            ('imputer', SimpleImputer(strategy='median', keep_empty_features=True)),
+            ('scaler', scaler),
+            ('clf', estimator),
+        ])
+    return estimator
+
+
+def _maybe_wrap_imputer(estimator, use_pipeline: bool):
+    if use_pipeline:
+        return Pipeline([
+            ('imputer', SimpleImputer(strategy='median', keep_empty_features=True)),
+            ('clf', estimator),
+        ])
     return estimator
 
 
@@ -96,15 +111,18 @@ def get_classifiers(
     classifiers = [
         AttributedClassifier(
             name='Random Forest',
-            classifier=RandomForestClassifier(
-                n_estimators=100,
-                max_features=1.0,
-                max_depth=10,
-                min_samples_split=10,
-                min_samples_leaf=32,
-                bootstrap=True,
-                class_weight='balanced',
-                random_state=rs,
+            classifier=_maybe_wrap_imputer(
+                RandomForestClassifier(
+                    n_estimators=100,
+                    max_features=1.0,
+                    max_depth=10,
+                    min_samples_split=10,
+                    min_samples_leaf=32,
+                    bootstrap=True,
+                    class_weight='balanced',
+                    random_state=rs,
+                ),
+                use_pipeline,
             ),
         ),
         AttributedClassifier(
@@ -192,6 +210,41 @@ def get_dreamt_feature_sets(include_multimodal: bool = True, include_eda: bool =
                 FeatureType.eda,
                 FeatureType.temperature,
             ])
+    return sets
+
+
+def get_kxwatch_tier1_feature_sets(include_hrv: bool = True) -> list[list[FeatureType]]:
+    """
+    Các bộ đặc trưng đối chứng Tầng 1 (ACC-First, PPG-Optional, Missing-Aware) cho phần cứng KxWatch:
+    1. Baseline Walch (`Motion, HR, Cosine`) để so sánh trực tiếp với Mốc 0.
+    2. `ACC-3axis only` (chỉ gia tốc 3 trục LIS2DW12 đa cửa sổ).
+    3. `ACC-3axis + Cos + Time` (kịch bản mất 100% PPG).
+    4. `ACC-3axis + Temp + Cos + Time` (đánh giá đóng góp thật của TMP117 sau khi sửa chuẩn hóa).
+    5. `KxWatch Tier1 Full` (`ACC-3axis + Robust HR + Temp + Cos + Time` — cấu hình mục tiêu KxWatch).
+    6. `KxWatch Tier1 + HRV` (tùy chọn đối chiếu nếu PPG đo được IBI sạch).
+    """
+    sets = [
+        [FeatureType.count, FeatureType.heart_rate, FeatureType.cosine],
+        [FeatureType.acc_3axis],
+        [FeatureType.acc_3axis, FeatureType.cosine, FeatureType.time],
+        [FeatureType.acc_3axis, FeatureType.temperature, FeatureType.cosine, FeatureType.time],
+        [
+            FeatureType.acc_3axis,
+            FeatureType.hr_robust,
+            FeatureType.temperature,
+            FeatureType.cosine,
+            FeatureType.time,
+        ],
+    ]
+    if include_hrv:
+        sets.append([
+            FeatureType.acc_3axis,
+            FeatureType.hr_robust,
+            FeatureType.hrv,
+            FeatureType.temperature,
+            FeatureType.cosine,
+            FeatureType.time,
+        ])
     return sets
 
 

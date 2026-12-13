@@ -1,0 +1,19 @@
+idf_component_register(
+    SRCS
+        "src/kx_lis2dw12.c"
+        "src/kx_max30102.c"
+        "src/kx_tmp117.c"
+        "src/kx_st7789.c"
+        "src/kx_cst816t.c"
+        "src/kx_buzzer_hotkey.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        kx_board
+        driver
+        esp_driver_i2c
+        esp_driver_spi
+        esp_driver_ledc
+        esp_driver_gpio
+        esp_timer
+)

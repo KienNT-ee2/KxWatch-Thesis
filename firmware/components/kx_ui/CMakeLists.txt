@@ -1,0 +1,13 @@
+idf_component_register(
+    SRCS
+        "src/kx_ui.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        kx_board
+        kx_drivers
+        kx_protocol
+        kx_sys_fsm
+        esp_event
+        driver
+)

@@ -54,17 +54,22 @@ Chủ dự án có **gói Google Drive 5 TB** và muốn tổ chức theo chuẩ
 - **Tái lập kết quả**: Cố định `Constants.RANDOM_STATE = 42` trong `TrainTestSplitter` (không mutate list đầu vào, thêm `k_fold()`) và các mô hình.
 - **Tối ưu tốc độ Neural Net**: Cấu hình `MLPClassifier(max_iter=500, tol=1e-3, n_iter_no_change=15)` giảm thời gian mỗi split từ >100s xuống ~4–8s trong khi vẫn đạt AUC cao nhất (~0.891 trên smoke test).
 - **Mô hình thứ 5**: Bổ sung **`HistGradientBoosting`** (tốc độ cao, chịu được giá trị thiếu `NaN` của cảm biến đeo tay). Có cờ `--no-hgb` nếu muốn chỉ chạy đúng 4 mô hình gốc để đối chiếu.
-- **CLI linh hoạt (`source/analysis/analysis_runner.py`)**: Hỗ trợ `--mode`: `quick`, `loso_sw`, `mc_sw`, `sleep_metrics`, `mc_3class`, `loso_3class`, `dreamt_sw`, `dreamt_3class`, `cross_aw_to_dreamt`, `all_apple_watch_sw`.
+- **CLI linh hoạt (`source/analysis/analysis_runner.py`)**: Hỗ trợ `--mode`: `quick`, `loso_sw`, `mc_sw`, `sleep_metrics`, `mc_3class`, `loso_3class`, `dreamt_sw`, `dreamt_3class`, `dreamt_tier1_sw`, `dreamt_tier1_3class`, `dreamt_ppg_stress`, `cross_aw_to_dreamt`, `all_apple_watch_sw`.
 
-### C. Khung tích hợp bộ dữ liệu DREAMT (`source/dreamt/`)
-Đã thiết kế và cài đặt hoàn chỉnh 5 module sẵn sàng cho bộ dữ liệu **DREAMT** (PhysioNet — Duke University Sleep Disorder Lab, 100 bệnh nhân lâm sàng đeo Empatica E4 + PSG 30s):
-- `dreamt_config.py`: Cấu hình cột `TIMESTAMP, BVP, ACC_X/Y/Z, EDA, TEMP, HR, IBI, Sleep_Stage`, ánh xạ nhãn `W/N1/N2/N3/R` và loại bỏ `P` (Preparation) / `Missing`.
+### C. Khung tích hợp bộ dữ liệu DREAMT & Tầng 1 KxWatch (`source/dreamt/`)
+Đã thiết kế và cài đặt hoàn chỉnh các module cho bộ dữ liệu **DREAMT** (PhysioNet — Duke University Sleep Disorder Lab, 100 bệnh nhân lâm sàng đeo Empatica E4 + PSG 30s), bao gồm **Tầng 1 KxWatch (ACC-First, PPG-Optional, Missing-Aware)**:
+- `dreamt_config.py`: Cấu hình cột `TIMESTAMP, BVP, ACC_X/Y/Z, EDA, TEMP, HR, IBI, Sleep_Stage`, ngưỡng sinh lý `HR [35, 180] bpm`, `TEMP [25, 42] °C`, cắt outlier `[-5, 5]` và ngưỡng bất động GGIR (`ENMO < 0.02g`, `dangleZ < 5°`).
 - `dreamt_loader.py`: Tự tìm file trong `data/dreamt/data_64Hz/` (ưu tiên) hoặc `data_100Hz/`, đọc `participant_info.csv` (AHI, chẩn đoán OSA).
 - `dreamt_feature_extractor.py`:
-  - **Tự phát hiện & quy đổi đơn vị gia tốc Empatica E4** (`1/64 g` → `g` khi độ lớn trung vị > 10) trước khi tính Oakley activity counts (bảo đảm khớp 100% thang đo với Apple Watch).
+  - **Tự phát hiện & quy đổi đơn vị gia tốc Empatica E4** (`1/64 g` → `g` khi độ lớn trung vị > 10) trước khi tính đặc trưng.
   - Trích xuất 4 đặc trưng tương thích Apple Watch: `count`, `heart_rate` (DoG + std), `cosine`, `time`.
-  - Trích xuất **3 nhóm đặc trưng đa cảm biến mới** (`FeatureType.hrv`, `FeatureType.eda`, `FeatureType.temperature`): HRV (`RMSSD`, `SDNN` từ `IBI` hoặc dự phòng đỉnh `BVP`), EDA (`mean`, `std`), nhiệt độ da TEMP (`mean`, `slope`), tất cả đều chuẩn hóa robust z-score theo từng đêm.
-- `dreamt_subject_builder.py` & `dreamt_data_service.py`: Đóng gói thành `Subject` chuẩn của pipeline và tự lưu/nạp cache nén `.npz` tại `outputs/features_dreamt/`.
+  - Trích xuất 3 nhóm Empatica E4 đã chống outlier (`[-5, 5]`): `hrv` (`RMSSD`, `SDNN`), `eda` (`mean`, `std`), và `temperature` (3 cột chuẩn `TMP117`: `temp_z_mean_600s`, `temp_slope_z_600s`, `temp_delta_onset`).
+  - **Trích xuất 2 nhóm Tầng 1 KxWatch**:
+    - `FeatureType.acc_3axis` (16 cột chuẩn `LIS2DW12` theo van Hees 2015/2018 & Sundararajan 2021): `ENMO`, `MAD`, `angleZ`, `dangleZ`, `inactivity_ratio` trên 3 cửa sổ (`30s / 270s / 600s`) + `lag/lead` ($t\pm 1, t\pm 2$).
+    - `FeatureType.hr_robust` (5 cột chuẩn `MAX30102` cổ tay, **giữ `NaN` thật** để `HistGradientBoosting` rẽ nhánh Missing-Aware): `hr_z_mean_30s`, `hr_z_mean_300s`, `hr_std_300s`, `hr_slope_300s`, `hr_valid_ratio_30s`.
+- `dreamt_subject_builder.py` & `dreamt_data_service.py`: Đóng gói `Subject`, tự lưu/nạp cache `.npz` tại `outputs/features_dreamt/` kèm **phiên bản hóa `CACHE_SCHEMA_VERSION = 2`** (tự phát hiện cache v1 cũ để nâng cấp).
+- `dreamt_ppg_stress.py`: Module đánh giá độ bền trước suy giảm PPG giả lập của `MAX30102` cổ tay (0% → 100% dropout ưu tiên lúc cử động tay + nhiễu Gaussian + tùy chọn PPG dropout augmentation lúc train), xuất CSV/LaTeX (kèm AASM MAE `TST/WASO/SE`) và biểu đồ.
+- **Chuẩn hóa Pipeline mới (`source/utils.py`):** `LR`, `NN`, `kNN` dùng `SimpleImputer(median) + RobustScaler`; `RF` dùng `SimpleImputer(median)`; riêng `HistGradientBoosting` giữ `NaN` tự nhiên (Missing-Aware). `MLP` mở rộng `alpha` lên `[10.0, 1.0, 0.1, 0.01, 0.001]`. `TableBuilder` tự động nhận diện caption dataset (`DREAMT` / `Apple Watch` / `MESA`) và hỗ trợ xuất bảng AASM theo từng bệnh nhân ngay trong K-fold (`build_k_fold_with_per_subject`).
 
 ---
 

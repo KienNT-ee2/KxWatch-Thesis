@@ -22,6 +22,7 @@ from source.analysis.setup.subject_builder import SubjectBuilder
 from source.analysis.tables.table_builder import TableBuilder
 from source.constants import Constants
 from source.dreamt.dreamt_data_service import DreamtDataService
+from source.dreamt.dreamt_ppg_stress import DreamtPpgStressEvaluator
 
 
 def figures_leave_one_out_sleep_wake_performance():
@@ -210,6 +211,108 @@ def figures_dreamt_three_class(
     CurvePlotBuilder.combine_plots_as_grid(classifiers, n_splits, f'{description}_three_class_roc')
 
 
+def figures_dreamt_tier1_sleep_wake(
+    n_splits: int = 5,
+    max_subjects: Optional[int] = None,
+    include_hrv: bool = True,
+    include_hgb: bool = True,
+):
+    """
+    Đánh giá Tầng 1 KxWatch (ACC-First, PPG-Optional, Missing-Aware) cho bài toán 2 lớp trên DREAMT:
+    - Fit 1 lần mỗi fold -> xuất đồng thời ROC/PR, bảng Sleep/Wake (theo fold) và bảng AASM TIB/TST/WASO/SE (theo từng bệnh nhân).
+    """
+    dreamt_subjects = DreamtDataService.get_subject_dictionary(max_subjects=max_subjects)
+    if len(dreamt_subjects) < 2:
+        raise RuntimeError(
+            f'Không tìm thấy đủ đối tượng DREAMT v2 trong {Constants.DREAMT_DATA_PATH} '
+            f'hoặc cache {Constants.DREAMT_FEATURE_PATH} (hiện có {len(dreamt_subjects)}).'
+        )
+
+    classifiers = utils.get_classifiers(include_hgb=include_hgb)
+    feature_sets = utils.get_kxwatch_tier1_feature_sets(include_hrv=include_hrv)
+    description = '_dreamt_tier1'
+    subject_summaries = []
+
+    for attributed_classifier in classifiers:
+        if Constants.VERBOSE:
+            print(f'Running DREAMT Tier 1 SW ({attributed_classifier.name}, n={len(dreamt_subjects)})...')
+        fold_summary, subject_summary = SleepWakeClassifierSummaryBuilder.build_k_fold_with_per_subject(
+            attributed_classifier,
+            feature_sets,
+            subject_dictionary=dreamt_subjects,
+            n_splits=n_splits,
+        )
+        subject_summaries.append(subject_summary)
+
+        CurvePlotBuilder.make_roc_sw(fold_summary, description)
+        CurvePlotBuilder.make_pr_sw(fold_summary, description)
+        TableBuilder.print_table_sw(fold_summary, description)
+        TableBuilder.print_table_sleep_metrics(subject_summary, description)
+
+    TableBuilder.print_table_sleep_metrics_combined(subject_summaries, description)
+    CurvePlotBuilder.combine_plots_as_grid(classifiers, n_splits, f'{description}_sw_pr')
+    CurvePlotBuilder.combine_plots_as_grid(classifiers, n_splits, f'{description}_sw_roc')
+
+
+def figures_dreamt_tier1_three_class(
+    n_splits: int = 5,
+    max_subjects: Optional[int] = None,
+    include_hrv: bool = True,
+    include_hgb: bool = True,
+):
+    """Đánh giá Tầng 1 KxWatch cho bài toán 3 lớp (Wake/NREM/REM) trên bộ dữ liệu DREAMT."""
+    dreamt_subjects = DreamtDataService.get_subject_dictionary(max_subjects=max_subjects)
+    if len(dreamt_subjects) < 2:
+        raise RuntimeError(
+            f'Không tìm thấy đủ đối tượng DREAMT v2 trong {Constants.DREAMT_DATA_PATH} '
+            f'hoặc cache {Constants.DREAMT_FEATURE_PATH}.'
+        )
+
+    classifiers = utils.get_classifiers(include_hgb=include_hgb)
+    feature_sets = utils.get_kxwatch_tier1_feature_sets(include_hrv=include_hrv)
+    description = '_dreamt_tier1'
+    three_class_summaries = []
+
+    for attributed_classifier in classifiers:
+        if Constants.VERBOSE:
+            print(f'Running DREAMT Tier 1 3-Class ({attributed_classifier.name}, n={len(dreamt_subjects)})...')
+        classifier_summary = ThreeClassClassifierSummaryBuilder.build_k_fold(
+            attributed_classifier, feature_sets, subject_dictionary=dreamt_subjects, n_splits=n_splits
+        )
+        CurvePlotBuilder.make_roc_one_vs_rest(classifier_summary, description)
+        three_class_dict = CurvePlotBuilder.make_three_class_roc(classifier_summary, description)
+        classifier_summary.performance_dictionary = three_class_dict
+        three_class_summaries.append(classifier_summary)
+
+    TableBuilder.print_table_three_class(three_class_summaries, description)
+    CurvePlotBuilder.combine_plots_as_grid(classifiers, n_splits, f'{description}_three_class_roc')
+
+
+def figures_dreamt_ppg_stress(
+    n_splits: int = 5,
+    max_subjects: Optional[int] = None,
+    include_hgb: bool = True,
+    train_with_augmentation: bool = True,
+):
+    """Đánh giá độ bền mô hình KxWatch Tầng 1 dưới các mức suy giảm PPG giả lập của MAX30102 cổ tay."""
+    dreamt_subjects = DreamtDataService.get_subject_dictionary(max_subjects=max_subjects)
+    if len(dreamt_subjects) < 2:
+        raise RuntimeError(
+            f'Không tìm thấy đủ đối tượng DREAMT v2 trong {Constants.DREAMT_DATA_PATH} '
+            f'hoặc cache {Constants.DREAMT_FEATURE_PATH}.'
+        )
+
+    classifiers = utils.get_classifiers(include_hgb=include_hgb)
+    rows, csv_path, tex_path, fig_path = DreamtPpgStressEvaluator.run(
+        subject_dictionary=dreamt_subjects,
+        classifiers=classifiers,
+        n_splits=n_splits,
+        train_with_augmentation=train_with_augmentation,
+    )
+    if Constants.VERBOSE:
+        print(f'Saved PPG stress test results ({len(rows)} rows): {csv_path}, {tex_path}, {fig_path}')
+
+
 def figures_cross_apple_watch_to_dreamt(max_subjects: Optional[int] = None, include_hgb: bool = True):
     """Kiểm thử chéo: huấn luyện trên 31 đối tượng Apple Watch, đánh giá theo từng đêm trên DREAMT."""
     apple_watch_subjects = SubjectBuilder.get_subject_dictionary()
@@ -303,6 +406,9 @@ def parse_args():
             'loso_3class',
             'dreamt_sw',
             'dreamt_3class',
+            'dreamt_tier1_sw',
+            'dreamt_tier1_3class',
+            'dreamt_ppg_stress',
             'cross_aw_to_dreamt',
             'all_apple_watch_sw',
         ],
@@ -314,6 +420,8 @@ def parse_args():
     parser.add_argument('--folds', type=int, default=5, help='Số fold cho K-Fold DREAMT (mặc định: 5).')
     parser.add_argument('--dreamt-loso', action='store_true', help='Dùng LOSO thay vì K-Fold cho DREAMT SW.')
     parser.add_argument('--exclude-eda', action='store_true', help='Loại bỏ tổ hợp có EDA trên DREAMT (chỉ giữ tới bộ KxWatch: ACC+HR+Cosine+HRV+Temp).')
+    parser.add_argument('--exclude-hrv', action='store_true', help='Bỏ tổ hợp có HRV ở chế độ dreamt_tier1_* (chỉ giữ ACC3 + HR chịu nhiễu + Temp).')
+    parser.add_argument('--no-ppg-aug', action='store_true', help='Tắt PPG dropout augmentation khi huấn luyện ở chế độ dreamt_ppg_stress.')
     parser.add_argument('--max-dreamt-subjects', type=int, default=None, help='Giới hạn số đối tượng DREAMT để test nhanh.')
     parser.add_argument('--workers', type=int, default=None, help='Ghi đè số nhân CPU chạy song song.')
     return parser.parse_args()
@@ -359,6 +467,27 @@ def main():
             max_subjects=args.max_dreamt_subjects,
             include_eda=not args.exclude_eda,
             include_hgb=include_hgb,
+        )
+    elif args.mode == 'dreamt_tier1_sw':
+        figures_dreamt_tier1_sleep_wake(
+            n_splits=args.folds,
+            max_subjects=args.max_dreamt_subjects,
+            include_hrv=not args.exclude_hrv,
+            include_hgb=include_hgb,
+        )
+    elif args.mode == 'dreamt_tier1_3class':
+        figures_dreamt_tier1_three_class(
+            n_splits=args.folds,
+            max_subjects=args.max_dreamt_subjects,
+            include_hrv=not args.exclude_hrv,
+            include_hgb=include_hgb,
+        )
+    elif args.mode == 'dreamt_ppg_stress':
+        figures_dreamt_ppg_stress(
+            n_splits=args.folds,
+            max_subjects=args.max_dreamt_subjects,
+            include_hgb=include_hgb,
+            train_with_augmentation=not args.no_ppg_aug,
         )
     elif args.mode == 'cross_aw_to_dreamt':
         figures_cross_apple_watch_to_dreamt(
