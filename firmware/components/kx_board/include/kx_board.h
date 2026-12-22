@@ -45,7 +45,8 @@ void board_tp_reset(void);
 
 /**
  * @brief Measure battery voltage in millivolts via switched resistor divider (GPIO1/GPIO2).
- *        Executes: GPIO2 = 1 -> wait 10 ms -> avg 16 ADC samples -> GPIO2 = 0 -> * 5.7.
+ *        Executes: GPIO2 = 1 -> wait 10 ms -> 32 spaced ADC samples (middle-50% trimmed mean)
+ *        -> GPIO2 = 0 -> float * 5.7.
  *        In CONFIG_KX_MOCK_MODE (when hardware ADC is not attached), returns a realistic
  *        simulated Li-Po voltage unless real_adc=true.
  *

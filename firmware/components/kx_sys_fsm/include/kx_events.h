@@ -32,6 +32,9 @@ typedef enum {
     KX_EVT_ALERT_TRIGGER,       /* Payload: kx_alert_packet_t */
     KX_EVT_OFF_WRIST_DETECTED,  /* Payload: none (off-wrist > 60s in ACTIVE_UI) */
     KX_EVT_LIST_SESSIONS,       /* Payload: none (diagnostic dump of LittleFS .kxb) */
+    KX_EVT_WIFI_PORTAL_START,   /* Payload: none (start SoftAP 192.168.4.1 setup portal) */
+    KX_EVT_WIFI_PORTAL_STOP,    /* Payload: kx_portal_done_evt_t */
+    KX_EVT_UI_SCREEN_TOGGLE,    /* Payload: none (Hotkey short-press in ACTIVE_UI wakes/sleeps LCD) */
 } kx_event_id_t;
 
 typedef struct {
@@ -61,6 +64,11 @@ typedef struct {
     uint16_t accepted_epochs;
     uint32_t server_utc;
 } kx_sync_done_evt_t;
+
+typedef struct {
+    bool saved;
+    char ssid[33];
+} kx_portal_done_evt_t;
 
 const char *kx_fsm_state_name(kx_fsm_state_t state);
 

@@ -17,6 +17,8 @@ esp_err_t kx_max30102_init(i2c_master_bus_handle_t bus);
 esp_err_t kx_max30102_read_part_id(uint8_t *out_id);
 /** Configure 50 Hz Red+IR, 18-bit ADC, FIFO A_FULL watermark=25 -> PPG_INT */
 esp_err_t kx_max30102_config_sleep_fifo(uint8_t led_red_pa, uint8_t led_ir_pa);
+/** Update Red & IR LED pulse amplitudes in-place without resetting FIFO (for glitch-free AGC) */
+esp_err_t kx_max30102_set_led_pa(uint8_t led_red_pa, uint8_t led_ir_pa);
 /** Put MAX30102 into hardware shutdown (~0.7 uA) or wake it up */
 esp_err_t kx_max30102_set_shutdown(bool enable);
 /** Burst-read available Red+IR samples from FIFO */

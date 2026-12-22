@@ -1,5 +1,6 @@
 #pragma once
 
+#include <stdbool.h>
 #include <stdint.h>
 #include "esp_err.h"
 
@@ -28,9 +29,14 @@ esp_err_t kx_buzzer_beep(uint32_t freq_hz, uint32_t duration_ms);
 
 /**
  * @brief Initialize physical Hotkey button (GPIO39 on PCB, or GPIO0 BOOT in MOCK_MODE)
- *        with esp_timer debounce & press-duration classification.
+ *        with ISR-safe FreeRTOS timer debounce & press-duration classification.
  */
 esp_err_t kx_hotkey_init(kx_hotkey_cb_t cb, void *user_ctx);
+
+/**
+ * @brief Enable/disable Light Sleep GPIO wakeup on Hotkey safely without breaking edge ISR.
+ */
+void kx_hotkey_set_light_sleep_wakeup(bool enable);
 
 #ifdef __cplusplus
 }

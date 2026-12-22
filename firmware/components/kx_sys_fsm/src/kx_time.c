@@ -1,6 +1,7 @@
 #include "kx_time.h"
 
 #include <inttypes.h>
+#include <stdatomic.h>
 #include <sys/time.h>
 #include <time.h>
 
@@ -11,7 +12,7 @@
 
 static const char *TAG = "kx_time";
 
-static bool s_sleep_locked = false;
+static _Atomic bool s_sleep_locked = false;
 static uint32_t s_recal_count = 0;
 
 esp_err_t kx_time_init(void) {
@@ -36,11 +37,11 @@ bool kx_time_is_synced(void) {
 }
 
 void kx_time_set_sleep_lock(bool locked) {
-    s_sleep_locked = locked;
+    atomic_store(&s_sleep_locked, locked);
 }
 
 esp_err_t kx_time_set_utc(uint32_t utc_sec) {
-    if (s_sleep_locked) {
+    if (atomic_load(&s_sleep_locked)) {
         ESP_LOGW(TAG, "Refused settimeofday(%" PRIu32 ") during SLEEP_MONITORING!", utc_sec);
         return ESP_ERR_INVALID_STATE;
     }

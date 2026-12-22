@@ -13,8 +13,10 @@
 #include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "esp_mac.h"
+#include "esp_rom_sys.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
 #include "freertos/task.h"
 
 static const char *TAG = "kx_board";
@@ -26,6 +28,7 @@ static i2c_master_bus_handle_t s_i2c1_bus = NULL;
 static adc_oneshot_unit_handle_t s_adc1_handle = NULL;
 static adc_cali_handle_t s_adc_cali_handle = NULL;
 static bool s_adc_cali_enabled = false;
+static SemaphoreHandle_t s_adc_mutex = NULL;
 
 static void init_safe_gpio_defaults(void) {
     /* Zero leakage on battery divider, silent buzzer, dark backlight */
@@ -90,6 +93,9 @@ static esp_err_t init_battery_adc(void) {
         s_adc_cali_enabled = true;
     }
 #endif
+    if (s_adc_mutex == NULL) {
+        s_adc_mutex = xSemaphoreCreateMutex();
+    }
     return ESP_OK;
 }
 
@@ -99,37 +105,41 @@ static esp_err_t init_hw_buses(void) {
     }
 
     /* 1. I2C_NUM_0 (Sensor cluster: LIS2DW12, MAX30102, TMP117) */
-    i2c_master_bus_config_t i2c0_cfg = {
-        .i2c_port = KX_I2C_SENS_PORT,
-        .sda_io_num = KX_PIN_SENS_SDA,
-        .scl_io_num = KX_PIN_SENS_SCL,
-        .clk_source = I2C_CLK_SRC_DEFAULT,
-        .glitch_ignore_cnt = 7,
-        /* Enable weak internal pull-up as fallback if Sensorboard R1/R2 are DNP */
-        .flags.enable_internal_pullup = true,
-    };
-    esp_err_t err = i2c_new_master_bus(&i2c0_cfg, &s_i2c0_bus);
-    if (err != ESP_OK) {
-        ESP_LOGE(TAG, "I2C0 init failed: %s", esp_err_to_name(err));
-        return err;
+    if (s_i2c0_bus == NULL) {
+        i2c_master_bus_config_t i2c0_cfg = {
+            .i2c_port = KX_I2C_SENS_PORT,
+            .sda_io_num = KX_PIN_SENS_SDA,
+            .scl_io_num = KX_PIN_SENS_SCL,
+            .clk_source = I2C_CLK_SRC_DEFAULT,
+            .glitch_ignore_cnt = 7,
+            /* Enable weak internal pull-up as fallback if Sensorboard R1/R2 are DNP */
+            .flags.enable_internal_pullup = true,
+        };
+        esp_err_t err = i2c_new_master_bus(&i2c0_cfg, &s_i2c0_bus);
+        if (err != ESP_OK) {
+            ESP_LOGE(TAG, "I2C0 init failed: %s", esp_err_to_name(err));
+            return err;
+        }
     }
 
     /* 2. Inverted-logic reset for CST816T BEFORE initializing I2C1 */
     board_tp_reset();
 
     /* 3. I2C_NUM_1 (Touch: CST816T) */
-    i2c_master_bus_config_t i2c1_cfg = {
-        .i2c_port = KX_I2C_TOUCH_PORT,
-        .sda_io_num = KX_PIN_TP_SDA,
-        .scl_io_num = KX_PIN_TP_SCL,
-        .clk_source = I2C_CLK_SRC_DEFAULT,
-        .glitch_ignore_cnt = 7,
-        .flags.enable_internal_pullup = false, /* External 4.7k R21/R22 on Mainboard */
-    };
-    err = i2c_new_master_bus(&i2c1_cfg, &s_i2c1_bus);
-    if (err != ESP_OK) {
-        ESP_LOGE(TAG, "I2C1 init failed: %s", esp_err_to_name(err));
-        return err;
+    if (s_i2c1_bus == NULL) {
+        i2c_master_bus_config_t i2c1_cfg = {
+            .i2c_port = KX_I2C_TOUCH_PORT,
+            .sda_io_num = KX_PIN_TP_SDA,
+            .scl_io_num = KX_PIN_TP_SCL,
+            .clk_source = I2C_CLK_SRC_DEFAULT,
+            .glitch_ignore_cnt = 7,
+            .flags.enable_internal_pullup = false, /* External 4.7k R21/R22 on Mainboard */
+        };
+        esp_err_t err = i2c_new_master_bus(&i2c1_cfg, &s_i2c1_bus);
+        if (err != ESP_OK) {
+            ESP_LOGE(TAG, "I2C1 init failed: %s", esp_err_to_name(err));
+            return err;
+        }
     }
 
     /* 4. SPI2_HOST (Display: ST7789) */
@@ -141,7 +151,7 @@ static esp_err_t init_hw_buses(void) {
         .quadhd_io_num = -1,
         .max_transfer_sz = KX_LCD_H_RES * 40 * sizeof(uint16_t),
     };
-    err = spi_bus_initialize(KX_LCD_SPI_HOST, &spi_cfg, SPI_DMA_CH_AUTO);
+    esp_err_t err = spi_bus_initialize(KX_LCD_SPI_HOST, &spi_cfg, SPI_DMA_CH_AUTO);
     if (err != ESP_OK && err != ESP_ERR_INVALID_STATE) {
         ESP_LOGE(TAG, "SPI2 init failed: %s", esp_err_to_name(err));
         return err;
@@ -207,11 +217,15 @@ esp_err_t board_battery_read_mv_hw(uint32_t *out_mv, uint32_t *out_adc_mv) {
         return ESP_ERR_INVALID_ARG;
     }
 
+    if (s_adc_mutex != NULL && xSemaphoreTake(s_adc_mutex, pdMS_TO_TICKS(100)) != pdTRUE) {
+        return ESP_ERR_TIMEOUT;
+    }
+
     /* Enable switched divider, wait >= 10ms for RC C20=100nF to settle */
     gpio_set_level(KX_PIN_BATADC_EN, 1);
     vTaskDelay(pdMS_TO_TICKS(KX_BAT_SETTLE_MS));
 
-    int64_t sum_mv = 0;
+    int samples[KX_BAT_AVG_SAMPLES];
     int valid = 0;
     for (int i = 0; i < KX_BAT_AVG_SAMPLES; i++) {
         int raw = 0;
@@ -219,27 +233,52 @@ esp_err_t board_battery_read_mv_hw(uint32_t *out_mv, uint32_t *out_adc_mv) {
             int mv = 0;
             if (s_adc_cali_enabled &&
                 adc_cali_raw_to_voltage(s_adc_cali_handle, raw, &mv) == ESP_OK) {
-                sum_mv += mv;
+                samples[valid++] = mv;
             } else {
-                /* Fallback linear estimate for DB_2_5 (~1250 mV full scale, 12-bit) */
-                sum_mv += (raw * 1250) / 4095;
+                /* Fallback linear estimate matching KX_BAT_ADC_ATTEN (12-bit) */
+                samples[valid++] = (raw * KX_BAT_ADC_FALLBACK_FS_MV) / 4095;
             }
-            valid++;
+        }
+        if (i + 1 < KX_BAT_AVG_SAMPLES) {
+            esp_rom_delay_us(KX_BAT_SAMPLE_SPACING_US);
         }
     }
 
     /* Disable divider immediately to eliminate leakage current */
     gpio_set_level(KX_PIN_BATADC_EN, 0);
 
+    if (s_adc_mutex != NULL) {
+        xSemaphoreGive(s_adc_mutex);
+    }
+
     if (valid == 0) {
         return ESP_FAIL;
     }
 
-    uint32_t adc_mv = (uint32_t)(sum_mv / valid);
-    if (out_adc_mv != NULL) {
-        *out_adc_mv = adc_mv;
+    /* Sort samples and compute interquartile (middle 50%) trimmed mean to reject spikes */
+    for (int i = 1; i < valid; i++) {
+        int key = samples[i];
+        int j = i - 1;
+        while (j >= 0 && samples[j] > key) {
+            samples[j + 1] = samples[j];
+            j--;
+        }
+        samples[j + 1] = key;
     }
-    *out_mv = (uint32_t)(adc_mv * KX_BAT_DIVIDER_RATIO + 0.5f);
+
+    int trim = (valid >= 8) ? (valid / 4) : 0;
+    int kept = valid - 2 * trim;
+    int64_t sum_mv = 0;
+    for (int i = trim; i < valid - trim; i++) {
+        sum_mv += samples[i];
+    }
+
+    /* Keep fractional precision before multiplying by 5.7x divider ratio */
+    double avg_adc_mv = (double)sum_mv / (double)kept;
+    if (out_adc_mv != NULL) {
+        *out_adc_mv = (uint32_t)(avg_adc_mv + 0.5);
+    }
+    *out_mv = (uint32_t)(avg_adc_mv * (double)KX_BAT_DIVIDER_RATIO + 0.5);
     return ESP_OK;
 }
 

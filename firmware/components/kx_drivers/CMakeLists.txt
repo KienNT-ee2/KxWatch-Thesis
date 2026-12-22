@@ -4,6 +4,7 @@ idf_component_register(
         "src/kx_max30102.c"
         "src/kx_tmp117.c"
         "src/kx_st7789.c"
+        "src/kx_gfx_ui.c"
         "src/kx_cst816t.c"
         "src/kx_buzzer_hotkey.c"
     INCLUDE_DIRS

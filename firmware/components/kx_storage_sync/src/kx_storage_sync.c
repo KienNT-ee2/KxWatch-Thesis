@@ -16,6 +16,7 @@
 #include "esp_log.h"
 #include "esp_netif.h"
 #include "esp_pm.h"
+#include "esp_timer.h"
 #include "esp_wifi.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/event_groups.h"
@@ -23,9 +24,11 @@
 #include "freertos/task.h"
 #include "kx_board.h"
 #include "kx_events.h"
+#include "kx_net_config.h"
 #include "kx_pipeline.h"
 #include "kx_protocol.h"
 #include "kx_sleep_algo.h"
+#include "kx_sys_fsm.h"
 #include "kx_time.h"
 #include "mqtt_client.h"
 #include "nvs_flash.h"
@@ -34,12 +37,20 @@ static const char *TAG = "kx_storage";
 
 #define KX_FS_MOUNT_PATH        "/littlefs"
 #define KX_FS_PARTITION_LABEL   "littlefs"
-#define KX_EPOCH_RAM_BUF_CAP    8U /* 8 epochs * 32B = 256B = 4 minutes per flash append */
+#define KX_EPOCH_RAM_BUF_CAP    8U  /* 8 epochs * 32B = 256B = 4 minutes per flash append */
+#define KX_MAX_PENDING_FILES    16U
 
 /* Wi-Fi Fast-Reconnect cache surviving Deep Sleep (RTC Slow Memory) */
 static RTC_DATA_ATTR bool    s_wifi_cache_valid = false;
 static RTC_DATA_ATTR uint8_t s_wifi_cached_bssid[6] = {0};
 static RTC_DATA_ATTR uint8_t s_wifi_cached_channel = 0;
+
+static EventGroupHandle_t s_wifi_eg = NULL;
+#define WIFI_CONNECTED_BIT BIT0
+#define WIFI_FAIL_BIT      BIT1
+static bool s_wifi_inited = false;
+static volatile bool s_wifi_sta_connected = false;
+static bool s_portal_locks_held = false;
 
 typedef enum {
     SYNC_MSG_SESSION_START = 0,
@@ -48,6 +59,13 @@ typedef enum {
     SYNC_MSG_SYNC_BATCH,
     SYNC_MSG_ALERT_PKT,
     SYNC_MSG_LIST_FILES,
+    SYNC_MSG_PORTAL_START,
+    SYNC_MSG_PORTAL_STOP,
+    SYNC_MSG_LIVE_CONNECT,
+    SYNC_MSG_LIVE_SLEEP_MODE,
+    SYNC_MSG_LIVE_DISCONNECT,
+    SYNC_MSG_LIVE_STATUS,
+    SYNC_MSG_MEASURE_REPLY,
 } storage_msg_type_t;
 
 typedef struct {
@@ -57,6 +75,7 @@ typedef struct {
         kx_epoch_record_t      epoch;
         kx_session_end_evt_t   end;
         kx_alert_packet_t      alert;
+        bool                   portal_saved;
     } u;
 } storage_msg_t;
 
@@ -71,6 +90,8 @@ static kx_session_header_t s_active_hdr;
 static kx_epoch_record_t s_ram_buf[KX_EPOCH_RAM_BUF_CAP];
 static uint8_t s_ram_buf_cnt = 0;
 static uint16_t s_total_epochs_written = 0;
+/* Static pending path table (avoids 1.5 KB stack allocation in storage_sync_task) */
+static char s_pending_paths[KX_MAX_PENDING_FILES][96];
 
 static void acquire_flash_wifi_locks(void) {
 #if CONFIG_PM_ENABLE
@@ -88,6 +109,12 @@ static void release_flash_wifi_locks(void) {
 
 static void build_session_path(uint32_t session_id, char *dst, size_t dst_len) {
     snprintf(dst, dst_len, KX_FS_MOUNT_PATH "/sess_%" PRIu32 ".kxb", session_id);
+}
+
+static bool is_kxb_filename(const char *name) {
+    if (strncmp(name, "sess_", 5) != 0) return false;
+    size_t len = strlen(name);
+    return (len >= 9 && strcmp(name + len - 4, ".kxb") == 0);
 }
 
 /* ============================================================================
@@ -121,9 +148,7 @@ static void run_boot_crash_recovery(void) {
     int recovered = 0;
     struct dirent *ent;
     while ((ent = readdir(dir)) != NULL) {
-        if (strncmp(ent->d_name, "sess_", 5) != 0) continue;
-        size_t len = strlen(ent->d_name);
-        if (len < 9 || strcmp(ent->d_name + len - 4, ".kxb") != 0) continue;
+        if (!is_kxb_filename(ent->d_name)) continue;
 
         char full_path[96];
         snprintf(full_path, sizeof(full_path), KX_FS_MOUNT_PATH "/%.64s", ent->d_name);
@@ -193,10 +218,24 @@ static void flush_ram_buffer_to_flash(void) {
 }
 
 static void handle_session_start(const kx_session_start_evt_t *evt) {
-    build_session_path(evt->session_id, s_active_path, sizeof(s_active_path));
+    /* Prevent overwriting an older unsynced .kxb file when RTC resets after reboot */
+    uint32_t sid = evt->session_id;
+    struct stat st;
+    for (uint32_t tries = 0; tries < 1000U; tries++) {
+        build_session_path(sid, s_active_path, sizeof(s_active_path));
+        if (stat(s_active_path, &st) != 0) {
+            break;
+        }
+        sid++;
+    }
+    if (sid != evt->session_id) {
+        ESP_LOGW(TAG, "Session file collision for id=%" PRIu32 " -> using unique id=%" PRIu32,
+                 evt->session_id, sid);
+    }
+
     kx_session_header_init(&s_active_hdr,
                            kx_board_get_device_id(),
-                           evt->session_id,
+                           sid,
                            evt->tib_start_ts,
                            evt->trigger,
                            evt->battery_start_pct,
@@ -303,6 +342,26 @@ static bool verify_kxb_file(const char *path, kx_session_header_t *out_hdr,
     return (crc_err == 0);
 }
 
+static int collect_pending_kxb_files(char paths[][96], int max_files) {
+    DIR *dir = opendir(KX_FS_MOUNT_PATH);
+    if (dir == NULL) return 0;
+
+    int count = 0;
+    struct dirent *ent;
+    while ((ent = readdir(dir)) != NULL && count < max_files) {
+        if (!is_kxb_filename(ent->d_name)) continue;
+        char full[96];
+        snprintf(full, sizeof(full), KX_FS_MOUNT_PATH "/%.64s", ent->d_name);
+        /* Never touch an actively open session file */
+        if (s_session_open && strcmp(full, s_active_path) == 0) continue;
+        strncpy(paths[count], full, 95);
+        paths[count][95] = '\0';
+        count++;
+    }
+    closedir(dir);
+    return count;
+}
+
 static void list_littlefs_sessions(void) {
     DIR *dir = opendir(KX_FS_MOUNT_PATH);
     if (dir == NULL) {
@@ -313,7 +372,7 @@ static void list_littlefs_sessions(void) {
     int count = 0;
     struct dirent *ent;
     while ((ent = readdir(dir)) != NULL) {
-        if (strncmp(ent->d_name, "sess_", 5) != 0) continue;
+        if (!is_kxb_filename(ent->d_name)) continue;
         char full[96];
         snprintf(full, sizeof(full), KX_FS_MOUNT_PATH "/%.64s", ent->d_name);
         struct stat st;
@@ -328,36 +387,98 @@ static void list_littlefs_sessions(void) {
     }
     closedir(dir);
     if (count == 0) {
-        ESP_LOGI(TAG, "  (empty — press 's' to start/stop a mock sleep session)");
+        ESP_LOGI(TAG, "  (empty — press 's' to start/stop a sleep session)");
     }
 }
 
-/* ============================================================================
- * Wi-Fi Fast-Reconnect & HTTP Binary Sync (with Offline Mock Dry-Run)
- * ============================================================================ */
-#if CONFIG_KX_WIFI_ENABLE_SYNC
-static EventGroupHandle_t s_wifi_eg = NULL;
-#define WIFI_CONNECTED_BIT BIT0
-#define WIFI_FAIL_BIT      BIT1
-static bool s_wifi_inited = false;
-static char s_http_resp[256];
-static int  s_http_resp_len = 0;
-
 static void wifi_evt_handler(void *arg, esp_event_base_t base, int32_t id, void *data) {
     (void)arg;
+    (void)data;
     if (base == WIFI_EVENT && id == WIFI_EVENT_STA_START) {
-        esp_wifi_connect();
+        if (!kx_net_portal_is_active()) {
+            esp_wifi_connect();
+        }
     } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
-        xEventGroupSetBits(s_wifi_eg, WIFI_FAIL_BIT);
+        s_wifi_sta_connected = false;
+        if (s_wifi_eg != NULL) xEventGroupSetBits(s_wifi_eg, WIFI_FAIL_BIT);
     } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
+        s_wifi_sta_connected = true;
         wifi_ap_record_t ap;
         if (esp_wifi_sta_get_ap_info(&ap) == ESP_OK) {
             memcpy(s_wifi_cached_bssid, ap.bssid, 6);
             s_wifi_cached_channel = ap.primary;
             s_wifi_cache_valid = true;
         }
-        xEventGroupSetBits(s_wifi_eg, WIFI_CONNECTED_BIT);
+        if (s_wifi_eg != NULL) xEventGroupSetBits(s_wifi_eg, WIFI_CONNECTED_BIT);
     }
+}
+
+void kx_storage_wifi_ensure_inited(void) {
+    if (s_wifi_inited) return;
+    esp_netif_init();
+    esp_err_t loop_err = esp_event_loop_create_default();
+    if (loop_err != ESP_OK && loop_err != ESP_ERR_INVALID_STATE) {
+        ESP_LOGW(TAG, "esp_event_loop_create_default: %s", esp_err_to_name(loop_err));
+    }
+    esp_netif_create_default_wifi_sta();
+    esp_netif_create_default_wifi_ap();
+    wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
+    esp_wifi_init(&cfg);
+    s_wifi_eg = xEventGroupCreate();
+    esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &wifi_evt_handler, NULL);
+    esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &wifi_evt_handler, NULL);
+    s_wifi_inited = true;
+}
+
+void kx_storage_wifi_invalidate_cache(void) {
+    s_wifi_cache_valid = false;
+    s_wifi_cached_channel = 0;
+    memset(s_wifi_cached_bssid, 0, sizeof(s_wifi_cached_bssid));
+}
+
+void kx_storage_request_portal_stop_async(bool saved) {
+    if (s_queue == NULL) return;
+    storage_msg_t msg = {.type = SYNC_MSG_PORTAL_STOP, .u.portal_saved = saved};
+    xQueueSend(s_queue, &msg, 0);
+}
+
+/* ============================================================================
+ * Wi-Fi Fast-Reconnect, HTTP Binary Sync & MQTT QoS 1
+ * ============================================================================ */
+#if CONFIG_KX_WIFI_ENABLE_SYNC
+static char s_http_resp[512];
+static int  s_http_resp_len = 0;
+
+static EventGroupHandle_t s_mqtt_eg = NULL;
+#define MQTT_CONNECTED_BIT BIT0
+#define MQTT_PUBLISHED_BIT BIT1
+#define MQTT_ERROR_BIT     BIT2
+static int s_mqtt_expected_msg_id = -1;
+static uint32_t s_last_sync_utc = 0;
+static volatile bool s_mqtt_vitals_refresh_req = false;
+
+/* Persistent low-power MQTT session active ONLY during ACTIVE_UI (stopped in SLEEP/DEEP/PORTAL) */
+static esp_mqtt_client_handle_t s_live_mqtt = NULL;
+static volatile bool s_live_mqtt_connected = false;
+static bool s_live_wifi_up = false;
+static esp_timer_handle_t s_live_status_tmr = NULL;
+static esp_timer_handle_t s_live_boot_tmr = NULL;
+static char s_mqtt_client_id[24] = {0};
+
+static void post_storage_msg_simple(storage_msg_type_t type) {
+    if (s_queue == NULL) return;
+    storage_msg_t msg = {.type = type};
+    xQueueSend(s_queue, &msg, 0);
+}
+
+static void live_status_tmr_cb(void *arg) {
+    (void)arg;
+    post_storage_msg_simple(SYNC_MSG_LIVE_STATUS);
+}
+
+static void live_boot_tmr_cb(void *arg) {
+    (void)arg;
+    post_storage_msg_simple(SYNC_MSG_LIVE_CONNECT);
 }
 
 static esp_err_t http_evt_handler(esp_http_client_event_t *evt) {
@@ -373,27 +494,23 @@ static esp_err_t http_evt_handler(esp_http_client_event_t *evt) {
     return ESP_OK;
 }
 
-static bool wifi_fast_connect(void) {
-    if (!s_wifi_inited) {
-        esp_netif_init();
-        esp_event_loop_create_default();
-        esp_netif_create_default_wifi_sta();
-        wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
-        esp_wifi_init(&cfg);
-        s_wifi_eg = xEventGroupCreate();
-        esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID, &wifi_evt_handler, NULL);
-        esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP, &wifi_evt_handler, NULL);
-        s_wifi_inited = true;
-    }
+static bool wifi_connect_once(bool use_cache) {
+    kx_storage_wifi_ensure_inited();
+
+    kx_net_config_t net_cfg;
+    kx_net_config_get(&net_cfg);
 
     wifi_config_t wcfg = {0};
-    strncpy((char *)wcfg.sta.ssid, CONFIG_KX_WIFI_SSID, sizeof(wcfg.sta.ssid) - 1);
-    strncpy((char *)wcfg.sta.password, CONFIG_KX_WIFI_PASSWORD, sizeof(wcfg.sta.password) - 1);
-    if (s_wifi_cache_valid) {
+    strncpy((char *)wcfg.sta.ssid, net_cfg.ssid, sizeof(wcfg.sta.ssid) - 1);
+    strncpy((char *)wcfg.sta.password, net_cfg.password, sizeof(wcfg.sta.password) - 1);
+    if (use_cache && s_wifi_cache_valid) {
         memcpy(wcfg.sta.bssid, s_wifi_cached_bssid, 6);
         wcfg.sta.bssid_set = true;
         wcfg.sta.channel = s_wifi_cached_channel;
-        ESP_LOGI(TAG, "Wi-Fi Fast-Reconnect using cached BSSID ch=%u", s_wifi_cached_channel);
+        ESP_LOGI(TAG, "Wi-Fi Fast-Reconnect '%s' using cached BSSID ch=%u",
+                 net_cfg.ssid, s_wifi_cached_channel);
+    } else {
+        ESP_LOGI(TAG, "Wi-Fi connecting to '%s'...", net_cfg.ssid);
     }
 
     xEventGroupClearBits(s_wifi_eg, WIFI_CONNECTED_BIT | WIFI_FAIL_BIT);
@@ -406,13 +523,540 @@ static bool wifi_fast_connect(void) {
     if (bits & WIFI_CONNECTED_BIT) {
         return true;
     }
-    s_wifi_cache_valid = false;
     esp_wifi_stop();
     return false;
 }
+
+static bool wifi_fast_connect(void) {
+    if (s_wifi_cache_valid) {
+        if (wifi_connect_once(true)) return true;
+        ESP_LOGW(TAG, "Cached BSSID reconnect failed -> falling back to full Wi-Fi scan");
+        s_wifi_cache_valid = false;
+    }
+    return wifi_connect_once(false);
+}
+
+static void handle_mqtt_cmd_json(const char *data, int len) {
+    if (data == NULL || len <= 0 || len > 512) return;
+    char buf[516];
+    memcpy(buf, data, len);
+    buf[len] = '\0';
+
+    cJSON *root = cJSON_Parse(buf);
+    if (root == NULL) {
+        ESP_LOGW(TAG, "MQTT cmd JSON parse failed: %s", buf);
+        return;
+    }
+    cJSON *cmd_item = cJSON_GetObjectItem(root, "cmd");
+    if (!cJSON_IsString(cmd_item) || cmd_item->valuestring == NULL) {
+        cJSON_Delete(root);
+        return;
+    }
+
+    const char *cmd = cmd_item->valuestring;
+    ESP_LOGI(TAG, "MQTT cmd received: %s", cmd);
+
+    if (strcmp(cmd, "set_time") == 0) {
+        cJSON *utc = cJSON_GetObjectItem(root, "utc");
+        if (cJSON_IsNumber(utc) && utc->valuedouble >= (double)KX_TIME_VALID_EPOCH_MIN) {
+            if (kx_sys_fsm_get_state() == KX_STATE_SLEEP_MONITORING) {
+                ESP_LOGW(TAG, "Deferred set_time during SLEEP_MONITORING (monotonic clock guard)");
+            } else {
+                kx_time_set_utc((uint32_t)utc->valuedouble);
+                if (s_live_mqtt != NULL) {
+                    post_storage_msg_simple(SYNC_MSG_LIVE_STATUS);
+                }
+            }
+        }
+    } else if (strcmp(cmd, "start_sleep") == 0) {
+        kx_sys_fsm_start_sleep(KX_TRIG_APP_REMOTE);
+    } else if (strcmp(cmd, "stop_sleep") == 0) {
+        kx_sys_fsm_stop_sleep(KX_TRIG_APP_REMOTE);
+    } else if (strcmp(cmd, "set_thresholds") == 0) {
+        kx_alert_thresholds_t th;
+        kx_sys_fsm_get_thresholds(&th);
+        cJSON *hr_hi = cJSON_GetObjectItem(root, "hr_high");
+        cJSON *hr_lo = cJSON_GetObjectItem(root, "hr_low");
+        cJSON *spo2  = cJSON_GetObjectItem(root, "spo2_low");
+        cJSON *tmp   = cJSON_GetObjectItem(root, "temp_high");
+        if (cJSON_IsNumber(hr_hi)) th.hr_high_x10 = (uint16_t)(hr_hi->valuedouble * 10.0);
+        if (cJSON_IsNumber(hr_lo)) th.hr_low_x10  = (uint16_t)(hr_lo->valuedouble * 10.0);
+        if (cJSON_IsNumber(spo2))  th.spo2_low_x10 = (uint16_t)(spo2->valuedouble * 10.0);
+        if (cJSON_IsNumber(tmp))   th.temp_high_x100 = (int16_t)(tmp->valuedouble * 100.0);
+        kx_sys_fsm_set_thresholds(&th);
+    } else if (strcmp(cmd, "measure_vitals") == 0) {
+        /* Trigger TMP117 one-shot via single-owner sensor_acq_task & reply via status publish */
+        kx_pipeline_request_temp_trigger();
+        s_mqtt_vitals_refresh_req = true;
+        if (s_live_mqtt != NULL) {
+            post_storage_msg_simple(SYNC_MSG_MEASURE_REPLY);
+        }
+    } else if (strcmp(cmd, "sync_now") == 0) {
+        if (kx_sys_fsm_get_state() == KX_STATE_ACTIVE_UI) {
+            kx_sys_fsm_request_sync();
+        } else {
+            ESP_LOGI(TAG, "MQTT sync_now noted (current state=%s)",
+                     kx_fsm_state_name(kx_sys_fsm_get_state()));
+        }
+    } else if (strcmp(cmd, "ring_buzzer") == 0) {
+        kx_sys_fsm_ring_buzzer();
+    } else if (strcmp(cmd, "trigger_sos") == 0) {
+        kx_latest_vitals_t v;
+        kx_pipeline_get_latest_vitals(&v);
+        kx_sys_fsm_trigger_sos(KX_ALERT_SOS_BUTTON,
+                               2,
+                               v.hr_valid ? v.hr_x10 : KX_INVALID_U16,
+                               v.spo2_valid ? v.spo2_x10 : KX_INVALID_U16,
+                               v.temp_valid ? v.temp_c_x100 : KX_INVALID_I16);
+    } else {
+        ESP_LOGW(TAG, "Unknown MQTT cmd: %s", cmd);
+    }
+
+    cJSON_Delete(root);
+}
+
+static void mqtt_evt_handler(void *arg, esp_event_base_t base, int32_t event_id, void *event_data) {
+    (void)arg;
+    (void)base;
+    esp_mqtt_event_handle_t evt = (esp_mqtt_event_handle_t)event_data;
+    bool is_live = (s_live_mqtt != NULL && evt->client == s_live_mqtt);
+    switch ((esp_mqtt_event_id_t)event_id) {
+    case MQTT_EVENT_CONNECTED:
+        if (is_live) {
+            s_live_mqtt_connected = true;
+            char topic_cmd[64];
+            snprintf(topic_cmd, sizeof(topic_cmd), "kxwatch/%08" PRIX32 "/cmd", kx_board_get_device_id());
+            esp_mqtt_client_subscribe(evt->client, topic_cmd, 1);
+            post_storage_msg_simple(SYNC_MSG_LIVE_STATUS);
+            ESP_LOGI(TAG, "Live MQTT connected (persistent %s) -> subscribed %s",
+                     s_mqtt_client_id, topic_cmd);
+        }
+        if (s_mqtt_eg) xEventGroupSetBits(s_mqtt_eg, MQTT_CONNECTED_BIT);
+        break;
+    case MQTT_EVENT_DISCONNECTED:
+        if (is_live) {
+            s_live_mqtt_connected = false;
+        }
+        break;
+    case MQTT_EVENT_PUBLISHED:
+        if (s_mqtt_eg && (s_mqtt_expected_msg_id < 0 || evt->msg_id == s_mqtt_expected_msg_id)) {
+            xEventGroupSetBits(s_mqtt_eg, MQTT_PUBLISHED_BIT);
+        }
+        break;
+    case MQTT_EVENT_DATA:
+        handle_mqtt_cmd_json(evt->data, evt->data_len);
+        break;
+    case MQTT_EVENT_ERROR:
+        if (is_live) {
+            s_live_mqtt_connected = false;
+        }
+        if (s_mqtt_eg) xEventGroupSetBits(s_mqtt_eg, MQTT_ERROR_BIT);
+        break;
+    default:
+        break;
+    }
+}
+
+static esp_mqtt_client_handle_t mqtt_create_client_persistent(uint32_t timeout_ms, int keepalive_s) {
+    if (s_mqtt_eg == NULL) {
+        s_mqtt_eg = xEventGroupCreate();
+    }
+    if (s_mqtt_client_id[0] == '\0') {
+        snprintf(s_mqtt_client_id, sizeof(s_mqtt_client_id), "kxwatch_%08" PRIX32,
+                 kx_board_get_device_id());
+    }
+
+    kx_net_config_t net_cfg;
+    kx_net_config_get(&net_cfg);
+
+    esp_mqtt_client_config_t mcfg = {
+        .broker.address.uri = net_cfg.mqtt_uri,
+        .credentials.client_id = s_mqtt_client_id,
+        .network.timeout_ms = (int)timeout_ms,
+        .session.keepalive = keepalive_s,
+        .session.disable_clean_session = true, /* Queue QoS 1 downlink cmds in Mosquitto */
+    };
+    return esp_mqtt_client_init(&mcfg);
+}
+
+static esp_mqtt_client_handle_t mqtt_connect_transient(uint32_t timeout_ms) {
+    if (s_mqtt_eg == NULL) {
+        s_mqtt_eg = xEventGroupCreate();
+    }
+    xEventGroupClearBits(s_mqtt_eg, MQTT_CONNECTED_BIT | MQTT_PUBLISHED_BIT | MQTT_ERROR_BIT);
+    s_mqtt_expected_msg_id = -1;
+
+    kx_net_config_t net_cfg;
+    kx_net_config_get(&net_cfg);
+
+    esp_mqtt_client_handle_t client = mqtt_create_client_persistent(timeout_ms, 15);
+    if (client == NULL) return NULL;
+
+    esp_mqtt_client_register_event(client, ESP_EVENT_ANY_ID, mqtt_evt_handler, NULL);
+    if (esp_mqtt_client_start(client) != ESP_OK) {
+        esp_mqtt_client_destroy(client);
+        return NULL;
+    }
+
+    EventBits_t bits = xEventGroupWaitBits(s_mqtt_eg, MQTT_CONNECTED_BIT | MQTT_ERROR_BIT,
+                                           pdTRUE, pdFALSE, pdMS_TO_TICKS(timeout_ms));
+    if (bits & MQTT_CONNECTED_BIT) {
+        return client;
+    }
+    ESP_LOGW(TAG, "MQTT broker unreachable at %s (continuing)", net_cfg.mqtt_uri);
+    esp_mqtt_client_stop(client);
+    esp_mqtt_client_destroy(client);
+    return NULL;
+}
+
+static void mqtt_disconnect_transient(esp_mqtt_client_handle_t client) {
+    if (client == NULL) return;
+    esp_mqtt_client_stop(client);
+    esp_mqtt_client_destroy(client);
+}
+
+static void mqtt_publish_status_json(esp_mqtt_client_handle_t client,
+                                     uint32_t dev_id,
+                                     int pending_sessions) {
+    char topic_status[64];
+    snprintf(topic_status, sizeof(topic_status), "kxwatch/%08" PRIX32 "/status", dev_id);
+
+    uint32_t bat_mv = 0;
+    uint8_t bat_pct = 0;
+    kx_sys_fsm_get_cached_battery(&bat_mv, &bat_pct);
+
+    kx_latest_vitals_t v;
+    kx_pipeline_get_latest_vitals(&v);
+
+    char hr_json[16], spo2_json[16], temp_json[16];
+    if (v.hr_valid && v.hr_x10 != KX_INVALID_U16) {
+        snprintf(hr_json, sizeof(hr_json), "%.1f", v.hr_x10 / 10.0f);
+    } else {
+        strcpy(hr_json, "null");
+    }
+    if (v.spo2_valid && v.spo2_x10 != KX_INVALID_U16) {
+        snprintf(spo2_json, sizeof(spo2_json), "%.1f", v.spo2_x10 / 10.0f);
+    } else {
+        strcpy(spo2_json, "null");
+    }
+    if (v.temp_valid && v.temp_c_x100 != KX_INVALID_I16) {
+        snprintf(temp_json, sizeof(temp_json), "%.2f", v.temp_c_x100 / 100.0f);
+    } else {
+        strcpy(temp_json, "null");
+    }
+
+    uint32_t now_utc = kx_time_now_utc();
+    uint32_t sync_utc = (s_last_sync_utc > 0) ? s_last_sync_utc : now_utc;
+    const char *fsm_str = kx_fsm_state_name(kx_sys_fsm_get_state());
+
+    char status_json[384];
+    snprintf(status_json, sizeof(status_json),
+             "{\"device_id\":\"%08" PRIX32 "\",\"fsm_state\":\"%s\",\"state\":\"%s\","
+             "\"battery_pct\":%u,\"battery_mv\":%" PRIu32 ",\"wearing\":%s,"
+             "\"fw_version\":\"%u.%u\",\"last_sync_utc\":%" PRIu32 ","
+             "\"hr_bpm\":%s,\"spo2_pct\":%s,\"temp_c\":%s,"
+             "\"pending_sessions\":%d,\"acc_present\":%s,\"utc\":%" PRIu32 "}",
+             dev_id, fsm_str, fsm_str,
+             (unsigned)bat_pct, bat_mv, v.wearing ? "true" : "false",
+             (unsigned)KX_FW_VER_MAJOR, (unsigned)KX_FW_VER_MINOR, sync_utc,
+             hr_json, spo2_json, temp_json,
+             pending_sessions,
+             kx_sys_fsm_is_acc_present() ? "true" : "false",
+             now_utc);
+
+    xEventGroupClearBits(s_mqtt_eg, MQTT_PUBLISHED_BIT);
+    s_mqtt_expected_msg_id = esp_mqtt_client_publish(client, topic_status, status_json, 0, 1, 1);
+    xEventGroupWaitBits(s_mqtt_eg, MQTT_PUBLISHED_BIT, pdTRUE, pdFALSE, pdMS_TO_TICKS(2000));
+    ESP_LOGI(TAG, "MQTT QoS 1 status published -> %s", topic_status);
+}
+
+static void mqtt_exchange_status_and_cmd(int pending_sessions) {
+    esp_mqtt_client_handle_t client = mqtt_connect_transient(4000);
+    if (client == NULL) return;
+
+    uint32_t dev_id = kx_board_get_device_id();
+    char topic_cmd[64];
+    snprintf(topic_cmd, sizeof(topic_cmd), "kxwatch/%08" PRIX32 "/cmd", dev_id);
+
+    s_mqtt_vitals_refresh_req = false;
+
+    esp_mqtt_client_subscribe(client, topic_cmd, 1);
+    mqtt_publish_status_json(client, dev_id, pending_sessions);
+
+    /* Brief window to drain any queued downlink commands on kxwatch/{id}/cmd */
+    vTaskDelay(pdMS_TO_TICKS(1000));
+
+    if (s_mqtt_vitals_refresh_req) {
+        s_mqtt_vitals_refresh_req = false;
+        kx_pipeline_request_temp_read();
+        vTaskDelay(pdMS_TO_TICKS(150));
+        mqtt_publish_status_json(client, dev_id, pending_sessions);
+    }
+
+    mqtt_disconnect_transient(client);
+}
+
+static bool upload_single_kxb_http(const char *path,
+                                   const kx_session_header_t *hdr,
+                                   uint16_t *out_accepted,
+                                   uint32_t *out_server_utc) {
+    struct stat st = {0};
+    if (stat(path, &st) != 0 || st.st_size < (off_t)sizeof(kx_session_header_t)) {
+        return false;
+    }
+
+    uint8_t *payload = (uint8_t *)heap_caps_malloc(st.st_size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+    if (!payload) payload = (uint8_t *)malloc(st.st_size);
+    FILE *f = fopen(path, "rb");
+    if (!payload || !f || fread(payload, 1, st.st_size, f) != (size_t)st.st_size) {
+        if (f) fclose(f);
+        if (payload) free(payload);
+        ESP_LOGE(TAG, "Failed to read %s (%ld B) into RAM", path, (long)st.st_size);
+        return false;
+    }
+    fclose(f);
+
+    uint32_t dev_now_utc = kx_time_now_utc();
+    char hdr_dev[16], hdr_sess[16], hdr_utc[16];
+    snprintf(hdr_dev, sizeof(hdr_dev), "%08" PRIX32, hdr->device_id);
+    snprintf(hdr_sess, sizeof(hdr_sess), "%" PRIu32, hdr->session_id);
+    snprintf(hdr_utc, sizeof(hdr_utc), "%" PRIu32, dev_now_utc);
+
+    kx_net_config_t net_cfg;
+    kx_net_config_get(&net_cfg);
+
+    s_http_resp_len = 0;
+    s_http_resp[0] = '\0';
+    esp_http_client_config_t hcfg = {
+        .url = net_cfg.backend_url,
+        .method = HTTP_METHOD_POST,
+        .timeout_ms = 10000,
+        .event_handler = http_evt_handler,
+    };
+    esp_http_client_handle_t client = esp_http_client_init(&hcfg);
+    if (client == NULL) {
+        ESP_LOGE(TAG, "esp_http_client_init failed (out of memory)");
+        free(payload);
+        return false;
+    }
+    esp_http_client_set_header(client, "Content-Type", "application/octet-stream");
+    esp_http_client_set_header(client, "X-Device-ID", hdr_dev);
+    esp_http_client_set_header(client, "X-Session-ID", hdr_sess);
+    esp_http_client_set_header(client, "X-Device-Now-UTC", hdr_utc);
+    esp_http_client_set_post_field(client, (const char *)payload, st.st_size);
+
+    bool ok = false;
+    esp_err_t perr = esp_http_client_perform(client);
+    int status = esp_http_client_get_status_code(client);
+    if (perr == ESP_OK && status == 200) {
+        cJSON *root = cJSON_Parse(s_http_resp);
+        if (root) {
+            cJSON *acc = cJSON_GetObjectItem(root, "accepted_epochs");
+            cJSON *sutc = cJSON_GetObjectItem(root, "server_utc");
+            if (cJSON_IsNumber(sutc) && out_server_utc) {
+                *out_server_utc = (uint32_t)sutc->valuedouble;
+            }
+            if (cJSON_IsNumber(acc) && acc->valueint == (int)hdr->epoch_count) {
+                ok = true;
+                if (out_accepted) *out_accepted = (uint16_t)acc->valueint;
+            } else {
+                ESP_LOGW(TAG, "ACK mismatch for %s: resp=%s", path, s_http_resp);
+            }
+            cJSON_Delete(root);
+        }
+    } else {
+        ESP_LOGW(TAG, "HTTP POST %s failed: err=%s status=%d resp=%s",
+                 path, esp_err_to_name(perr), status, s_http_resp);
+    }
+
+    esp_http_client_cleanup(client);
+    free(payload);
+    return ok;
+}
+
+static void live_mqtt_stop(bool publish_final_status) {
+    if (s_live_status_tmr != NULL) {
+        esp_timer_stop(s_live_status_tmr);
+    }
+    if (s_live_mqtt != NULL) {
+        if (publish_final_status && s_live_mqtt_connected) {
+            int pend = collect_pending_kxb_files(s_pending_paths, KX_MAX_PENDING_FILES);
+            mqtt_publish_status_json(s_live_mqtt, kx_board_get_device_id(), pend);
+        }
+        esp_mqtt_client_handle_t c = s_live_mqtt;
+        s_live_mqtt = NULL;
+        s_live_mqtt_connected = false;
+        esp_mqtt_client_stop(c);
+        esp_mqtt_client_destroy(c);
+    }
+    if (s_live_wifi_up) {
+        esp_wifi_stop();
+        s_live_wifi_up = false;
+        s_wifi_sta_connected = false;
+        ESP_LOGI(TAG, "ACTIVE_UI live Wi-Fi/MQTT stopped cleanly (0 mA radio)");
+    }
+}
+
+static void live_mqtt_ensure_connected(wifi_ps_type_t ps_mode, int64_t status_period_us) {
+    if (kx_net_portal_is_active()) {
+        return;
+    }
+    if (s_live_wifi_up && !s_wifi_sta_connected) {
+        live_mqtt_stop(false);
+    }
+
+    if (s_live_mqtt != NULL && s_live_wifi_up && s_wifi_sta_connected) {
+        esp_wifi_set_ps(ps_mode);
+        if (s_live_status_tmr != NULL) {
+            esp_timer_stop(s_live_status_tmr);
+            esp_timer_start_periodic(s_live_status_tmr, status_period_us);
+        }
+        if (s_live_mqtt_connected) {
+            post_storage_msg_simple(SYNC_MSG_LIVE_STATUS);
+        }
+        return;
+    }
+
+    kx_net_config_t net_cfg;
+    kx_net_config_get(&net_cfg);
+    if (net_cfg.ssid[0] == '\0' || net_cfg.mqtt_uri[0] == '\0') {
+        return;
+    }
+
+    if (!s_live_wifi_up) {
+        if (!wifi_fast_connect()) {
+            ESP_LOGW(TAG, "Live Wi-Fi connect skipped (AP '%s' unreachable)", net_cfg.ssid);
+            return;
+        }
+        s_live_wifi_up = true;
+    }
+    esp_wifi_set_ps(ps_mode);
+
+    if (s_live_mqtt == NULL) {
+        if (s_mqtt_eg == NULL) {
+            s_mqtt_eg = xEventGroupCreate();
+        }
+        xEventGroupClearBits(s_mqtt_eg, MQTT_CONNECTED_BIT | MQTT_ERROR_BIT);
+        s_live_mqtt = mqtt_create_client_persistent(4000, 30);
+        if (s_live_mqtt == NULL) {
+            live_mqtt_stop(false);
+            return;
+        }
+        esp_mqtt_client_register_event(s_live_mqtt, ESP_EVENT_ANY_ID, mqtt_evt_handler, NULL);
+        if (esp_mqtt_client_start(s_live_mqtt) != ESP_OK) {
+            live_mqtt_stop(false);
+            return;
+        }
+        EventBits_t bits = xEventGroupWaitBits(s_mqtt_eg, MQTT_CONNECTED_BIT | MQTT_ERROR_BIT,
+                                               pdTRUE, pdFALSE, pdMS_TO_TICKS(4500));
+        if (!(bits & MQTT_CONNECTED_BIT)) {
+            ESP_LOGW(TAG, "Live MQTT broker unreachable (%s) -> stopping radio", net_cfg.mqtt_uri);
+            live_mqtt_stop(false);
+            return;
+        }
+    }
+
+    if (s_live_status_tmr == NULL) {
+        esp_timer_create_args_t ta = {.callback = live_status_tmr_cb, .name = "kx_mqtt_stat"};
+        esp_timer_create(&ta, &s_live_status_tmr);
+    }
+    if (s_live_status_tmr != NULL) {
+        esp_timer_stop(s_live_status_tmr);
+        esp_timer_start_periodic(s_live_status_tmr, status_period_us);
+    }
+}
+
+static void live_mqtt_start_if_active_ui(void) {
+    if (kx_sys_fsm_get_state() != KX_STATE_ACTIVE_UI || kx_net_portal_is_active()) {
+        return;
+    }
+    live_mqtt_ensure_connected(WIFI_PS_MIN_MODEM, 8LL * 1000000LL);
+}
+
+#if CONFIG_KX_SLEEP_KEEP_MQTT_ALIVE
+static void live_mqtt_enter_sleep_mode(void) {
+    if (kx_sys_fsm_get_state() != KX_STATE_SLEEP_MONITORING || kx_net_portal_is_active()) {
+        return;
+    }
+    live_mqtt_ensure_connected(WIFI_PS_MAX_MODEM, 30LL * 1000000LL);
+    if (s_live_wifi_up) {
+        ESP_LOGI(TAG, "SLEEP_MONITORING live MQTT kept alive (WIFI_PS_MAX_MODEM, 30s status)");
+    }
+}
 #endif
 
+static void handle_live_status_publish(void) {
+    if (kx_net_portal_is_active()) return;
+    kx_fsm_state_t st = kx_sys_fsm_get_state();
+#if CONFIG_KX_SLEEP_KEEP_MQTT_ALIVE
+    bool can_reconn = (st == KX_STATE_ACTIVE_UI || st == KX_STATE_SLEEP_MONITORING);
+#else
+    bool can_reconn = (st == KX_STATE_ACTIVE_UI);
+#endif
+    if (s_live_wifi_up && !s_wifi_sta_connected) {
+        if (can_reconn) {
+            /* Gentle periodic reconnect attempt if router dropped STA */
+            esp_wifi_connect();
+        }
+        return;
+    }
+    if (s_live_mqtt == NULL || !s_live_mqtt_connected) return;
+    int pend = collect_pending_kxb_files(s_pending_paths, KX_MAX_PENDING_FILES);
+    mqtt_publish_status_json(s_live_mqtt, kx_board_get_device_id(), pend);
+}
+
+static void handle_measure_vitals_reply(void) {
+    if (s_live_mqtt == NULL || !s_live_mqtt_connected) return;
+    vTaskDelay(pdMS_TO_TICKS(220));
+    kx_pipeline_request_temp_read();
+    vTaskDelay(pdMS_TO_TICKS(80));
+    handle_live_status_publish();
+}
+#endif
+
+static void handle_portal_stop(bool saved);
+
+static void handle_portal_start(void) {
+    if (kx_net_portal_is_active()) return;
+#if CONFIG_KX_WIFI_ENABLE_SYNC
+    live_mqtt_stop(false);
+#endif
+    if (!s_portal_locks_held) {
+        acquire_flash_wifi_locks();
+        s_portal_locks_held = true;
+    }
+    if (kx_net_portal_start(NULL) != ESP_OK) {
+        handle_portal_stop(false);
+    }
+}
+
+static void handle_portal_stop(bool saved) {
+    bool was_active = kx_net_portal_is_active();
+    kx_net_portal_stop(false, saved);
+    if (s_portal_locks_held) {
+        release_flash_wifi_locks();
+        s_portal_locks_held = false;
+    }
+    if (was_active || saved) {
+        kx_net_config_t cur;
+        kx_net_config_get(&cur);
+        kx_portal_done_evt_t done = {.saved = saved};
+        strncpy(done.ssid, cur.ssid, sizeof(done.ssid) - 1);
+        done.ssid[sizeof(done.ssid) - 1] = '\0';
+        esp_event_post_to(kx_events_get_loop(), KX_EVENTS, KX_EVT_WIFI_PORTAL_STOP,
+                          &done, sizeof(done), pdMS_TO_TICKS(100));
+#if CONFIG_KX_WIFI_ENABLE_SYNC
+        if (saved && kx_sys_fsm_get_state() == KX_STATE_ACTIVE_UI) {
+            post_storage_msg_simple(SYNC_MSG_LIVE_CONNECT);
+        }
+#endif
+    }
+}
+
 static void handle_sync_batch(void) {
+    if (kx_net_portal_is_active()) {
+        handle_portal_stop(false);
+    }
     acquire_flash_wifi_locks();
 
     kx_sync_done_evt_t done = {
@@ -422,83 +1066,93 @@ static void handle_sync_batch(void) {
         .server_utc = 0,
     };
 
-    if (s_active_path[0] == '\0') {
-        release_flash_wifi_locks();
-        esp_event_post_to(kx_events_get_loop(), KX_EVENTS, KX_EVT_SYNC_DONE,
-                          &done, sizeof(done), pdMS_TO_TICKS(100));
-        return;
-    }
-
-    kx_session_header_t hdr;
-    uint16_t valid_epochs = 0, crc_errs = 0;
-    bool file_ok = verify_kxb_file(s_active_path, &hdr, &valid_epochs, &crc_errs);
-    uint32_t dev_now_utc = kx_time_now_utc();
-    struct stat st = {0};
-    stat(s_active_path, &st);
-
-    ESP_LOGI(TAG, "SYNC_BATCH | File=%s (%ld B) | Epochs=%u | CRC_Err=%u | X-Device-Now-UTC=%" PRIu32,
-             s_active_path, (long)st.st_size, (unsigned)valid_epochs, (unsigned)crc_errs, dev_now_utc);
+    int n_files = collect_pending_kxb_files(s_pending_paths, KX_MAX_PENDING_FILES);
+    ESP_LOGI(TAG, "SYNC_BATCH | Found %d pending .kxb file(s) on LittleFS", n_files);
 
 #if CONFIG_KX_WIFI_ENABLE_SYNC
-    if (file_ok && wifi_fast_connect()) {
-        uint8_t *payload = (uint8_t *)heap_caps_malloc(st.st_size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
-        if (!payload) payload = (uint8_t *)malloc(st.st_size);
-        FILE *f = fopen(s_active_path, "rb");
-        if (payload && f && fread(payload, 1, st.st_size, f) == (size_t)st.st_size) {
-            char hdr_dev[16], hdr_sess[16], hdr_utc[16];
-            snprintf(hdr_dev, sizeof(hdr_dev), "%08" PRIX32, hdr.device_id);
-            snprintf(hdr_sess, sizeof(hdr_sess), "%" PRIu32, hdr.session_id);
-            snprintf(hdr_utc, sizeof(hdr_utc), "%" PRIu32, dev_now_utc);
-
-            s_http_resp_len = 0;
-            s_http_resp[0] = '\0';
-            esp_http_client_config_t hcfg = {
-                .url = CONFIG_KX_BACKEND_SYNC_URL,
-                .method = HTTP_METHOD_POST,
-                .timeout_ms = 8000,
-                .event_handler = http_evt_handler,
-            };
-            esp_http_client_handle_t client = esp_http_client_init(&hcfg);
-            esp_http_client_set_header(client, "Content-Type", "application/octet-stream");
-            esp_http_client_set_header(client, "X-Device-ID", hdr_dev);
-            esp_http_client_set_header(client, "X-Session-ID", hdr_sess);
-            esp_http_client_set_header(client, "X-Device-Now-UTC", hdr_utc);
-            esp_http_client_set_post_field(client, (const char *)payload, st.st_size);
-
-            if (esp_http_client_perform(client) == ESP_OK &&
-                esp_http_client_get_status_code(client) == 200) {
-                cJSON *root = cJSON_Parse(s_http_resp);
-                if (root) {
-                    cJSON *acc = cJSON_GetObjectItem(root, "accepted_epochs");
-                    cJSON *sutc = cJSON_GetObjectItem(root, "server_utc");
-                    if (cJSON_IsNumber(acc) && acc->valueint == hdr.epoch_count) {
-                        done.success = true;
-                        done.accepted_epochs = (uint16_t)acc->valueint;
-                    }
-                    if (cJSON_IsNumber(sutc)) {
-                        done.server_utc = (uint32_t)sutc->valuedouble;
-                    }
-                    cJSON_Delete(root);
-                }
-            }
-            esp_http_client_cleanup(client);
+    if (s_live_wifi_up && !s_wifi_sta_connected) {
+        live_mqtt_stop(false);
+    }
+    bool wifi_ok = (s_live_wifi_up && s_wifi_sta_connected) || wifi_fast_connect();
+    if (wifi_ok) {
+        if (s_live_wifi_up) {
+            esp_wifi_set_ps(WIFI_PS_MIN_MODEM);
         }
-        if (f) fclose(f);
-        if (payload) free(payload);
-        esp_wifi_stop();
+        if (s_live_mqtt != NULL && s_live_mqtt_connected) {
+            /* Push SYNC_BATCH state immediately so the app shows syncing in realtime */
+            mqtt_publish_status_json(s_live_mqtt, kx_board_get_device_id(), n_files);
+        }
+        int uploaded = 0;
+        int removed = 0;
+        uint16_t total_accepted = 0;
+
+        for (int i = 0; i < n_files; i++) {
+            kx_session_header_t hdr;
+            uint16_t valid_epochs = 0, crc_errs = 0;
+            bool file_ok = verify_kxb_file(s_pending_paths[i], &hdr, &valid_epochs, &crc_errs);
+            if (!file_ok) {
+                ESP_LOGW(TAG, "Skipping corrupt file %s (crc_errs=%u)", s_pending_paths[i], (unsigned)crc_errs);
+                continue;
+            }
+            if (valid_epochs == 0) {
+                ESP_LOGW(TAG, "Removing empty 0-epoch file %s", s_pending_paths[i]);
+                unlink(s_pending_paths[i]);
+                removed++;
+                continue;
+            }
+
+            uint16_t accepted = 0;
+            uint32_t srv_utc = 0;
+            if (upload_single_kxb_http(s_pending_paths[i], &hdr, &accepted, &srv_utc)) {
+                uploaded++;
+                removed++;
+                total_accepted += accepted;
+                done.session_id = hdr.session_id;
+                if (srv_utc >= KX_TIME_VALID_EPOCH_MIN) {
+                    done.server_utc = srv_utc;
+                    s_last_sync_utc = srv_utc;
+                    kx_time_set_utc(srv_utc);
+                } else {
+                    s_last_sync_utc = kx_time_now_utc();
+                }
+                /* Per docs/02: remove .kxb ONLY after verified HTTP 200 & accepted_epochs match */
+                unlink(s_pending_paths[i]);
+                ESP_LOGI(TAG, "Synced & removed %s (%u epochs, server_utc=%" PRIu32 ")",
+                         s_pending_paths[i], (unsigned)accepted, srv_utc);
+            }
+        }
+
+        int remaining = n_files - removed;
+        if (s_live_mqtt != NULL && s_live_mqtt_connected) {
+            mqtt_publish_status_json(s_live_mqtt, kx_board_get_device_id(),
+                                     remaining > 0 ? remaining : 0);
+        } else {
+            mqtt_exchange_status_and_cmd(remaining > 0 ? remaining : 0);
+            if (!s_live_wifi_up) {
+                esp_wifi_stop();
+                s_wifi_sta_connected = false;
+            }
+        }
+
+        done.success = (n_files == 0 || uploaded > 0 || removed == n_files);
+        done.accepted_epochs = total_accepted;
+    } else {
+        ESP_LOGW(TAG, "Wi-Fi connect failed -> keeping %d .kxb file(s) safely on LittleFS", n_files);
     }
 #else
-    /* Offline Mock Dry-Run: verify binary file + simulate Backend JSON ACK with server_utc */
-    if (file_ok) {
-        done.success = true;
-        done.accepted_epochs = valid_epochs;
-        done.server_utc = kx_time_is_synced() ? dev_now_utc : 1795850412UL;
-        ESP_LOGI(TAG,
-                 "[MOCK SYNC ACK] POST %s | X-Device-ID=%08" PRIX32 " | X-Session-ID=%" PRIu32
-                 " | X-Device-Now-UTC=%" PRIu32 " -> {\"status\":\"ok\",\"accepted_epochs\":%u,\"crc_errors\":0,\"server_utc\":%" PRIu32 "}",
-                 CONFIG_KX_BACKEND_SYNC_URL, hdr.device_id, hdr.session_id,
-                 dev_now_utc, (unsigned)done.accepted_epochs, done.server_utc);
+    uint16_t verified_epochs = 0;
+    for (int i = 0; i < n_files; i++) {
+        kx_session_header_t hdr;
+        uint16_t valid = 0, errs = 0;
+        if (verify_kxb_file(s_pending_paths[i], &hdr, &valid, &errs)) {
+            verified_epochs += valid;
+            done.session_id = hdr.session_id;
+        }
     }
+    ESP_LOGI(TAG, "SYNC_BATCH [OFFLINE_DRYRUN] | Verified %u epoch(s) across %d .kxb file(s)",
+             (unsigned)verified_epochs, n_files);
+    done.success = true;
+    done.accepted_epochs = verified_epochs;
 #endif
 
     release_flash_wifi_locks();
@@ -516,6 +1170,42 @@ static void handle_alert_packet(const kx_alert_packet_t *pkt) {
              (pkt->spo2_x10 != KX_INVALID_U16) ? (pkt->spo2_x10 / 10.0f) : -1.0f,
              (pkt->temp_c_x100 != KX_INVALID_I16) ? (pkt->temp_c_x100 / 100.0f) : -1.0f,
              (unsigned)pkt->battery_pct);
+
+#if CONFIG_KX_WIFI_ENABLE_SYNC
+    if (!crc_ok) return;
+    if (kx_net_portal_is_active()) {
+        handle_portal_stop(false);
+    }
+    acquire_flash_wifi_locks();
+    char topic[64];
+    snprintf(topic, sizeof(topic), "kxwatch/%08" PRIX32 "/alert", pkt->device_id);
+    if (s_live_mqtt != NULL && s_live_mqtt_connected) {
+        /* Instant alert publish (<50ms) over live ACTIVE_UI MQTT connection */
+        xEventGroupClearBits(s_mqtt_eg, MQTT_PUBLISHED_BIT);
+        s_mqtt_expected_msg_id = esp_mqtt_client_publish(
+            s_live_mqtt, topic, (const char *)pkt, (int)sizeof(*pkt), 1, 0);
+        EventBits_t pub = xEventGroupWaitBits(
+            s_mqtt_eg, MQTT_PUBLISHED_BIT, pdTRUE, pdFALSE, pdMS_TO_TICKS(3000));
+        ESP_LOGI(TAG, "MQTT QoS 1 ALERT publish [LIVE] (%s) -> %s",
+                 (pub & MQTT_PUBLISHED_BIT) ? "PUBACK OK" : "TIMEOUT", topic);
+    } else if (wifi_fast_connect()) {
+        esp_mqtt_client_handle_t client = mqtt_connect_transient(4000);
+        if (client != NULL) {
+            xEventGroupClearBits(s_mqtt_eg, MQTT_PUBLISHED_BIT);
+            s_mqtt_expected_msg_id = esp_mqtt_client_publish(
+                client, topic, (const char *)pkt, (int)sizeof(*pkt), 1, 0);
+            EventBits_t pub = xEventGroupWaitBits(
+                s_mqtt_eg, MQTT_PUBLISHED_BIT, pdTRUE, pdFALSE, pdMS_TO_TICKS(3000));
+            ESP_LOGI(TAG, "MQTT QoS 1 ALERT publish (%s) -> %s",
+                     (pub & MQTT_PUBLISHED_BIT) ? "PUBACK OK" : "TIMEOUT", topic);
+            mqtt_disconnect_transient(client);
+        }
+        esp_wifi_stop();
+    } else {
+        ESP_LOGE(TAG, "ALERT_SOS Wi-Fi connect failed — alert could not be pushed over MQTT");
+    }
+    release_flash_wifi_locks();
+#endif
 }
 
 /* --- Downstream epoch sink & event bridge --- */
@@ -549,6 +1239,38 @@ static void on_kx_event(void *arg, esp_event_base_t base, int32_t id, void *data
     case KX_EVT_LIST_SESSIONS:
         msg.type = SYNC_MSG_LIST_FILES;
         break;
+    case KX_EVT_WIFI_PORTAL_START:
+        msg.type = SYNC_MSG_PORTAL_START;
+        break;
+    case KX_EVT_WIFI_PORTAL_STOP:
+        /* Ignore self-emitted stop notifications; only stop if portal is still running */
+        if (!kx_net_portal_is_active()) return;
+        msg.type = SYNC_MSG_PORTAL_STOP;
+        msg.u.portal_saved = false;
+        break;
+    case KX_EVT_STATE_CHANGED:
+        if (data != NULL) {
+            const kx_state_change_evt_t *se = (const kx_state_change_evt_t *)data;
+            if (se->new_state == KX_STATE_OFF_WRIST_DEEP_SLEEP) {
+                msg.type = SYNC_MSG_LIVE_DISCONNECT;
+                break;
+            } else if (se->new_state == KX_STATE_SLEEP_MONITORING) {
+#if CONFIG_KX_WIFI_ENABLE_SYNC && CONFIG_KX_SLEEP_KEEP_MQTT_ALIVE
+                msg.type = SYNC_MSG_LIVE_SLEEP_MODE;
+#else
+                msg.type = SYNC_MSG_LIVE_DISCONNECT;
+#endif
+                break;
+            } else if (se->new_state == KX_STATE_ACTIVE_UI) {
+                msg.type = SYNC_MSG_LIVE_CONNECT;
+                break;
+            } else if (se->new_state == KX_STATE_SYNC_BATCH ||
+                       se->new_state == KX_STATE_ALERT_SOS) {
+                msg.type = SYNC_MSG_LIVE_STATUS;
+                break;
+            }
+        }
+        return;
     default:
         return;
     }
@@ -557,8 +1279,30 @@ static void on_kx_event(void *arg, esp_event_base_t base, int32_t id, void *data
 
 static void storage_sync_task(void *arg) {
     (void)arg;
-    ESP_LOGI(TAG, "storage_sync_task running on Core %d (Prio %u) | Buffer=%u epochs (256B)",
-             xPortGetCoreID(), (unsigned)uxTaskPriorityGet(NULL), (unsigned)KX_EPOCH_RAM_BUF_CAP);
+    ESP_LOGI(TAG, "storage_sync_task running on Core %d (Prio %u) | Buffer=%u epochs (256B) | WiFiSync=%s | SleepMQTT=%s",
+             xPortGetCoreID(), (unsigned)uxTaskPriorityGet(NULL), (unsigned)KX_EPOCH_RAM_BUF_CAP,
+#if CONFIG_KX_WIFI_ENABLE_SYNC
+             "REAL_HTTP_MQTT",
+#if CONFIG_KX_SLEEP_KEEP_MQTT_ALIVE
+             "MAX_MODEM_ALIVE"
+#else
+             "RADIO_OFF"
+#endif
+#else
+             "OFFLINE_DRYRUN",
+             "RADIO_OFF"
+#endif
+    );
+
+#if CONFIG_KX_WIFI_ENABLE_SYNC
+    /* Cold-boot auto-connect into live ACTIVE_UI MQTT after UI/sensors settle (1.5s) */
+    if (s_live_boot_tmr == NULL) {
+        esp_timer_create_args_t bta = {.callback = live_boot_tmr_cb, .name = "kx_mqtt_boot"};
+        if (esp_timer_create(&bta, &s_live_boot_tmr) == ESP_OK) {
+            esp_timer_start_once(s_live_boot_tmr, 1500LL * 1000LL);
+        }
+    }
+#endif
 
     storage_msg_t msg;
     while (1) {
@@ -573,6 +1317,33 @@ static void storage_sync_task(void *arg) {
         case SYNC_MSG_SYNC_BATCH:    handle_sync_batch();                break;
         case SYNC_MSG_ALERT_PKT:     handle_alert_packet(&msg.u.alert);  break;
         case SYNC_MSG_LIST_FILES:    list_littlefs_sessions();           break;
+        case SYNC_MSG_PORTAL_START:    handle_portal_start();              break;
+        case SYNC_MSG_PORTAL_STOP:     handle_portal_stop(msg.u.portal_saved); break;
+        case SYNC_MSG_LIVE_CONNECT:
+#if CONFIG_KX_WIFI_ENABLE_SYNC
+            live_mqtt_start_if_active_ui();
+#endif
+            break;
+        case SYNC_MSG_LIVE_SLEEP_MODE:
+#if CONFIG_KX_WIFI_ENABLE_SYNC && CONFIG_KX_SLEEP_KEEP_MQTT_ALIVE
+            live_mqtt_enter_sleep_mode();
+#endif
+            break;
+        case SYNC_MSG_LIVE_DISCONNECT:
+#if CONFIG_KX_WIFI_ENABLE_SYNC
+            live_mqtt_stop(true);
+#endif
+            break;
+        case SYNC_MSG_LIVE_STATUS:
+#if CONFIG_KX_WIFI_ENABLE_SYNC
+            handle_live_status_publish();
+#endif
+            break;
+        case SYNC_MSG_MEASURE_REPLY:
+#if CONFIG_KX_WIFI_ENABLE_SYNC
+            handle_measure_vitals_reply();
+#endif
+            break;
         }
     }
 }
@@ -584,6 +1355,9 @@ esp_err_t kx_storage_sync_init(void) {
         err = nvs_flash_init();
     }
     if (err != ESP_OK) return err;
+
+    /* Load persisted Wi-Fi / Backend / MQTT settings from NVS ("kx_net") */
+    kx_net_config_init();
 
     err = mount_littlefs();
     if (err != ESP_OK) return err;
@@ -606,11 +1380,14 @@ esp_err_t kx_storage_sync_init(void) {
     esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_SYNC_REQUEST, on_kx_event, NULL);
     esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_ALERT_TRIGGER, on_kx_event, NULL);
     esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_LIST_SESSIONS, on_kx_event, NULL);
+    esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_WIFI_PORTAL_START, on_kx_event, NULL);
+    esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_WIFI_PORTAL_STOP, on_kx_event, NULL);
+    esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_STATE_CHANGED, on_kx_event, NULL);
     return ESP_OK;
 }
 
 esp_err_t kx_storage_sync_start(void) {
-    /* Core 0, Priority 4, Stack 6 KB in INTERNAL RAM (required for Flash/LittleFS!) */
-    BaseType_t ok = xTaskCreatePinnedToCore(storage_sync_task, "storage_sync_task", 6144, NULL, 4, NULL, 0);
+    /* Core 0, Priority 4, Stack 8 KB in INTERNAL RAM (required for Flash/LittleFS + HTTP/MQTT) */
+    BaseType_t ok = xTaskCreatePinnedToCore(storage_sync_task, "storage_sync_task", 8192, NULL, 4, NULL, 0);
     return (ok == pdPASS) ? ESP_OK : ESP_ERR_NO_MEM;
 }

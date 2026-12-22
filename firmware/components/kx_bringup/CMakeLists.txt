@@ -6,6 +6,7 @@ idf_component_register(
     REQUIRES
         kx_board
         kx_drivers
+        kx_dsp
         esp_timer
         driver
 )

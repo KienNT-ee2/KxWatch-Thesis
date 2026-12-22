@@ -40,29 +40,63 @@ static esp_err_t read_regs(uint8_t reg, uint8_t *dst, size_t len) {
 esp_err_t kx_max30102_init(i2c_master_bus_handle_t bus) {
     if (bus == NULL) return ESP_ERR_INVALID_ARG;
 
-    if (s_dev == NULL) {
+    if (s_dev != NULL) {
+        (void)i2c_master_bus_rm_device(s_dev);
+        s_dev = NULL;
+    }
+
+    /* Try 400 kHz first, fall back to 100 kHz if I2C0 pull-ups are weak/DNP */
+    static const uint32_t k_freqs[] = {
+        KX_I2C_SENS_FREQ_HZ,
+        KX_I2C_SENS_SAFE_FREQ_HZ,
+    };
+
+    esp_err_t last_err = ESP_ERR_NOT_FOUND;
+    for (size_t fi = 0; fi < (sizeof(k_freqs) / sizeof(k_freqs[0])); fi++) {
+        uint32_t freq = k_freqs[fi];
         i2c_device_config_t dev_cfg = {
             .dev_addr_length = I2C_ADDR_BIT_LEN_7,
             .device_address = KX_I2C_ADDR_MAX30102,
-            .scl_speed_hz = KX_I2C_SENS_FREQ_HZ,
+            .scl_speed_hz = freq,
         };
         esp_err_t err = i2c_master_bus_add_device(bus, &dev_cfg, &s_dev);
-        if (err != ESP_OK) return err;
+        if (err != ESP_OK) {
+            last_err = err;
+            continue;
+        }
+
+        uint8_t part_id = 0;
+        err = kx_max30102_read_part_id(&part_id);
+        if (err == ESP_OK && part_id == MAX30102_PART_ID_VAL) {
+            ESP_LOGI(TAG, "Detected MAX30102 at 7-bit 0x%02X @ %lu Hz | PART_ID=0x%02X",
+                     KX_I2C_ADDR_MAX30102, (unsigned long)freq, part_id);
+            /* Soft reset */
+            err = write_reg(REG_MODE_CONFIG, 0x40);
+            if (err != ESP_OK) {
+                (void)i2c_master_bus_rm_device(s_dev);
+                s_dev = NULL;
+                last_err = err;
+                continue;
+            }
+            vTaskDelay(pdMS_TO_TICKS(10));
+            return ESP_OK;
+        }
+
+        if (err == ESP_OK) {
+            ESP_LOGW(TAG, "Addr 0x%02X @ %lu Hz replied unexpected PART_ID=0x%02X (expected 0x%02X)",
+                     KX_I2C_ADDR_MAX30102, (unsigned long)freq, part_id, MAX30102_PART_ID_VAL);
+            last_err = ESP_ERR_INVALID_RESPONSE;
+        } else {
+            last_err = err;
+        }
+
+        (void)i2c_master_bus_rm_device(s_dev);
+        s_dev = NULL;
     }
 
-    uint8_t part_id = 0;
-    esp_err_t err = kx_max30102_read_part_id(&part_id);
-    if (err != ESP_OK) return err;
-    if (part_id != MAX30102_PART_ID_VAL) {
-        ESP_LOGE(TAG, "Unexpected PART_ID=0x%02X (expected 0x%02X)", part_id, MAX30102_PART_ID_VAL);
-        return ESP_ERR_INVALID_RESPONSE;
-    }
-
-    /* Soft reset */
-    err = write_reg(REG_MODE_CONFIG, 0x40);
-    if (err != ESP_OK) return err;
-    vTaskDelay(pdMS_TO_TICKS(10));
-    return ESP_OK;
+    ESP_LOGE(TAG, "MAX30102 not found at 7-bit 0x%02X @ 400k/100k (%s)",
+             KX_I2C_ADDR_MAX30102, esp_err_to_name(last_err));
+    return last_err;
 }
 
 esp_err_t kx_max30102_read_part_id(uint8_t *out_id) {
@@ -80,12 +114,12 @@ esp_err_t kx_max30102_config_sleep_fifo(uint8_t led_red_pa, uint8_t led_ir_pa) {
     err = write_reg(REG_FIFO_RD_PTR, 0x00);
     if (err != ESP_OK) return err;
 
-    /* SMP_AVE=1 (0x00), FIFO_ROLLOVER_EN=1 (0x10), A_FULL=7 (32-7=25 samples = 0.5s @ 50Hz) */
-    err = write_reg(REG_FIFO_CONFIG, 0x17);
+    /* SMP_AVE=4 (0x40), FIFO_ROLLOVER_EN=1 (0x10), A_FULL=7 (32-7=25 samples = 0.5s @ 50Hz eff) */
+    err = write_reg(REG_FIFO_CONFIG, 0x57);
     if (err != ESP_OK) return err;
 
-    /* ADC_RGE=4096nA (0x20), SR=50Hz (0x00), LED_PW=411us 18-bit (0x03) */
-    err = write_reg(REG_SPO2_CONFIG, 0x23);
+    /* ADC_RGE=8192nA (0x40), SR=200Hz (0x08 -> /4 avg = 50Hz FIFO), LED_PW=411us 18-bit (0x03) */
+    err = write_reg(REG_SPO2_CONFIG, 0x4B);
     if (err != ESP_OK) return err;
 
     err = write_reg(REG_LED1_PA, led_red_pa);
@@ -101,6 +135,12 @@ esp_err_t kx_max30102_config_sleep_fifo(uint8_t led_red_pa, uint8_t led_ir_pa) {
 
     /* SpO2 mode (Red + IR) */
     return write_reg(REG_MODE_CONFIG, 0x03);
+}
+
+esp_err_t kx_max30102_set_led_pa(uint8_t led_red_pa, uint8_t led_ir_pa) {
+    esp_err_t err = write_reg(REG_LED1_PA, led_red_pa);
+    if (err != ESP_OK) return err;
+    return write_reg(REG_LED2_PA, led_ir_pa);
 }
 
 esp_err_t kx_max30102_set_shutdown(bool enable) {
@@ -120,12 +160,14 @@ esp_err_t kx_max30102_read_fifo(kx_ppg_sample_t *out, uint16_t max_samples, uint
     if (err != ESP_OK) return err;
 
     uint8_t wr_ptr = ptrs[0] & 0x1FU;
+    uint8_t ovf_cnt = ptrs[1] & 0x1FU;
     uint8_t rd_ptr = ptrs[2] & 0x1FU;
     uint16_t avail = (uint16_t)((wr_ptr - rd_ptr) & 0x1FU);
-    if (avail == 0 && (intr[0] & 0x80U)) {
+    if (avail == 0 && ((intr[0] & 0x80U) || ovf_cnt > 0U)) {
         avail = 32;
     }
     if (avail > max_samples) avail = max_samples;
+    if (avail > KX_MAX_BATCH_SAMPLES) avail = KX_MAX_BATCH_SAMPLES;
     if (avail == 0) return ESP_OK;
 
     uint8_t buf[KX_MAX_BATCH_SAMPLES * 6];

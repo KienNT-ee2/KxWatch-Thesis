@@ -1,6 +1,7 @@
 #include "kx_sleep_algo.h"
 
 #include <math.h>
+#include <stdlib.h>
 #include <string.h>
 
 void kx_sleep_algo_init(kx_sleep_algo_ctx_t *ctx) {
@@ -106,9 +107,12 @@ void kx_sleep_algo_compute_metrics(const uint8_t *sleep_probs_u8,
     memset(out_metrics, 0, sizeof(*out_metrics));
     if (sleep_probs_u8 == NULL || n_epochs == 0) return;
 
-    /* 3-epoch centered moving average + threshold classification (stack-friendly up to 1440 epochs = 12h) */
+    /* 3-epoch centered moving average + threshold classification (heap-allocated to protect task stack) */
     uint16_t n = (n_epochs > 1440U) ? 1440U : n_epochs;
-    uint8_t pred[1440];
+    uint8_t *pred = (uint8_t *)malloc(n);
+    if (pred == NULL) {
+        return;
+    }
 
     for (uint16_t i = 0; i < n; i++) {
         uint32_t sum = sleep_probs_u8[i];
@@ -166,4 +170,5 @@ void kx_sleep_algo_compute_metrics(const uint8_t *sleep_probs_u8,
     out_metrics->se_pct = (out_metrics->tib_min > 0.0f)
                               ? (100.0f * out_metrics->tst_min / out_metrics->tib_min)
                               : 0.0f;
+    free(pred);
 }

@@ -1,6 +1,7 @@
 idf_component_register(
     SRCS
         "src/kx_storage_sync.c"
+        "src/kx_net_portal.c"
     INCLUDE_DIRS
         "include"
     REQUIRES
@@ -13,6 +14,8 @@ idf_component_register(
         esp_pm
         esp_wifi
         esp_http_client
+        esp_http_server
+        esp_timer
         esp_netif
         nvs_flash
         mqtt

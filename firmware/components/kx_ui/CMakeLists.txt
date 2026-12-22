@@ -1,13 +1,19 @@
 idf_component_register(
     SRCS
         "src/kx_ui.c"
+        "src/kx_ui_port.c"
+        "src/kx_ui_screens.c"
     INCLUDE_DIRS
         "include"
     REQUIRES
         kx_board
         kx_drivers
         kx_protocol
+        kx_pipeline
+        kx_storage_sync
         kx_sys_fsm
+        lvgl__lvgl
         esp_event
+        esp_timer
         driver
 )

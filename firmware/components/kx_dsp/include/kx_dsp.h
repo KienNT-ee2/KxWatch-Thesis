@@ -17,8 +17,50 @@ extern "C" {
 
 #define KX_DSP_MAX_ACC_SAMPLES_PER_EPOCH 800U
 #define KX_DSP_MAX_IBIS_PER_EPOCH        128U
+#define KX_DSP_LIVE_IBI_WINDOW           8U
+#define KX_DSP_SPEC_WINDOW               250U /* 5.0 s @ 50 Hz for Cross-Spectral HR/SpO2 */
+#define KX_DSP_SPEC_MIN_WINDOW           90U  /* 1.8 s @ 50 Hz for fast initial lock */
+#define KX_DSP_ACC_SPEC_WINDOW           125U /* 5.0 s @ 25 Hz for ACC Spectral Masking */
 #define KX_DSP_WEARING_IR_THRESHOLD      20000.0f
+#define KX_DSP_PPG_SAT_THRESHOLD         250000U /* 18-bit MAX30102 ADC ceiling = 262143 */
 #define KX_DSP_SQI_VALID_THRESHOLD       60U
+
+/* Maxim MAX30102 empirical quadratic SpO2 curve: SpO2 = A*R^2 + B*R + C
+ * Tunable for wrist reflectance calibration against clinical finger oximeter. */
+#ifndef KX_SPO2_CAL_A
+#define KX_SPO2_CAL_A                    (-45.060)
+#endif
+#ifndef KX_SPO2_CAL_B
+#define KX_SPO2_CAL_B                    (30.354)
+#endif
+#ifndef KX_SPO2_CAL_C
+#define KX_SPO2_CAL_C                    (94.845)
+#endif
+
+typedef struct {
+    float z1;
+    float z2;
+} kx_biquad_state_t;
+
+typedef struct {
+    float    hr_bpm;          /**< Tracked live HR in BPM (0.0f if invalid) */
+    float    spo2_pct;        /**< Tracked live spectral Ratio-of-Ratios SpO2 in % (0.0f if invalid) */
+    float    pi_pct;          /**< Live Perfusion Index (%) = (Bandpass AC_rms / DC) * 100 */
+    float    ir_dc;           /**< Current smoothed IR DC level */
+    float    acf_corr;        /**< Spectral periodicity confidence (0.0..1.0) */
+    float    red_ir_coh;      /**< Red-IR cross-spectral coherence at HR peak (0.0..1.0) */
+    uint16_t last_ibi_ms;     /**< Most recent valid IBI in ms (0 if none) */
+    uint8_t  valid_ibi_count; /**< Valid IBIs in the rolling live window (0..8) */
+    uint8_t  sqi;             /**< Live Signal Quality Index (0..100) */
+    bool     wearing;         /**< True when skin/finger contact detected */
+    bool     hr_valid;        /**< True when wearing && !saturated && sqi >= 60 && HR tracker locked */
+    bool     spo2_valid;      /**< True when wearing && !saturated && sqi >= 60 && tracked SpO2 valid */
+    /* Extended diagnostics (appended for backwards compatibility) */
+    float    red_dc;          /**< Current smoothed Red DC level */
+    uint16_t acc_dyn_mg;      /**< 3-axis high-pass dynamic wrist motion in mg */
+    bool     saturated;       /**< True when MAX30102 ADC is near 18-bit ceiling */
+    bool     motion_masked;   /**< True when ACC spectral masking suppressed a motion harmonic */
+} kx_dsp_live_vitals_t;
 
 typedef struct {
     /* ACC accumulators (25 Hz) */
@@ -35,29 +77,92 @@ typedef struct {
     float acc_hp_prev_x;
     float acc_hp_prev_y;
     float acc_lp_y;
+    /* 3-axis HPF (~0.54 Hz @ 25 Hz) for orientation-invariant & offset-free motion detection */
+    float acc_grav_x;
+    float acc_grav_y;
+    float acc_grav_z;
+    bool  acc_grav_inited;
     /* Quantized magnitudes (mg) for exact MAD calculation */
     uint16_t acc_mags_mg[KX_DSP_MAX_ACC_SAMPLES_PER_EPOCH];
 
     /* PPG accumulators (50 Hz) */
     uint32_t ppg_count;
+    uint32_t ppg_clean_ac_count;
     double   ppg_ir_dc_sum;
     double   ppg_red_dc_sum;
     double   ppg_ir_ac_sq_sum;
     double   ppg_red_ac_sq_sum;
     float    ppg_ir_dc_ema;
     float    ppg_red_dc_ema;
-    float    ppg_ir_ac_smooth;
     float    ppg_ir_ac_prev1;
     float    ppg_ir_ac_prev2;
     float    ppg_ir_ac_env;
+    /* 4th-order Butterworth Bandpass (2x HPF 0.60Hz + 2x LPF 3.50Hz @ 50Hz) */
+    kx_biquad_state_t ppg_ir_hp1;
+    kx_biquad_state_t ppg_ir_hp2;
+    kx_biquad_state_t ppg_ir_lp1;
+    kx_biquad_state_t ppg_ir_lp2;
+    kx_biquad_state_t ppg_red_hp1;
+    kx_biquad_state_t ppg_red_hp2;
+    kx_biquad_state_t ppg_red_lp1;
+    kx_biquad_state_t ppg_red_lp2;
     bool     ppg_filter_inited;
     uint32_t ppg_sample_index;
-    uint32_t ppg_last_peak_idx;
+    double   ppg_last_peak_pos; /**< Sub-sample parabolic peak index within epoch */
     bool     ppg_has_last_peak;
 
     /* Valid IBIs (ms) detected inside this 30s epoch */
     uint16_t ibi_ms[KX_DSP_MAX_IBIS_PER_EPOCH];
     uint16_t ibi_count;
+
+    /* Per-epoch spectral HR & SpO2 weighted accumulators (keeps 30s epoch consistent with live) */
+    double   epoch_spec_hr_wsum;
+    double   epoch_spec_hr_w;
+    double   epoch_spec_spo2_wsum;
+    double   epoch_spec_spo2_w;
+
+    /* Continuous rolling state for live vitals, Cross-Spectral HR/SpO2 & ACC Fusion */
+    uint16_t live_ibi_ring[KX_DSP_LIVE_IBI_WINDOW];
+    uint8_t  live_ibi_head;
+    uint8_t  live_ibi_count;
+    uint32_t live_last_ir_raw;
+    uint32_t live_last_red_raw;
+    uint32_t live_since_beat_samples;
+    uint16_t live_sat_cooldown;
+    uint8_t  live_warmup_skip;
+    bool     live_saturated;
+    bool     live_motion_masked;
+    float    live_ir_ac_sq_ema;
+    float    live_red_ac_sq_ema;
+    float    live_acc_enmo_ema_g;
+    float    live_acc_dyn_ema_g;  /**< 3-axis HPF dynamic acceleration EMA (g) */
+    uint32_t live_ppg_samples;
+    float    live_ir_bp_ring[KX_DSP_SPEC_WINDOW];
+    float    live_red_bp_ring[KX_DSP_SPEC_WINDOW];
+    float    live_work_ir[KX_DSP_SPEC_WINDOW];
+    float    live_work_red[KX_DSP_SPEC_WINDOW];
+    uint16_t live_bp_head;
+    uint16_t live_bp_count;
+
+    /* Rolling 5s 3-axis HPF acceleration buffers (25 Hz) for ACC Spectral Masking */
+    float    live_acc_x_ring[KX_DSP_ACC_SPEC_WINDOW];
+    float    live_acc_y_ring[KX_DSP_ACC_SPEC_WINDOW];
+    float    live_acc_z_ring[KX_DSP_ACC_SPEC_WINDOW];
+    float    live_work_acc[KX_DSP_ACC_SPEC_WINDOW];
+    uint16_t live_acc_head;
+    uint16_t live_acc_count;
+
+    float    live_spec_hr;
+    float    live_spec_conf;
+    float    live_red_ir_coh;
+    float    live_spec_spo2;
+    float    live_hr_tracked;
+    float    live_hr_cand;
+    float    live_hr_jump_cand;
+    uint8_t  live_hr_hold_ticks;
+    uint8_t  live_hr_jump_cnt;
+    float    live_spo2_tracked;
+    uint8_t  live_spo2_hold_ticks;
 
     /* Skin Temperature (TMP117 One-Shot) */
     float temp_c;
@@ -81,12 +186,21 @@ void kx_dsp_feed_ppg(kx_dsp_epoch_ctx_t *ctx, uint32_t red, uint32_t ir,
 /** Feed latest TMP117 skin temperature sample (degC). */
 void kx_dsp_feed_temp(kx_dsp_epoch_ctx_t *ctx, float temp_c);
 
-/** Check current wearing status based on accumulated IR DC level */
+/** Check current wearing status based on accumulated IR DC level (for 30s epoch) */
 bool kx_dsp_is_wearing(const kx_dsp_epoch_ctx_t *ctx);
+
+/** Check instantaneous wearing status from latest raw IR & EMA (for prompt off-wrist detection) */
+bool kx_dsp_is_wearing_instant(const kx_dsp_epoch_ctx_t *ctx);
+
+/**
+ * @brief Non-destructive live vitals snapshot (HR, SpO2, PI, SQI) from rolling PPG/ACC state.
+ *        Safe to call every 0.5-2s in ACTIVE_UI or Bring-up CLI without resetting the 30s epoch.
+ */
+void kx_dsp_get_live_vitals(const kx_dsp_epoch_ctx_t *ctx, kx_dsp_live_vitals_t *out);
 
 /**
  * @brief Finalize the current 30s window into a CRC-16 signed kx_epoch_record_t (32B)
- *        and reset epoch accumulators while preserving continuous IIR filter state.
+ *        and reset epoch accumulators while preserving continuous IIR filter & tracker state.
  */
 void kx_dsp_finalize_epoch(kx_dsp_epoch_ctx_t *ctx,
                            uint32_t epoch_ts,
