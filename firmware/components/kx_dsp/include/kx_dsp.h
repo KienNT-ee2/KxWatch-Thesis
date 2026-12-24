@@ -18,6 +18,8 @@ extern "C" {
 #define KX_DSP_MAX_ACC_SAMPLES_PER_EPOCH 800U
 #define KX_DSP_MAX_IBIS_PER_EPOCH        128U
 #define KX_DSP_LIVE_IBI_WINDOW           8U
+#define KX_DSP_HR_AVG_WINDOW             8U   /* Rolling 8-tick (~4.0s) trimmed average for steady HR display */
+#define KX_DSP_SPO2_AVG_WINDOW           6U   /* Rolling 6-tick (~3.0s) trimmed average for steady SpO2 display */
 #define KX_DSP_SPEC_WINDOW               250U /* 5.0 s @ 50 Hz for Cross-Spectral HR/SpO2 */
 #define KX_DSP_SPEC_MIN_WINDOW           90U  /* 1.8 s @ 50 Hz for fast initial lock */
 #define KX_DSP_ACC_SPEC_WINDOW           125U /* 5.0 s @ 25 Hz for ACC Spectral Masking */
@@ -57,6 +59,7 @@ typedef struct {
     bool     spo2_valid;      /**< True when wearing && !saturated && sqi >= 60 && tracked SpO2 valid */
     /* Extended diagnostics (appended for backwards compatibility) */
     float    red_dc;          /**< Current smoothed Red DC level */
+    float    last_r_val;      /**< Latest in-phase Ratio-of-Ratios R (0.0f if invalid, for calibration) */
     uint16_t acc_dyn_mg;      /**< 3-axis high-pass dynamic wrist motion in mg */
     bool     saturated;       /**< True when MAX30102 ADC is near 18-bit ceiling */
     bool     motion_masked;   /**< True when ACC spectral masking suppressed a motion harmonic */
@@ -129,6 +132,7 @@ typedef struct {
     uint32_t live_last_red_raw;
     uint32_t live_since_beat_samples;
     uint16_t live_sat_cooldown;
+    uint16_t live_off_samples;
     uint8_t  live_warmup_skip;
     bool     live_saturated;
     bool     live_motion_masked;
@@ -156,13 +160,20 @@ typedef struct {
     float    live_spec_conf;
     float    live_red_ir_coh;
     float    live_spec_spo2;
+    float    live_spec_r_val;
     float    live_hr_tracked;
     float    live_hr_cand;
     float    live_hr_jump_cand;
     uint8_t  live_hr_hold_ticks;
     uint8_t  live_hr_jump_cnt;
+    float    live_hr_avg_ring[KX_DSP_HR_AVG_WINDOW];
+    uint8_t  live_hr_avg_head;
+    uint8_t  live_hr_avg_count;
     float    live_spo2_tracked;
     uint8_t  live_spo2_hold_ticks;
+    float    live_spo2_avg_ring[KX_DSP_SPO2_AVG_WINDOW];
+    uint8_t  live_spo2_avg_head;
+    uint8_t  live_spo2_avg_count;
 
     /* Skin Temperature (TMP117 One-Shot) */
     float temp_c;
@@ -174,6 +185,8 @@ typedef struct {
 
 void kx_dsp_epoch_init(kx_dsp_epoch_ctx_t *ctx);
 void kx_dsp_epoch_reset(kx_dsp_epoch_ctx_t *ctx);
+/** Clear live SpO2 rolling tracker for a fresh dedicated SpO2 measurement */
+void kx_dsp_reset_live_spo2(kx_dsp_epoch_ctx_t *ctx);
 
 /** Feed one ACC sample (25 Hz, units: g). Skipped & flagged if buzzer_blanked=true. */
 void kx_dsp_feed_acc(kx_dsp_epoch_ctx_t *ctx, float ax_g, float ay_g, float az_g,

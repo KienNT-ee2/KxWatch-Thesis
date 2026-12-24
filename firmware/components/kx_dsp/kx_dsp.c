@@ -89,6 +89,7 @@ static void reset_live_ppg_trackers(kx_dsp_epoch_ctx_t *ctx, bool clear_trackers
     ctx->live_spec_conf = 0.0f;
     ctx->live_red_ir_coh = 0.0f;
     ctx->live_spec_spo2 = 0.0f;
+    ctx->live_spec_r_val = 0.0f;
     ctx->live_motion_masked = false;
     if (clear_trackers) {
         ctx->live_hr_tracked = 0.0f;
@@ -96,8 +97,12 @@ static void reset_live_ppg_trackers(kx_dsp_epoch_ctx_t *ctx, bool clear_trackers
         ctx->live_hr_jump_cand = 0.0f;
         ctx->live_hr_hold_ticks = 0U;
         ctx->live_hr_jump_cnt = 0U;
+        ctx->live_hr_avg_head = 0U;
+        ctx->live_hr_avg_count = 0U;
         ctx->live_spo2_tracked = 0.0f;
         ctx->live_spo2_hold_ticks = 0U;
+        ctx->live_spo2_avg_head = 0U;
+        ctx->live_spo2_avg_count = 0U;
         ctx->live_saturated = false;
         ctx->live_sat_cooldown = 0U;
     }
@@ -124,6 +129,36 @@ static double spo2_from_r(double r_val) {
         spo2 = 100.0; /* Slight calibration overshoot at very high saturation */
     }
     return spo2;
+}
+
+static void push_avg_ring(float *ring, uint8_t cap, uint8_t *head, uint8_t *count, float val) {
+    ring[*head] = val;
+    *head = (uint8_t)((*head + 1U) % cap);
+    if (*count < cap) {
+        (*count)++;
+    }
+}
+
+/**
+ * Compute trimmed rolling average over the last N readings:
+ * - For count >= 4: drops the single min and max outlier, averages the rest (smooth + spike-proof).
+ * - For count 1..3: returns direct arithmetic mean (zero extra initial lock delay).
+ */
+static float compute_trimmed_mean(const float *ring, uint8_t count) {
+    if (count == 0U) return 0.0f;
+    float sum = 0.0f;
+    float vmin = ring[0];
+    float vmax = ring[0];
+    for (uint8_t i = 0; i < count; i++) {
+        float v = ring[i];
+        sum += v;
+        if (v < vmin) vmin = v;
+        if (v > vmax) vmax = v;
+    }
+    if (count >= 4U) {
+        return (sum - vmin - vmax) / (float)(count - 2U);
+    }
+    return sum / (float)count;
 }
 
 /**
@@ -427,13 +462,23 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
     uint16_t best_b = 0U;
     float best_score = -1.0f;
     float prior_hr = ctx->live_hr_tracked;
+    float comb_mean_p = (float)(total_power / (double)SPEC_BINS);
 
     for (uint16_t b = 0; b < SPEC_BINS; b++) {
         uint16_t bpm = SPEC_BPM_MIN + b;
         float s = p_cross[b];
         if ((uint16_t)(2U * bpm) <= SPEC_BPM_MAX) {
             uint16_t b2 = (uint16_t)(2U * bpm - SPEC_BPM_MIN);
-            s += 0.45f * p_cross[b2];
+            if (bpm < 54U) {
+                /* Sub-54 bpm respiratory-overlap zone: only boost if f0 is already a strong coherent peak,
+                 * preventing 42..53 bpm bins from stealing energy from 84..106 bpm post-exercise HR. */
+                if (p_cross[b] >= 2.0f * comb_mean_p && (!use_red || cohs[b] >= 0.55f)) {
+                    s += 0.15f * p_cross[b2];
+                }
+            } else {
+                /* Normal resting fundamental (>= 54 bpm): preserve strong dicrotic anti-doubling */
+                s += 0.45f * p_cross[b2];
+            }
         }
         if (prior_hr > 0.0f) {
             float d = ((float)bpm - prior_hr) / 14.0f;
@@ -447,8 +492,12 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
 
     uint16_t best_bpm = SPEC_BPM_MIN + best_b;
 
-    /* Anti-doubling fundamental check: if best_bpm >= 84 and f/2 has >=32% power, snap to fundamental */
-    if (best_bpm >= (uint16_t)(2U * SPEC_BPM_MIN)) {
+    /* Anti-doubling fundamental check:
+     *  - Never halve 84..103 bpm down to 42..51 bpm (fixes post-exercise respiratory sub-harmonic lock).
+     *  - For 104..115 bpm (half = 52..57 bpm), require strong coherent local peak (>= 0.52) and no active high prior.
+     *  - For >= 116 bpm (half >= 58 bpm, classic dicrotic doubling of 58..82 bpm), keep >= 0.34 with peak+coherence guard.
+     */
+    if (best_bpm >= 104U) {
         uint16_t half_center = (uint16_t)((best_bpm / 2U) - SPEC_BPM_MIN);
         uint16_t h_lo = (half_center >= 2U) ? (uint16_t)(half_center - 2U) : 0U;
         uint16_t h_hi = (uint16_t)(half_center + 2U);
@@ -460,7 +509,17 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
                 best_h = h;
             }
         }
-        if (p_cross[best_h] >= 0.32f * p_cross[best_b]) {
+        bool h_is_local_peak = (best_h > 0U && best_h + 1U < SPEC_BINS) &&
+                               (p_cross[best_h] >= p_cross[best_h - 1U]) &&
+                               (p_cross[best_h] >= p_cross[best_h + 1U]);
+        bool h_coh_ok = (!use_red || cohs[best_h] >= 0.52f);
+        bool prior_near_best = (prior_hr > 0.0f && fabsf((float)best_bpm - prior_hr) <= 18.0f);
+        bool prior_near_half = (prior_hr > 0.0f && fabsf((float)(SPEC_BPM_MIN + best_h) - prior_hr) <= 15.0f);
+        bool block_by_prior = (best_bpm < 116U) && prior_near_best;
+        float req_ratio = (best_bpm >= 116U) ? 0.32f : (prior_near_half ? 0.40f : 0.52f);
+
+        if (!block_by_prior && h_is_local_peak && h_coh_ok &&
+            p_cross[best_h] >= req_ratio * p_cross[best_b]) {
             best_b = best_h;
             best_bpm = SPEC_BPM_MIN + best_b;
         }
@@ -533,16 +592,20 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
     ctx->live_red_ir_coh = coh;
     ctx->live_spec_conf = conf;
 
-    /* --- Frequency-Domain SpO2 at exact HR peak (eliminates out-of-band noise) --- */
+    /* --- Frequency-Domain In-Phase Coherent SpO2 at exact HR peak ---
+     * Project Red onto IR phase at f_HR: R_coh = (Re{X_red * conj(X_ir)} / |X_ir|^2) * (norm_red/norm_ir) * (DC_ir/DC_red).
+     * Cancels uncorrelated quadrature noise on the weaker wrist Red channel so SpO2 does not dip artificially. */
     float spec_spo2_obs = 0.0f;
+    float spec_r_obs = 0.0f;
     bool heavy_motion = (ctx->live_acc_dyn_ema_g > ACC_HEAVY_MOTION_G);
     bool mild_motion  = (ctx->live_acc_dyn_ema_g > ACC_MILD_MOTION_G);
+    bool spo2_still   = (ctx->live_acc_dyn_ema_g < 0.040f);
     bool sat_now      = (ctx->live_saturated || ctx->live_sat_cooldown > 0U);
 
-    if (use_red && !heavy_motion && !sat_now && !hit_acc_peak &&
-        coh >= 0.45f && conf >= 0.36f &&
-        ctx->ppg_red_dc_ema > 2000.0f && ctx->ppg_ir_dc_ema > 2000.0f) {
-        /* Re-evaluate exact Goertzel magnitude at best_b on normalized wi/wr (1 bin -> ~0.01 ms) */
+    if (use_red && spo2_still && !sat_now && !hit_acc_peak &&
+        coh >= 0.55f && conf >= 0.36f &&
+        ctx->ppg_red_dc_ema > 10000.0f && ctx->ppg_ir_dc_ema > 10000.0f) {
+        /* Re-evaluate exact Goertzel phasors at best_b on normalized wi/wr (1 bin -> ~0.01 ms) */
         float cw = s_ppg_cw[best_b];
         float sw = s_ppg_sw[best_b];
         float coeff = 2.0f * cw;
@@ -560,18 +623,23 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
         float im_i = s2_i * sw;
         float re_r = s1_r - s2_r * cw;
         float im_r = s2_r * sw;
-        double amp_ir  = (double)norm_ir  * sqrt((double)re_i * re_i + (double)im_i * im_i);
-        double amp_red = (double)norm_red * sqrt((double)re_r * re_r + (double)im_r * im_r);
-        if (amp_ir > 1e-3 && amp_red > 1e-3) {
-            double r_spec = (amp_red / (double)ctx->ppg_red_dc_ema) /
-                            (amp_ir / (double)ctx->ppg_ir_dc_ema);
+        double p_ir_bin = (double)re_i * re_i + (double)im_i * im_i;
+        double cross_in_phase = (double)re_r * re_i + (double)im_r * im_i;
+        if (p_ir_bin > 1e-6 && cross_in_phase > 0.0 && norm_ir > 1e-3f) {
+            double r_spec = (cross_in_phase / p_ir_bin) *
+                            ((double)norm_red / (double)norm_ir) *
+                            ((double)ctx->ppg_ir_dc_ema / (double)ctx->ppg_red_dc_ema);
             double spo2 = spo2_from_r(r_spec);
             if (spo2 >= 70.0 && spo2 <= 100.0) {
                 spec_spo2_obs = (float)spo2;
+                spec_r_obs = (float)r_spec;
             }
         }
     }
     ctx->live_spec_spo2 = spec_spo2_obs;
+    if (spec_r_obs > 0.0f) {
+        ctx->live_spec_r_val = spec_r_obs;
+    }
 
     /* --- Fast-Lock Physiological HR Tracker (ACC-aware + anti-false-lock + slew limiter) --- */
     /* Include 2nd harmonic in peak SNR so strong-dicrotic wrist waveforms (energy split f0 & 2*f0) pass cleanly */
@@ -579,7 +647,7 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
     float peak_comb = p_cross[best_b];
     if ((uint16_t)(2U * best_bpm) <= SPEC_BPM_MAX) {
         uint16_t b2 = (uint16_t)(2U * best_bpm - SPEC_BPM_MIN);
-        peak_comb += 0.45f * p_cross[b2];
+        peak_comb += ((best_bpm < 54U) ? 0.20f : 0.38f) * p_cross[b2];
     }
     float peak_snr = (mean_p > 1e-12f) ? (peak_comb / mean_p) : 0.0f;
 
@@ -603,37 +671,68 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
             /* Fast-lock: immediate lock on clear coherent pulse, or 2-frame consistency check on weak wrist */
             if (conf >= 0.42f && (!use_red || coh >= 0.58f) && peak_snr >= 3.0f) {
                 ctx->live_hr_tracked = exact_bpm;
-                ctx->live_hr_hold_ticks = 4U; /* Short initial hold until confirmed by next tick */
+                ctx->live_hr_hold_ticks = 6U; /* Initial hold until confirmed by next tick */
                 ctx->live_hr_cand = exact_bpm;
+                ctx->live_hr_avg_head = 0U;
+                ctx->live_hr_avg_count = 0U;
+                push_avg_ring(ctx->live_hr_avg_ring, KX_DSP_HR_AVG_WINDOW,
+                              &ctx->live_hr_avg_head, &ctx->live_hr_avg_count, exact_bpm);
             } else if (n >= 125U && ctx->live_hr_cand > 0.0f &&
                        fabsf(exact_bpm - ctx->live_hr_cand) <= 8.0f) {
-                ctx->live_hr_tracked = 0.5f * (exact_bpm + ctx->live_hr_cand);
-                ctx->live_hr_hold_ticks = 6U;
+                float init_hr = 0.5f * (exact_bpm + ctx->live_hr_cand);
+                ctx->live_hr_tracked = init_hr;
+                ctx->live_hr_hold_ticks = 24U; /* 12s hold-over through strong wrist motion */
+                ctx->live_hr_avg_head = 0U;
+                ctx->live_hr_avg_count = 0U;
+                push_avg_ring(ctx->live_hr_avg_ring, KX_DSP_HR_AVG_WINDOW,
+                              &ctx->live_hr_avg_head, &ctx->live_hr_avg_count, init_hr);
             } else if (n >= 125U) {
                 ctx->live_hr_cand = exact_bpm;
             }
         } else {
             float diff = exact_bpm - ctx->live_hr_tracked;
             if (fabsf(diff) <= 15.0f) {
-                float max_step = (conf >= 0.58f) ? 4.5f : 2.5f;
-                if (diff > max_step) diff = max_step;
-                else if (diff < -max_step) diff = -max_step;
-                ctx->live_hr_tracked += diff;
-                ctx->live_hr_hold_ticks = 6U;
+                /* Commercial-watch style damped tracking (smooth EMA + physiological slew limit <= 1.8 bpm / 0.5s) */
+                float alpha = (conf >= 0.55f) ? 0.25f : 0.16f;
+                float step = alpha * diff;
+                float max_step = (conf >= 0.55f) ? 1.8f : 1.1f;
+                if (step > max_step) step = max_step;
+                else if (step < -max_step) step = -max_step;
+                ctx->live_hr_tracked += step;
+                ctx->live_hr_hold_ticks = 24U; /* Refresh 12s motion hold-over */
                 ctx->live_hr_jump_cnt = 0U;
+                push_avg_ring(ctx->live_hr_avg_ring, KX_DSP_HR_AVG_WINDOW,
+                              &ctx->live_hr_avg_head, &ctx->live_hr_avg_count, ctx->live_hr_tracked);
             } else if (conf >= 0.52f && (!use_red || coh >= 0.58f)) {
-                /* Require consistent strong evidence for 3 ticks before jumping > 15 bpm */
-                if (ctx->live_hr_jump_cnt > 0U && fabsf(exact_bpm - ctx->live_hr_jump_cand) <= 10.0f) {
-                    ctx->live_hr_jump_cnt++;
-                    ctx->live_hr_jump_cand = 0.5f * (ctx->live_hr_jump_cand + exact_bpm);
-                    if (ctx->live_hr_jump_cnt >= 3U) {
-                        ctx->live_hr_tracked = ctx->live_hr_jump_cand;
-                        ctx->live_hr_jump_cnt = 0U;
-                        ctx->live_hr_hold_ticks = 6U;
+                /* Sub-harmonic halving guard: if tracked HR >= 75 bpm and candidate crashes into the
+                 * < 56 bpm respiratory zone (~f/2), require sustained strong evidence (6 ticks + high conf/coh).
+                 * Genuine dicrotic de-doubling (e.g. 136 -> 68 bpm, exact_bpm >= 56) remains fast (3 ticks). */
+                bool looks_like_halving = (ctx->live_hr_tracked >= 75.0f &&
+                                           exact_bpm < 56.0f &&
+                                           exact_bpm >= 0.42f * ctx->live_hr_tracked &&
+                                           exact_bpm <= 0.60f * ctx->live_hr_tracked);
+                uint8_t req_ticks = looks_like_halving ? 6U : 3U;
+                bool jump_ok = !looks_like_halving || (conf >= 0.68f && (!use_red || coh >= 0.72f));
+
+                if (jump_ok) {
+                    if (ctx->live_hr_jump_cnt > 0U && fabsf(exact_bpm - ctx->live_hr_jump_cand) <= 10.0f) {
+                        ctx->live_hr_jump_cnt++;
+                        ctx->live_hr_jump_cand = 0.5f * (ctx->live_hr_jump_cand + exact_bpm);
+                        if (ctx->live_hr_jump_cnt >= req_ticks) {
+                            ctx->live_hr_tracked = ctx->live_hr_jump_cand;
+                            ctx->live_hr_jump_cnt = 0U;
+                            ctx->live_hr_hold_ticks = 24U;
+                            ctx->live_hr_avg_head = 0U;
+                            ctx->live_hr_avg_count = 0U;
+                            push_avg_ring(ctx->live_hr_avg_ring, KX_DSP_HR_AVG_WINDOW,
+                                          &ctx->live_hr_avg_head, &ctx->live_hr_avg_count, ctx->live_hr_tracked);
+                        }
+                    } else {
+                        ctx->live_hr_jump_cand = exact_bpm;
+                        ctx->live_hr_jump_cnt = 1U;
                     }
                 } else {
-                    ctx->live_hr_jump_cand = exact_bpm;
-                    ctx->live_hr_jump_cnt = 1U;
+                    ctx->live_hr_jump_cnt = 0U;
                 }
             }
         }
@@ -651,26 +750,34 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
             if (ctx->live_hr_hold_ticks == 0U) {
                 ctx->live_hr_tracked = 0.0f;
                 ctx->live_hr_cand = 0.0f;
+                ctx->live_hr_avg_head = 0U;
+                ctx->live_hr_avg_count = 0U;
             }
         } else {
             ctx->live_hr_tracked = 0.0f;
             ctx->live_hr_cand = 0.0f;
+            ctx->live_hr_avg_head = 0U;
+            ctx->live_hr_avg_count = 0U;
         }
     }
 
-    /* --- Slew-Limited Spectral SpO2 Tracker --- */
+    /* --- Slew-Limited Spectral SpO2 Tracker + Rolling Trimmed Average --- */
     if (spec_spo2_obs >= 70.0f && !mild_motion) {
         if (ctx->live_spo2_tracked <= 0.0f) {
             ctx->live_spo2_tracked = spec_spo2_obs;
+            ctx->live_spo2_avg_head = 0U;
+            ctx->live_spo2_avg_count = 0U;
         } else {
             float diff = spec_spo2_obs - ctx->live_spo2_tracked;
-            float step = 0.28f * diff;
-            if (step > 1.5f) step = 1.5f;
-            else if (step < -1.5f) step = -1.5f;
+            float step = 0.22f * diff;
+            if (step > 0.8f) step = 0.8f;
+            else if (step < -0.8f) step = -0.8f;
             ctx->live_spo2_tracked += step;
             if (ctx->live_spo2_tracked > 100.0f) ctx->live_spo2_tracked = 100.0f;
             if (ctx->live_spo2_tracked < 70.0f)  ctx->live_spo2_tracked = 70.0f;
         }
+        push_avg_ring(ctx->live_spo2_avg_ring, KX_DSP_SPO2_AVG_WINDOW,
+                      &ctx->live_spo2_avg_head, &ctx->live_spo2_avg_count, ctx->live_spo2_tracked);
         ctx->live_spo2_hold_ticks = 8U;
 
         double sw_spo2 = (double)coh * (double)conf;
@@ -681,9 +788,13 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
             ctx->live_spo2_hold_ticks--;
             if (ctx->live_spo2_hold_ticks == 0U) {
                 ctx->live_spo2_tracked = 0.0f;
+                ctx->live_spo2_avg_head = 0U;
+                ctx->live_spo2_avg_count = 0U;
             }
         } else {
             ctx->live_spo2_tracked = 0.0f;
+            ctx->live_spo2_avg_head = 0U;
+            ctx->live_spo2_avg_count = 0U;
         }
     }
 }
@@ -692,6 +803,16 @@ void kx_dsp_epoch_init(kx_dsp_epoch_ctx_t *ctx) {
     if (ctx == NULL) return;
     memset(ctx, 0, sizeof(*ctx));
     ensure_goertzel_lut();
+}
+
+void kx_dsp_reset_live_spo2(kx_dsp_epoch_ctx_t *ctx) {
+    if (ctx == NULL) return;
+    ctx->live_spec_spo2 = 0.0f;
+    ctx->live_spec_r_val = 0.0f;
+    ctx->live_spo2_tracked = 0.0f;
+    ctx->live_spo2_hold_ticks = 0U;
+    ctx->live_spo2_avg_head = 0U;
+    ctx->live_spo2_avg_count = 0U;
 }
 
 void kx_dsp_epoch_reset(kx_dsp_epoch_ctx_t *ctx) {
@@ -850,7 +971,9 @@ void kx_dsp_feed_ppg(kx_dsp_epoch_ctx_t *ctx, uint32_t red, uint32_t ir,
         ctx->ppg_ir_dc_ema = f_ir;
         ctx->ppg_red_dc_ema = f_red;
         reset_ppg_bandpass(ctx);
-        reset_live_ppg_trackers(ctx, true);
+        /* Only clear tracked HR on true re-wear (>= 0.5s off-wrist), NOT brief lift during arm swing */
+        bool full_clear = (!ctx->ppg_filter_inited) || (ctx->live_off_samples >= 25U);
+        reset_live_ppg_trackers(ctx, full_clear);
         ctx->ppg_filter_inited = true;
     } else if (contact_shift) {
         /* Sudden strap shift or AGC LED step: snap DC & flush biquad ringing, keep HR/SpO2 hold-over */
@@ -891,11 +1014,16 @@ void kx_dsp_feed_ppg(kx_dsp_epoch_ctx_t *ctx, uint32_t red, uint32_t ir,
     ctx->ppg_red_dc_sum += (double)f_red;
 
     if (f_ir < KX_DSP_WEARING_IR_THRESHOLD) {
-        reset_live_ppg_trackers(ctx, true);
+        if (ctx->live_off_samples < 1000U) {
+            ctx->live_off_samples++;
+        }
+        /* Debounce full HR tracker clear by 0.5s (25 samples) so brief lift during strong motion keeps hold-over */
+        reset_live_ppg_trackers(ctx, ctx->live_off_samples >= 25U);
         reset_ppg_bandpass(ctx);
         ctx->ppg_sample_index++;
         return;
     }
+    ctx->live_off_samples = 0U;
 
     bool heavy_motion = (ctx->live_acc_dyn_ema_g > ACC_HEAVY_MOTION_G);
     bool clean_sample = !sample_sat && (ctx->live_sat_cooldown == 0U) && !heavy_motion &&
@@ -1080,6 +1208,7 @@ void kx_dsp_get_live_vitals(const kx_dsp_epoch_ctx_t *ctx, kx_dsp_live_vitals_t 
 
     out->ir_dc = ctx->ppg_ir_dc_ema;
     out->red_dc = ctx->ppg_red_dc_ema;
+    out->last_r_val = ctx->live_spec_r_val;
     out->valid_ibi_count = ctx->live_ibi_count;
     out->acf_corr = ctx->live_spec_conf;
     out->red_ir_coh = ctx->live_red_ir_coh;
@@ -1139,24 +1268,27 @@ void kx_dsp_get_live_vitals(const kx_dsp_epoch_ctx_t *ctx, kx_dsp_live_vitals_t 
         out->last_ibi_ms = ctx->live_ibi_ring[last_idx];
     }
 
-    if (!out->saturated && out->sqi >= KX_DSP_SQI_VALID_THRESHOLD) {
-        if (ctx->live_hr_tracked > 0.0f) {
-            if (ibi_tight && fabsf(ibi_hr - ctx->live_hr_tracked) <= (0.10f * ctx->live_hr_tracked)) {
-                out->hr_bpm = 0.80f * ctx->live_hr_tracked + 0.20f * ibi_hr;
-            } else {
-                out->hr_bpm = ctx->live_hr_tracked;
-            }
+    if (!out->saturated) {
+        if (ctx->live_hr_tracked > 0.0f && ctx->live_hr_hold_ticks > 0U) {
+            /* Commercial-watch motion hold-over: keep displaying steady last locked HR through
+             * strong arm motion (up to 12s) instead of blanking the screen to "--" whenever SQI dips. */
+            float smooth_hr = (ctx->live_hr_avg_count > 0U)
+                                  ? compute_trimmed_mean(ctx->live_hr_avg_ring, ctx->live_hr_avg_count)
+                                  : ctx->live_hr_tracked;
+            out->hr_bpm = smooth_hr;
             out->hr_valid = true;
-        } else if (ibi_pts > 0) {
+        } else if (out->sqi >= KX_DSP_SQI_VALID_THRESHOLD && ibi_pts > 0) {
             out->hr_bpm = ibi_hr;
             out->hr_valid = true;
         }
     }
 
-    /* Live SpO2 from Frequency-Domain Slew-Limited Tracker (clean at exact HR peak) */
+    /* Live SpO2 from Frequency-Domain Slew-Limited Tracker + 6-tick (~3s) trimmed average */
     if (!out->saturated && out->sqi >= KX_DSP_SQI_VALID_THRESHOLD &&
         ctx->live_spo2_tracked >= 70.0f && ctx->live_spo2_tracked <= 100.0f) {
-        out->spo2_pct = ctx->live_spo2_tracked;
+        out->spo2_pct = (ctx->live_spo2_avg_count > 0U)
+                            ? compute_trimmed_mean(ctx->live_spo2_avg_ring, ctx->live_spo2_avg_count)
+                            : ctx->live_spo2_tracked;
         out->spo2_valid = true;
     }
 }
@@ -1211,17 +1343,17 @@ void kx_dsp_finalize_epoch(kx_dsp_epoch_ctx_t *ctx,
         }
     }
 
-    /* --- 2. Skin Temperature (TMP117) --- */
-    if (ctx->temp_valid) {
-        out_rec->temp_c_x100 = clamp_i16((double)ctx->temp_c * 100.0, -4000, 8500);
-        flags |= KX_FLAG_TEMP_VALID;
-    }
-
-    /* --- 3. PPG, HR, RMSSD, SpO2, SQI --- */
+    /* --- 2. Wearing & Skin Temperature (TMP117 — only valid when wrist contacts copper pad) --- */
     bool wearing = kx_dsp_is_wearing(ctx);
     if (wearing) {
         flags |= KX_FLAG_WEARING;
+        if (ctx->temp_valid) {
+            out_rec->temp_c_x100 = clamp_i16((double)ctx->temp_c * 100.0, -4000, 8500);
+            flags |= KX_FLAG_TEMP_VALID;
+        }
     }
+
+    /* --- 3. PPG, HR, RMSSD, SpO2, SQI --- */
 
     uint8_t sqi = 0;
     if (wearing && ctx->ppg_count > 50U) {
