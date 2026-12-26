@@ -1,0 +1,758 @@
+[0;32mI (579) app_init: Application information:[0m
+[0;32mI (580) app_init: Project name:     kxwatch_firmware[0m
+[0;32mI (580) app_init: App version:      877f0cc-dirty[0m
+[0;32mI (580) app_init: Compile time:     Dec 22 2026 18:55:05[0m
+[0;32mI (580) app_init: ELF file SHA256:  b8fae98db...[0m
+[0;32mI (580) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (580) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (581) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (581) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (581) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (581) heap_init: At 3FC9DCC8 len 0004BA48 (302 KiB): RAM[0m
+[0;32mI (581) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (581) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (582) heap_init: At 600FE058 len 00001F90 (7 KiB): RTCRAM[0m
+[0;32mI (582) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037696a
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+[0;32mI (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 22 2026 18:54:12[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (27) boot: chip revision: v0.2[0m
+[0;32mI (27) boot: efuse block revision: v1.4[0m
+[0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (27) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (28) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (28) boot: Enabling RNG early entropy source...[0m
+[0;32mI (28) boot: Partition Table:[0m
+[0;32mI (28) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (29) boot:  2 factory          factory app      00 00 00010000 00400000[0m
+[0;32mI (30) boot:  3 littlefs         Unknown data     01 82 00410000 00800000[0m
+[0;32mI (30) boot: End of partition table[0m
+[0;32mI (30) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=13ddch ( 81372) map[0m
+[0;32mI (43) esp_image: segment 1: paddr=00023e04 vaddr=3fc98500 size=030d0h ( 12496) load[0m
+[0;32mI (46) esp_image: segment 2: paddr=00026edc vaddr=40374000 size=0913ch ( 37180) load[0m
+[0;32mI (53) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=2c4ech (181484) map[0m
+[0;32mI (80) esp_image: segment 4: paddr=0005c514 vaddr=4037d13c size=0b2fch ( 45820) load[0m
+[0;32mI (89) esp_image: segment 5: paddr=00067818 vaddr=50000000 size=0001ch (    28) load[0m
+[0;32mI (90) esp_image: segment 6: paddr=0006783c vaddr=600fe000 size=00058h (    88) load[0m
+[0;32mI (98) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (98) boot: Disabling RNG early entropy source...[0m
+[0;32mI (99) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (99) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (99) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (99) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (100) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (100) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (100) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (100) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (100) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (101) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (101) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (102) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (102) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (102) esp_psram: Speed: 80MHz[0m
+[0;32mI (102) cpu_start: Multicore app[0m
+[0;32mI (529) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (575) cpu_start: Pro cpu start user code[0m
+[0;32mI (575) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (575) app_init: Application information:[0m
+[0;32mI (575) app_init: Project name:     kxwatch_firmware[0m
+[0;32mI (575) app_init: App version:      877f0cc-dirty[0m
+[0;32mI (576) app_init: Compile time:     Dec 22 2026 18:55:05[0m
+[0;32mI (576) app_init: ELF file SHA256:  b8fae98db...[0m
+[0;32mI (576) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (576) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (576) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (576) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (577) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (577) heap_init: At 3FC9DCC8 len 0004BA48 (302 KiB): RAM[0m
+[0;32mI (577) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (577) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (577) heap_init: At 600FE058 len 00001F90 (7 KiB): RTCRAM[0m
+[0;32mI (578) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (579) spi_flash: detected chip: gd[0m
+[0;32mI (579) spi_flash: flash io: qio[0m
+[0;32mI (579) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (580) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (581) main_task: Started on CPU0[0m
+[0;32mI (582) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (583) main_task: Calling app_main()[0m
+[0;32mI (1583) kx_main: ============================================================[0m
+[0;32mI (1583) kx_main:    KxWatch Dual-Plane Firmware v1.0 (ESP32-S3-WROOM-1-N16R8)[0m
+[0;32mI (1583) kx_main:    Wakeup Cause : COLD_BOOT / RESET[0m
+[0;32mI (1583) kx_main:    Bring-up Mode: ON | Mock Mode: OFF | Light Sleep: OFF[0m
+[0;32mI (1583) kx_main: ============================================================[0m
+[0;32mI (1584) kx_bringup: Starting Hardware Bring-up & Sensor Verification Mode...[0m
+[0;32mI (1584) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1584) gpio: GPIO[38]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1585) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1585) gpio: GPIO[48]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1585) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;33mW (1647) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs[0m
+[0;32mI (1648) kx_board: Hardware buses initialized (I2C0=GPIO4/5, I2C1=GPIO17/18, SPI2=GPIO11/12)[0m
+[0;32mI (1648) kx_board: ============================================================[0m
+[0;32mI (1648) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (1649) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (1649) kx_board:  Internal SRAM Free: 336 KB | Octal PSRAM: 8.00 / 8.00 MB[0m
+[0;32mI (1650) kx_board: ============================================================[0m
+[0;32mI (1650) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1651) gpio: GPIO[8]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1651) gpio: GPIO[15]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1651) gpio: GPIO[7]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 1| Intr:1 [0m
+
+==========================================================================
+   KXWATCH SENSOR DETECTION & STABILITY TEST (15s)
+   Keep board still on desk (or touch MAX30102/TMP117 to verify response)
+   Press any key to abort early...
+==========================================================================
+
+[I2C SCAN] I2C0 Sensors (GPIO4=SDA, GPIO5=SCL):
+  (No I2C devices responded!)
+  [HINT] Check: (1) FPC 10-pin orientation/seating,
+                (2) Pull-ups R1/R2 (4.7k on Sensorboard are DNP if MAX30102 absent),
+                (3) MAX30102 module 1.8V vs 3.3V pull-up voltage on SDA/SCL.
+[1;31mE (1673) kx_lis2dw12: LIS2DW12 not found at 7-bit 0x19 (8-bit 0x32/0x33) or 0x18 (8-bit 0x30/0x31) @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[INIT] LIS2DW12 (tried 7-bit 0x19 & 0x18 @ 400k/100k): FAIL (ESP_ERR_INVALID_STATE)
+[1;31mE (1674) kx_tmp117: TMP117 not found at 7-bit 0x48 @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[INIT] TMP117   (0x48): FAIL (ESP_ERR_INVALID_STATE)
+[1;31mE (1675) kx_max30102: MAX30102 not found at 7-bit 0x57 @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[INIT] MAX30102 (0x57): FAIL (ESP_ERR_INVALID_STATE)
+[0;32mI (1795) kx_cst816t: CST816T ChipID = 0xB5[0m
+[INIT] CST816T  (0x15): OK (ChipID=0xB5)
+[PWR ] Battery ADC: V_Bat=4104 mV (92%) | V_ADC=720 mV
+
+[RESULT] OVERALL: FAIL — No I2C0 sensors initialized (I2C0 found=0).
+         Verify FPC 10-pin cable, 3V3_SENS power rail, and SDA/SCL pull-ups.
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  r : LIVE Heart Rate & SpO2 Monitor (1 Hz BPM/SpO2/SQI via kx_dsp, '+'/'-' LED, 'q' stop)
+  t : LIVE Skin Temp Monitor (TMP117 1 Hz, 'm' 1SH/CONT, 'a' AVG, 'b' Base, 'p' PPG-Heat)
+  m : LIVE Accelerometer & Motion Monitor (LIS2DW12 1 Hz, 'f' FS, 'o' ODR, 'n' LN, 'w' WoM, 'c' 1g)
+  u : LIVE KxWatch Demo UI on ST7789 (Watchface + RGBW + Touch dot, 'r' rot, 'i' inv, 'q' stop)
+  k : LIVE Hotkey Diagnostic & 4-Gesture Test (GPIO39 pull-up/raw/Short/Hold2s/3x/Hold5s)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream + live HR/SpO2/SQI, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp + Demo UI (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+
+[UI DEMO] Initializing ST7789 (240x240) + KxWatch Demo Watchface...
+          Keys: 'r' Rotate | 'i' Invert | '+'/'-' Backlight | 'q' Exit
+          Tap touchscreen (CST816T) to draw crosshair & see X/Y on LCD.
+[0;32mI (11060) gpio: GPIO[9]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (11061) gpio: GPIO[14]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (11511) kx_st7789: ST7789V2 initialized (240x280, y_off=20 @ 20 MHz)[0m
+[0;32mI (11571) kx_cst816t: CST816T ChipID = 0xB5[0m
+[UI DEMO] Touch #02: x=75 y=107 gesture=0x00
+[UI DEMO] Touch #09: x=75 y=107 gesture=0x05
+[UI DEMO] Touch #11: x=99 y=160 gesture=0x00
+[UI DEMO] Touch #17: x=99 y=160 gesture=0x05
+[UI DEMO] Touch #18: x=131 y=123 gesture=0x00
+[UI DEMO] Touch #27: x=131 y=122 gesture=0x05
+[UI DEMO] Touch #31: x=107 y=80 gesture=0x00
+[UI DEMO] Touch #32: x=107 y=80 gesture=0x0B
+[UI DEMO] Touch #40: x=95 y=92 gesture=0x00
+[UI DEMO] Touch #48: x=89 y=91 gesture=0x00
+[UI DEMO] Touch #53: x=86 y=91 gesture=0x05
+[UI DEMO] Touch #59: x=136 y=108 gesture=0x00
+[UI DEMO] Touch #64: x=136 y=108 gesture=0x05
+[UI DEMO] Touch #73: x=155 y=112 gesture=0x05
+[UI DEMO] Touch #75: x=132 y=150 gesture=0x00
+[UI DEMO] Touch #80: x=132 y=150 gesture=0x05
+[UI DEMO] Touch #83: x=99 y=110 gesture=0x00
+[UI DEMO] Touch #86: x=99 y=110 gesture=0x05
+[UI DEMO] Touch #90: x=90 y=86 gesture=0x00
+[UI DEMO] Touch #91: x=90 y=86 gesture=0x05
+[UI DEMO] Touch #98: x=79 y=113 gesture=0x00
+[UI DEMO] Touch #100: x=79 y=113 gesture=0x05
+[UI DEMO] Touch #101: x=120 y=168 gesture=0x00
+[UI DEMO] Touch #110: x=116 y=164 gesture=0x00
+[UI DEMO] Touch #119: x=91 y=115 gesture=0x02
+[UI DEMO] Touch #127: x=77 y=74 gesture=0x02
+[UI DEMO] Touch #128: x=77 y=74 gesture=0x02
+[UI DEMO] Touch #130: x=71 y=192 gesture=0x00
+[UI DEMO] Touch #139: x=67 y=178 gesture=0x00
+[UI DEMO] Touch #147: x=57 y=105 gesture=0x02
+[UI DEMO] Touch #156: x=57 y=60 gesture=0x02
+[UI DEMO] Touch #157: x=57 y=60 gesture=0x02
+[UI DEMO] Touch #160: x=125 y=245 gesture=0x00
+[UI DEMO] Touch #168: x=125 y=225 gesture=0x02
+[UI DEMO] Touch #177: x=119 y=171 gesture=0x02
+[UI DEMO] Touch #185: x=114 y=125 gesture=0x02
+[UI DEMO] Touch #194: x=110 y=98 gesture=0x02
+[UI DEMO] Touch #203: x=109 y=75 gesture=0x02
+[UI DEMO] Touch #204: x=172 y=225 gesture=0x00
+[UI DEMO] Touch #213: x=166 y=211 gesture=0x00
+[UI DEMO] Touch #221: x=152 y=169 gesture=0x02
+[UI DEMO] Touch #230: x=146 y=137 gesture=0x02
+[UI DEMO] Touch #238: x=146 y=121 gesture=0x02
+[UI DEMO] Touch #247: x=146 y=105 gesture=0x02
+[UI DEMO] Touch #255: x=146 y=69 gesture=0x02
+[UI DEMO] Touch #262: x=146 y=61 gesture=0x02
+[UI DEMO] Touch #263: x=138 y=206 gesture=0x00
+[UI DEMO] Touch #272: x=138 y=206 gesture=0x00
+[UI DEMO] Touch #280: x=134 y=188 gesture=0x02
+[UI DEMO] Touch #289: x=132 y=149 gesture=0x02
+[UI DEMO] Touch #297: x=132 y=118 gesture=0x02
+[UI DEMO] Touch #306: x=132 y=78 gesture=0x02
+[UI DEMO] Touch #314: x=132 y=50 gesture=0x02
+[UI DEMO] Touch #316: x=132 y=49 gesture=0x02
+[UI DEMO] Touch #317: x=134 y=179 gesture=0x00
+[UI DEMO] Touch #326: x=134 y=172 gesture=0x00
+[UI DEMO] Touch #335: x=134 y=93 gesture=0x02
+[UI DEMO] Touch #343: x=134 y=41 gesture=0x02
+[UI DEMO] Touch #344: x=134 y=41 gesture=0x02
+[UI DEMO] Touch #347: x=107 y=118 gesture=0x00
+[UI DEMO] Touch #354: x=107 y=117 gesture=0x05
+[UI DEMO] Touch #357: x=133 y=82 gesture=0x00
+[UI DEMO] Touch #363: x=133 y=84 gesture=0x05
+[UI DEMO] Touch #367: x=159 y=98 gesture=0x00
+[UI DEMO] Touch #373: x=162 y=98 gesture=0x00
+[UI DEMO] Touch #381: x=162 y=98 gesture=0x05
+[UI DEMO] Touch #387: x=155 y=99 gesture=0x00
+[UI DEMO] Touch #388: x=155 y=99 gesture=0x05
+[UI DEMO] Touch #394: x=84 y=100 gesture=0x05
+[UI DEMO] Touch #397: x=105 y=92 gesture=0x00
+[UI DEMO] Touch #401: x=105 y=92 gesture=0x05
+[UI DEMO] Touch #410: x=147 y=96 gesture=0x00
+[UI DEMO] Touch #411: x=147 y=96 gesture=0x05
+[UI DEMO] Touch #417: x=148 y=120 gesture=0x05
+[UI DEMO] Touch #422: x=121 y=130 gesture=0x05
+[UI DEMO] Touch #423: x=126 y=116 gesture=0x00
+[UI DEMO] Touch #427: x=125 y=116 gesture=0x05
+
+[UI DEMO] Exiting Demo UI.
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  r : LIVE Heart Rate & SpO2 Monitor (1 Hz BPM/SpO2/SQI via kx_dsp, '+'/'-' LED, 'q' stop)
+  t : LIVE Skin Temp Monitor (TMP117 1 Hz, 'm' 1SH/CONT, 'a' AVG, 'b' Base, 'p' PPG-Heat)
+  m : LIVE Accelerometer & Motion Monitor (LIS2DW12 1 Hz, 'f' FS, 'o' ODR, 'n' LN, 'w' WoM, 'c' 1g)
+  u : LIVE KxWatch Demo UI on ST7789 (Watchface + RGBW + Touch dot, 'r' rot, 'i' inv, 'q' stop)
+  k : LIVE Hotkey Diagnostic & 4-Gesture Test (GPIO39 pull-up/raw/Short/Hold2s/3x/Hold5s)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream + live HR/SpO2/SQI, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp + Demo UI (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+
+==================== HOTKEY DIAGNOSTIC & 4-GESTURE TEST (GPIO39) ====================
+[HW] PCB gerber-kxwatch_Y2: BTN_HOTKEY = GPIO39 (Active LOW, R35=10k pull-up, C23=100nF)
+[HW] Note: GPIO39 mac dinh la JTAG MTCK va KHONG phai RTC GPIO.
+[0;32mI (27923) gpio: GPIO[39]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (27924) gpio: GPIO[39]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[STEP 1 - ELECTRICAL] Idle GPIO39: No-Internal-PU=1 | With-Internal-PU=1
+  -> [OK] Dien tro keo len ngoai R35 (10k) & duong mach GPIO39 hoat dong tot (HIGH).
+[0;32mI (27944) gpio: GPIO[39]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (27944) gpio: GPIO[39]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[1;31mE (27945) gpio: gpio_install_isr_service(504): GPIO isr service already installed[0m
+[0;32mI (27945) kx_buz_key: Hotkey initialized on GPIO39 (PCB BTN_HOTKEY) | idle_level=1 (expected 1)[0m
+[0;32mI (27945) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+
++---------------- HOTKEY TEST CHECKLIST (0/4 PASS | raw_press=0) ----------------+
+|  [    ] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [    ] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+Controls: Hay nhan nut Hotkey (S4 - GPIO39) tren mach | 's'=doc muc chan | 'r'=reset | 'q'=thoat
+[SNAP] GPIO39(HOTKEY)=1 | GPIO0(BOOT)=1
+[SNAP] GPIO39(HOTKEY)=1 | GPIO0(BOOT)=1
+[SNAP] GPIO39(HOTKEY)=1 | GPIO0(BOOT)=1
+[SNAP] GPIO39(HOTKEY)=1 | GPIO0(BOOT)=1
+[SNAP] GPIO39(HOTKEY)=1 | GPIO0(BOOT)=1
+[SNAP] GPIO39(HOTKEY)=1 | GPIO0(BOOT)=1
+[SNAP] GPIO39(HOTKEY)=1 | GPIO0(BOOT)=1
+[RAW BOOT] GPIO0: 1 -> 0 (PRESSED)
+[RAW BOOT] GPIO0: 0 -> 1 (RELEASED)
+[RAW BOOT] GPIO0: 1 -> 0 (PRESSED)
+[RAW BOOT] GPIO0: 0 -> 1 (RELEASED)
+[RAW BOOT] GPIO0: 1 -> 0 (PRESSED)
+[RAW BOOT] GPIO0: 0 -> 1 (RELEASED)
+E BOD: Brownout detector was triggered
+[0;32mI (571) cpu_start: Pro cpu start user code[0m
+[0;32mI (571) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (571) app_init: Application information:[0m
+[0;32mI (571) app_init: Project name:     kxwatch_firmware[0m
+[0;32mI (572) app_init: App version:      877f0cc-dirty[0m
+[0;32mI (572) app_init: Compile time:     Dec 22 2026 18:55:05[0m
+[0;32mI (572) app_init: ELF file SHA256:  b8fae98db...[0m
+[0;32mI (572) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (572) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (572) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (573) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (573) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (573) heap_init: At 3FC9DCC8 len 0004BA48 (302 KiB): RAM[0m
+[0;32mI (573) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (573) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (574) heap_init: At 600FE058 len 00001F90 (7 KiB): RTCRAM[0m
+[0;32mI (574) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (575) spi_flash: detected chip: gd[0m
+[0;32mI (575) spi_flash: flash io: qio[0m
+[0;32mI (575) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (576) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (577) main_task: Started on CPU0[0m
+[0;32mI (578) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (579) main_task: Calling app_main()[0m
+[0;32mI (1579) kx_main: ============================================================[0m
+[0;32mI (1579) kx_main:    KxWatch Dual-Plane Firmware v1.0 (ESP32-S3-WROOM-1-N16R8)[0m
+[0;32mI (1579) kx_main:    Wakeup Cause : COLD_BOOT / RESET[0m
+[0;32mI (1579) kx_main:    Bring-up Mode: ON | Mock Mode: OFF | Light Sleep: OFF[0m
+[0;32mI (1579) kx_main: ============================================================[0m
+[0;32mI (1580) kx_bringup: Starting Hardware Bring-up & Sensor Verification Mode...[0m
+[0;32mI (1580) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1580) gpio: GPIO[38]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1581) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1581) gpio: GPIO[48]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1581) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;33mW (1642) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs[0m
+[0;32mI (1643) kx_board: Hardware buses initialized (I2C0=GPIO4/5, I2C1=GPIO17/18, SPI2=GPIO11/12)[0m
+[0;32mI (1643) kx_board: ============================================================[0m
+[0;32mI (1643) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (1644) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (1644) kx_board:  Internal SRAM Free: 336 KB | Octal PSRAM: 8.00 / 8.00 MB[0m
+[0;32mI (1644) kx_board: ============================================================[0m
+[0;32mI (1645) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1646) gpio: GPIO[8]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1646) gpio: GPIO[15]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1646) gpio: GPIO[7]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 1| Intr:1 [0m
+
+==========================================================================
+   KXWATCH SENSOR DETECTION & STABILITY TEST (15s)
+   Keep board still on desk (or touch MAX30102/TMP117 to verify response)
+   Press any key to abort early...
+==========================================================================
+
+[I2C SCAN] I2C0 Sensors (GPIO4=SDA, GPIO5=SCL):
+  (No I2C devices responded!)
+  [HINT] Check: (1) FPC 10-pin orientation/seating,
+                (2) Pull-ups R1/R2 (4.7k on Sensorboard are DNP if MAX30102 absent),
+                (3) MAX30102 module 1.8V vs 3.3V pull-up voltage on SDA/SCL.
+[1;31mE (1668) kx_lis2dw12: LIS2DW12 not found at 7-bit 0x19 (8-bit 0x32/0x33) or 0x18 (8-bit 0x30/0x31) @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[INIT] LIS2DW12 (tried 7-bit 0x19 & 0x18 @ 400k/100k): FAIL (ESP_ERR_INVALID_STATE)
+[1;31mE (1669) kx_tmp117: TMP117 not found at 7-bit 0x48 @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[INIT] TMP117   (0x48): FAIL (ESP_ERR_INVALID_STATE)
+[1;31mE (1670) kx_max30102: MAX30102 not found at 7-bit 0x57 @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[INIT] MAX30102 (0x57): FAIL (ESP_ERR_INVALID_STATE)
+[0;32mI (1790) kx_cst816t: CST816T ChipID = 0xB5[0m
+[INIT] CST816T  (0x15): OK (ChipID=0xB5)
+[PWR ] Battery ADC: V_Bat=4172 mV (97%) | V_ADC=732 mV
+
+[RESULT] OVERALL: FAIL — No I2C0 sensors initialized (I2C0 found=0).
+         Verify FPC 10-pin cable, 3V3_SENS power rail, and SDA/SCL pull-ups.
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  r : LIVE Heart Rate & SpO2 Monitor (1 Hz BPM/SpO2/SQI via kx_dsp, '+'/'-' LED, 'q' stop)
+  t : LIVE Skin Temp Monitor (TMP117 1 Hz, 'm' 1SH/CONT, 'a' AVG, 'b' Base, 'p' PPG-Heat)
+  m : LIVE Accelerometer & Motion Monitor (LIS2DW12 1 Hz, 'f' FS, 'o' ODR, 'n' LN, 'w' WoM, 'c' 1g)
+  u : LIVE KxWatch Demo UI on ST7789 (Watchface + RGBW + Touch dot, 'r' rot, 'i' inv, 'q' stop)
+  k : LIVE Hotkey Diagnostic & 4-Gesture Test (GPIO39 pull-up/raw/Short/Hold2s/3x/Hold5s)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream + live HR/SpO2/SQI, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp + Demo UI (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  r : LIVE Heart Rate & SpO2 Monitor (1 Hz BPM/SpO2/SQI via kx_dsp, '+'/'-' LED, 'q' stop)
+  t : LIVE Skin Temp Monitor (TMP117 1 Hz, 'm' 1SH/CONT, 'a' AVG, 'b' Base, 'p' PPG-Heat)
+  m : LIVE Accelerometer & Motion Monitor (LIS2DW12 1 Hz, 'f' FS, 'o' ODR, 'n' LN, 'w' WoM, 'c' 1g)
+  u : LIVE KxWatch Demo UI on ST7789 (Watchface + RGBW + Touch dot, 'r' rot, 'i' inv, 'q' stop)
+  k : LIVE Hotkey Diagnostic & 4-Gesture Test (GPIO39 pull-up/raw/Short/Hold2s/3x/Hold5s)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream + live HR/SpO2/SQI, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp + Demo UI (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+
+[UI DEMO] Initializing ST7789 (240x240) + KxWatch Demo Watchface...
+          Keys: 'r' Rotate | 'i' Invert | '+'/'-' Backlight | 'q' Exit
+          Tap touchscreen (CST816T) to draw crosshair & see X/Y on LCD.
+[0;32mI (12009) gpio: GPIO[9]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (12010) gpio: GPIO[14]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (12460) kx_st7789: ST7789V2 initialized (240x280, y_off=20 @ 20 MHz)[0m
+[0;32mI (12520) kx_cst816t: CST816T ChipID = 0xB5[0m
+
+[UI DEMO] Exiting Demo UI.
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  r : LIVE Heart Rate & SpO2 Monitor (1 Hz BPM/SpO2/SQI via kx_dsp, '+'/'-' LED, 'q' stop)
+  t : LIVE Skin Temp Monitor (TMP117 1 Hz, 'm' 1SH/CONT, 'a' AVG, 'b' Base, 'p' PPG-Heat)
+  m : LIVE Accelerometer & Motion Monitor (LIS2DW12 1 Hz, 'f' FS, 'o' ODR, 'n' LN, 'w' WoM, 'c' 1g)
+  u : LIVE KxWatch Demo UI on ST7789 (Watchface + RGBW + Touch dot, 'r' rot, 'i' inv, 'q' stop)
+  k : LIVE Hotkey Diagnostic & 4-Gesture Test (GPIO39 pull-up/raw/Short/Hold2s/3x/Hold5s)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream + live HR/SpO2/SQI, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp + Demo UI (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+
+==================== HOTKEY DIAGNOSTIC & 4-GESTURE TEST (GPIO39) ====================
+[HW] PCB gerber-kxwatch_Y2: BTN_HOTKEY = GPIO39 (Active LOW, R35=10k pull-up, C23=100nF)
+[HW] Note: GPIO39 mac dinh la JTAG MTCK va KHONG phai RTC GPIO.
+[0;32mI (16276) gpio: GPIO[39]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (16276) gpio: GPIO[39]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[STEP 1 - ELECTRICAL] Idle GPIO39: No-Internal-PU=1 | With-Internal-PU=1
+  -> [OK] Dien tro keo len ngoai R35 (10k) & duong mach GPIO39 hoat dong tot (HIGH).
+[0;32mI (16296) gpio: GPIO[39]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (16296) gpio: GPIO[39]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[1;31mE (16297) gpio: gpio_install_isr_service(504): GPIO isr service already installed[0m
+[0;32mI (16297) kx_buz_key: Hotkey initialized on GPIO39 (PCB BTN_HOTKEY) | idle_level=1 (expected 1)[0m
+[0;32mI (16297) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+
++---------------- HOTKEY TEST CHECKLIST (0/4 PASS | raw_press=0) ----------------+
+|  [    ] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [    ] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+Controls: Hay nhan nut Hotkey (S4 - GPIO39) tren mach | 's'=doc muc chan | 'r'=reset | 'q'=thoat
+[RAW #1] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (19816) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #1] GPIO39: 0 -> 1 (RELEASED after 250 ms)
+[0;32mI (20516) kx_buz_key: Hotkey SHORT_PRESS (clicks=1)[0m
+
+>>> [DRIVER EVENT] SHORT_PRESS (<0.8s -> Peek 5s) <<<
+
++---------------- HOTKEY TEST CHECKLIST (1/4 PASS | raw_press=1) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [    ] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[RAW #2] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (23698) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #2] GPIO39: 0 -> 1 (RELEASED after 170 ms)
+[0;32mI (24298) kx_buz_key: Hotkey SHORT_PRESS (clicks=1)[0m
+
+>>> [DRIVER EVENT] SHORT_PRESS (<0.8s -> Peek 5s) <<<
+
++---------------- HOTKEY TEST CHECKLIST (1/4 PASS | raw_press=2) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [    ] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[RAW #3] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (24582) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #3] GPIO39: 0 -> 1 (RELEASED after 140 ms)
+[0;32mI (25157) kx_buz_key: Hotkey SHORT_PRESS (clicks=1)[0m
+
+>>> [DRIVER EVENT] SHORT_PRESS (<0.8s -> Peek 5s) <<<
+
++---------------- HOTKEY TEST CHECKLIST (1/4 PASS | raw_press=3) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [    ] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[RAW #4] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (74603) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #4] GPIO39: 0 -> 1 (RELEASED after 1830 ms)
+[0;32mI (76428) kx_buz_key: Hotkey HOLD_2S (1824 ms) -> Toggle Sleep[0m
+
+>>> [DRIVER EVENT] HOLD_2S (1.8-4.9s -> Toggle Sleep) <<<
+
++---------------- HOTKEY TEST CHECKLIST (2/4 PASS | raw_press=4) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [PASS] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[RAW #5] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (85066) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #5] GPIO39: 0 -> 1 (RELEASED after 200 ms)
+[0;32mI (85691) kx_buz_key: Hotkey SHORT_PRESS (clicks=1)[0m
+
+>>> [DRIVER EVENT] SHORT_PRESS (<0.8s -> Peek 5s) <<<
+
++---------------- HOTKEY TEST CHECKLIST (2/4 PASS | raw_press=5) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [PASS] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+
++---------------- HOTKEY TEST CHECKLIST (2/4 PASS | raw_press=5) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [PASS] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[HOTKEY TEST] Exited.
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  r : LIVE Heart Rate & SpO2 Monitor (1 Hz BPM/SpO2/SQI via kx_dsp, '+'/'-' LED, 'q' stop)
+  t : LIVE Skin Temp Monitor (TMP117 1 Hz, 'm' 1SH/CONT, 'a' AVG, 'b' Base, 'p' PPG-Heat)
+  m : LIVE Accelerometer & Motion Monitor (LIS2DW12 1 Hz, 'f' FS, 'o' ODR, 'n' LN, 'w' WoM, 'c' 1g)
+  u : LIVE KxWatch Demo UI on ST7789 (Watchface + RGBW + Touch dot, 'r' rot, 'i' inv, 'q' stop)
+  k : LIVE Hotkey Diagnostic & 4-Gesture Test (GPIO39 pull-up/raw/Short/Hold2s/3x/Hold5s)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream + live HR/SpO2/SQI, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp + Demo UI (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+
+[UI DEMO] Initializing ST7789 (240x240) + KxWatch Demo Watchface...
+          Keys: 'r' Rotate | 'i' Invert | '+'/'-' Backlight | 'q' Exit
+          Tap touchscreen (CST816T) to draw crosshair & see X/Y on LCD.
+[0;32mI (100550) gpio: GPIO[9]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (100551) gpio: GPIO[14]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (101001) kx_st7789: ST7789V2 initialized (240x280, y_off=20 @ 20 MHz)[0m
+[0;32mI (101061) kx_cst816t: CST816T ChipID = 0xB5[0m
+[UI DEMO] Touch #02: x=121 y=179 gesture=0x00
+[UI DEMO] Touch #10: x=120 y=179 gesture=0x05
+[UI DEMO] Touch #12: x=78 y=125 gesture=0x00
+[UI DEMO] Touch #18: x=77 y=125 gesture=0x05
+[UI DEMO] Touch #26: x=79 y=119 gesture=0x00
+[UI DEMO] Touch #29: x=96 y=185 gesture=0x00
+[UI DEMO] Touch #35: x=96 y=185 gesture=0x05
+[UI DEMO] Touch #41: x=51 y=203 gesture=0x00
+[UI DEMO] Touch #44: x=51 y=203 gesture=0x05
+[UI DEMO] Touch #53: x=142 y=193 gesture=0x05
+[UI DEMO] Touch #54: x=181 y=201 gesture=0x00
+[UI DEMO] Touch #61: x=181 y=201 gesture=0x05
+[UI DEMO] Touch #65: x=148 y=145 gesture=0x00
+[UI DEMO] Touch #67: x=148 y=145 gesture=0x05
+[UI DEMO] Touch #72: x=128 y=146 gesture=0x05
+[UI DEMO] Touch #73: x=128 y=146 gesture=0x05
+[UI DEMO] Touch #75: x=83 y=164 gesture=0x00
+[UI DEMO] Touch #81: x=83 y=164 gesture=0x05
+[UI DEMO] Touch #83: x=118 y=213 gesture=0x00
+[UI DEMO] Touch #92: x=118 y=204 gesture=0x00
+[UI DEMO] Touch #101: x=118 y=154 gesture=0x02
+[UI DEMO] Touch #109: x=118 y=106 gesture=0x02
+[UI DEMO] Touch #118: x=118 y=70 gesture=0x02
+[UI DEMO] Touch #122: x=118 y=66 gesture=0x02
+[UI DEMO] Touch #124: x=128 y=242 gesture=0x00
+[UI DEMO] Touch #133: x=121 y=194 gesture=0x02
+[UI DEMO] Touch #141: x=119 y=82 gesture=0x02
+[UI DEMO] Touch #146: x=119 y=70 gesture=0x02
+[UI DEMO] Touch #147: x=120 y=208 gesture=0x00
+[UI DEMO] Touch #156: x=120 y=185 gesture=0x02
+[UI DEMO] Touch #163: x=123 y=111 gesture=0x02
+[UI DEMO] Touch #164: x=126 y=180 gesture=0x00
+[UI DEMO] Touch #173: x=127 y=162 gesture=0x02
+[UI DEMO] Touch #174: x=127 y=162 gesture=0x02
+
+[UI DEMO] Exiting Demo UI.
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  r : LIVE Heart Rate & SpO2 Monitor (1 Hz BPM/SpO2/SQI via kx_dsp, '+'/'-' LED, 'q' stop)
+  t : LIVE Skin Temp Monitor (TMP117 1 Hz, 'm' 1SH/CONT, 'a' AVG, 'b' Base, 'p' PPG-Heat)
+  m : LIVE Accelerometer & Motion Monitor (LIS2DW12 1 Hz, 'f' FS, 'o' ODR, 'n' LN, 'w' WoM, 'c' 1g)
+  u : LIVE KxWatch Demo UI on ST7789 (Watchface + RGBW + Touch dot, 'r' rot, 'i' inv, 'q' stop)
+  k : LIVE Hotkey Diagnostic & 4-Gesture Test (GPIO39 pull-up/raw/Short/Hold2s/3x/Hold5s)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream + live HR/SpO2/SQI, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp + Demo UI (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+
+==================== HOTKEY DIAGNOSTIC & 4-GESTURE TEST (GPIO39) ====================
+[HW] PCB gerber-kxwatch_Y2: BTN_HOTKEY = GPIO39 (Active LOW, R35=10k pull-up, C23=100nF)
+[HW] Note: GPIO39 mac dinh la JTAG MTCK va KHONG phai RTC GPIO.
+[STEP 1 - ELECTRICAL] Current idle GPIO39=1 (expected 1 when released)
+[0;32mI (665111) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+
++---------------- HOTKEY TEST CHECKLIST (0/4 PASS | raw_press=0) ----------------+
+|  [    ] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [    ] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+Controls: Hay nhan nut Hotkey (S4 - GPIO39) tren mach | 's'=doc muc chan | 'r'=reset | 'q'=thoat
+[RAW #1] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (672646) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #1] GPIO39: 0 -> 1 (RELEASED after 250 ms)
+[0;32mI (673321) kx_buz_key: Hotkey SHORT_PRESS (clicks=1)[0m
+
+>>> [DRIVER EVENT] SHORT_PRESS (<0.8s -> Peek 5s) <<<
+
++---------------- HOTKEY TEST CHECKLIST (1/4 PASS | raw_press=1) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [    ] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[RAW #2] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (673581) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #2] GPIO39: 0 -> 1 (RELEASED after 179 ms)
+[0;32mI (674206) kx_buz_key: Hotkey SHORT_PRESS (clicks=1)[0m
+
+>>> [DRIVER EVENT] SHORT_PRESS (<0.8s -> Peek 5s) <<<
+
++---------------- HOTKEY TEST CHECKLIST (1/4 PASS | raw_press=2) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [    ] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[RAW #3] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (675397) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #3] GPIO39: 0 -> 1 (RELEASED after 4500 ms)
+[0;32mI (679897) kx_buz_key: Hotkey HOLD_2S (4500 ms) -> Toggle Sleep[0m
+
+>>> [DRIVER EVENT] HOLD_2S (1.8-4.9s -> Toggle Sleep) <<<
+
++---------------- HOTKEY TEST CHECKLIST (2/4 PASS | raw_press=3) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [PASS] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[RAW #4] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (694117) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #4] GPIO39: 0 -> 1 (RELEASED after 4430 ms)
+[0;32mI (698542) kx_buz_key: Hotkey HOLD_2S (4425 ms) -> Toggle Sleep[0m
+
+>>> [DRIVER EVENT] HOLD_2S (1.8-4.9s -> Toggle Sleep) <<<
+
++---------------- HOTKEY TEST CHECKLIST (2/4 PASS | raw_press=4) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [PASS] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [    ] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[RAW #5] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (705638) kx_buz_key: Hotkey GPIO39 pressed[0m
+[0;32mI (710638) kx_buz_key: Hotkey HOLD_5S (5000 ms) -> SOS[0m
+
+>>> [DRIVER EVENT] HOLD_5S (>=5.0s -> ALERT_SOS) <<<
+
++---------------- HOTKEY TEST CHECKLIST (3/4 PASS | raw_press=5) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [PASS] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [PASS] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[RAW #5] GPIO39: 0 -> 1 (RELEASED after 5781 ms)
+[RAW #6] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (720452) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #6] GPIO39: 0 -> 1 (RELEASED after 240 ms)
+[0;32mI (721127) kx_buz_key: Hotkey SHORT_PRESS (clicks=1)[0m
+
+>>> [DRIVER EVENT] SHORT_PRESS (<0.8s -> Peek 5s) <<<
+
++---------------- HOTKEY TEST CHECKLIST (3/4 PASS | raw_press=6) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [PASS] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [    ] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [PASS] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[RAW #7] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (731901) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #7] GPIO39: 0 -> 1 (RELEASED after 150 ms)
+[RAW #8] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (732226) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #8] GPIO39: 0 -> 1 (RELEASED after 150 ms)
+[RAW #9] GPIO39: 1 -> 0 (PRESSED)
+[0;32mI (732551) kx_buz_key: Hotkey GPIO39 pressed[0m
+[RAW #9] GPIO39: 0 -> 1 (RELEASED after 150 ms)
+[0;32mI (732701) kx_buz_key: Hotkey TRIPLE_CLICK -> SOS[0m
+
+>>> [DRIVER EVENT] TRIPLE_CLICK (3x -> ALERT_SOS) <<<
+
++---------------- HOTKEY TEST CHECKLIST (4/4 PASS | raw_press=9) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [PASS] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [PASS] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [PASS] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[PASS] Da kiem tra thanh cong ca 4/4 thao tac Hotkey! Nhan 'q' de thoat hoac 'r' de test lai.
+
++---------------- HOTKEY TEST CHECKLIST (4/4 PASS | raw_press=9) ----------------+
+|  [PASS] 1. SHORT_PRESS  (<0.8s)       : Bam nhanh 1 lan -> Peek 5s khi ngu              |
+|  [PASS] 2. HOLD_2S      (1.8s - 4.9s) : Giu ~2s roi tha -> Bat/Tat SLEEP_MONITORING     |
+|  [PASS] 3. TRIPLE_CLICK (3x <450ms)   : Bam nhanh 3 lan -> Kich hoat ALERT_SOS          |
+|  [PASS] 4. HOLD_5S      (>=5.0s)      : Giu lien tuc 5s -> Kich hoat ALERT_SOS          |
++--------------------------------------------------------------------------------------+
+[HOTKEY TEST] Exited.
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  r : LIVE Heart Rate & SpO2 Monitor (1 Hz BPM/SpO2/SQI via kx_dsp, '+'/'-' LED, 'q' stop)
+  t : LIVE Skin Temp Monitor (TMP117 1 Hz, 'm' 1SH/CONT, 'a' AVG, 'b' Base, 'p' PPG-Heat)
+  m : LIVE Accelerometer & Motion Monitor (LIS2DW12 1 Hz, 'f' FS, 'o' ODR, 'n' LN, 'w' WoM, 'c' 1g)
+  u : LIVE KxWatch Demo UI on ST7789 (Watchface + RGBW + Touch dot, 'r' rot, 'i' inv, 'q' stop)
+  k : LIVE Hotkey Diagnostic & 4-Gesture Test (GPIO39 pull-up/raw/Short/Hold2s/3x/Hold5s)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream + live HR/SpO2/SQI, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp + Demo UI (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================

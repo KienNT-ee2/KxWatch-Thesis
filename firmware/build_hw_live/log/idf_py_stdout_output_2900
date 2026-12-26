@@ -1,0 +1,530 @@
+[0;32mI (260) esp_image: segment 3: paddr=0018779c vaddr=3fca2124 sizeESP-ROM:esp32s3-20210327[0m
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200c290
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+[0;32mI (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 23 2026 02:09:43[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (27) boot: chip revision: v0.2[0m
+[0;32mI (27) boot: efuse block revision: v1.4[0m
+[0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (27) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (28) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (28) boot: Enabling RNG early entropy source...[0m
+[0;32mI (28) boot: Partition Table:[0m
+[0;32mI (28) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (29) boot:  2 factory          factory app      00 00 00010000 00400000[0m
+[0;32mI (30) boot:  3 littlefs         Unknown data     01 82 00410000 00800000[0m
+[0;32mI (30) boot: End of partition table[0m
+[0;32mI (30) esp_image: segment 0: paddr=00010020 vaddr=3c120020 size=5decch (384716) map[0m
+[0;32mI (88) esp_image: segment 1: paddr=0006def4 vaddr=3fca0000 size=02124h (  8484) load[0m
+[0;32mI (90) esp_image: segment 2: paddr=00070020 vaddr=42000020 size=117774h (1144692) map[0m
+[0;32mI (260) esp_image: segment 3: paddr=0018779c vaddr=3fca2124 size=0337ch ( 13180) load[0m
+[0;32mI (263) esp_image: segment 4: paddr=0018ab20 vaddr=40374000 size=1bf94h (114580) load[0m
+[0;32mI (285) esp_image: segment 5: paddr=001a6abc vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (285) esp_image: segment 6: paddr=001a6aec vaddr=600fe000 size=00058h (    88) load[0m
+[0;32mI (296) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (296) boot: Disabling RNG early entropy source...[0m
+[0;32mI (297) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (297) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (298) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (298) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (298) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (298) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (299) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (299) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (299) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (299) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (299) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (300) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (300) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (301) esp_psram: Speed: 80MHz[0m
+[0;32mI (301) cpu_start: Multicore app[0m
+[0;32mI (727) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (773) cpu_start: Pro cpu start user code[0m
+[0;32mI (773) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (774) app_init: Application information:[0m
+[0;32mI (774) app_init: Project name:     kxwatch_firmware[0m
+[0;32mI (774) app_init: App version:      0e8ef99-dirty[0m
+[0;32mI (774) app_init: Compile time:     Dec 23 2026 02:10:58[0m
+[0;32mI (774) app_init: ELF file SHA256:  2a5e626da...[0m
+[0;32mI (774) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (775) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (775) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (775) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (775) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (775) heap_init: At 3FCAD2F0 len 0003C420 (241 KiB): RAM[0m
+[0;32mI (775) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (776) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (776) heap_init: At 600FE058 len 00001F90 (7 KiB): RTCRAM[0m
+[0;32mI (776) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (777) spi_flash: detected chip: gd[0m
+[0;32mI (777) spi_flash: flash io: qio[0m
+[0;32mI (778) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (778) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (779) main_task: Started on CPU0[0m
+[0;32mI (780) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (781) main_task: Calling app_main()[0m
+[0;32mI (1781) kx_main: ============================================================[0m
+[0;32mI (1781) kx_main:    KxWatch Dual-Plane Firmware v1.0 (ESP32-S3-WROOM-1-N16R8)[0m
+[0;32mI (1781) kx_main:    Wakeup Cause : COLD_BOOT / RESET[0m
+[0;32mI (1781) kx_main:    Bring-up Mode: OFF | Mock Mode: OFF | Light Sleep: OFF[0m
+[0;32mI (1781) kx_main: ============================================================[0m
+[0;32mI (1782) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1782) gpio: GPIO[38]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1782) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1783) gpio: GPIO[48]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1783) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1894) kx_board: Hardware buses initialized (I2C0=GPIO4/5, I2C1=GPIO17/18, SPI2=GPIO11/12)[0m
+[0;32mI (1895) kx_board: ============================================================[0m
+[0;32mI (1895) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (1895) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (1895) kx_board:  Internal SRAM Free: 273 KB | Octal PSRAM: 8.00 / 8.00 MB[0m
+[0;32mI (1896) kx_board: ============================================================[0m
+[0;32mI (1896) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: DISABLED[0m
+[0;32mI (1943) kx_time: RTC slow-clock RC recalibrated (#1, cal=7352026)[0m
+[0;32mI (1943) kx_time: kx_time ready | wall=1797967612 | synced=YES[0m
+[0;32mI (1944) gpio: GPIO[39]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (1944) gpio: GPIO[39]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1945) kx_buz_key: Hotkey initialized on GPIO39 (PCB BTN_HOTKEY) | idle_level=1 (expected 1)[0m
+[0;32mI (1965) kx_portal: Net config ready | SSID='Ly Hung' | Backend='http://192.168.100.168:8000/api/v1/sessions/binary' | MQTT='mqtt://192.168.100.168:1883'[0m
+[0;32mI (1972) kx_storage: LittleFS mounted at /littlefs | Used: 8 KB / 8192 KB[0m
+[0;32mI (1975) kx_storage: Boot Crash Recovery: all .kxb files clean[0m
+[0;32mI (1975) kx_sys_fsm: sys_fsm_task running on Core 0 (Prio 6)[0m
+[0;32mI (1976) kx_storage: storage_sync_task running on Core 0 (Prio 4) | Buffer=8 epochs (256B) | WiFiSync=REAL_HTTP_MQTT | SleepMQTT=MAX_MODEM_ALIVE[0m
+[0;32mI (1976) kx_ui: ui_task running on Core 1 (Prio 3) | Single-Owner SPI2 + I2C1 (LVGL v9)[0m
+[0;32mI (1976) kx_acq: sensor_acq_task running on Core 0 (Prio 7) | Mode=I2C_NUM_0_HW[0m
+[0;32mI (1976) kx_dsp_task: dsp_epoch_task running on Core 0 (Prio 5) | Epoch=30s | A3_ML=ON[0m
+[0;32mI (1977) kx_lis2dw12: Detected LIS2DW12 at 7-bit 0x19 (8-bit W=0x32/R=0x33) @ 400000 Hz | WHO_AM_I=0x44[0m
+[0;32mI (1976) gpio: GPIO[9]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1978) gpio: GPIO[14]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1978) kx_max30102: Detected MAX30102 at 7-bit 0x57 @ 400000 Hz | PART_ID=0x15[0m
+[0;32mI (1976) kx_main: All 5 Dual-Plane FreeRTOS tasks launched cleanly.[0m
+[0;32mI (1979) main_task: Returned from app_main()[0m
+[0;32mI (1989) kx_tmp117: Detected TMP117 at 7-bit 0x48 @ 400000 Hz | DEV_ID=0x0117 (Rev 0)[0m
+[0;32mI (1990) kx_acq: I2C0 sensors init: LIS2DW12=OK | MAX30102=OK | TMP117=OK[0m
+[0;32mI (1994) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1995) gpio: GPIO[15]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1995) gpio: GPIO[7]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 1| Intr:1 [0m
+[0;32mI (2430) kx_st7789: ST7789V2 initialized (240x280, y_off=20 @ 20 MHz)[0m
+
+--- KxWatch Interactive Console (HW_LIVE_MODE) ---
+  s : Toggle SLEEP_MONITORING (TIB_START / TIB_END -> SYNC_BATCH)
+  y : Force SYNC_BATCH now (upload pending .kxb + MQTT status/cmd)
+  p : Peek 5s (when in SLEEP_MONITORING)
+  a : Trigger ALERT_SOS (24B binary packet over MQTT QoS 1)
+  l : List & verify saved .kxb files on LittleFS
+  w : Toggle Wi-Fi Setup Portal (SoftAP KxWatch-Setup @ 192.168.4.1)
+  t : Print FSM state, Battery, RTC Time, Sensors, Thresholds
+  u : Sync wall-clock to sample UTC (1795820400) [offline test]
+  h : Show this help menu
+---------------------------------------------
+[0;33mW (2797) kx_cst816t: CST816T probe returned ESP_ERR_INVALID_STATE (kept @ 100 kHz; normal if untouched/asleep, otherwise check J3 FPC / GPIO47)[0m
+[0;32mI (2798) gpio: GPIO[8]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (2801) kx_ui_port: LVGL v9.6.1 port initialized (240x280, partial buf 18 KB x 2)[0m
+[0;32mI (3477) pp: pp rom version: e7ae62f[0m
+[0;32mI (3478) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (3479) wifi:wifi driver task: 3fcd83f8, prio:23, stack:6656, core=0[0m
+[0;32mI (3490) wifi:wifi firmware version: e8ce6e2[0m
+[0;32mI (3490) wifi:wifi certification version: v7.0[0m
+[0;32mI (3490) wifi:config NVS flash: enabled[0m
+[0;32mI (3490) wifi:config nano formatting: disabled[0m
+[0;32mI (3490) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (3491) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (3491) wifi:Init management short buffer num: 32[0m
+[0;32mI (3491) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (3491) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (3491) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (3492) wifi:Init static rx buffer num: 10[0m
+[0;32mI (3492) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (3492) wifi_init: rx ba win: 6[0m
+[0;32mI (3493) wifi_init: accept mbox: 6[0m
+[0;32mI (3493) wifi_init: tcpip mbox: 32[0m
+[0;32mI (3493) wifi_init: udp mbox: 6[0m
+[0;32mI (3493) wifi_init: tcp mbox: 6[0m
+[0;32mI (3493) wifi_init: tcp tx win: 5760[0m
+[0;32mI (3493) wifi_init: tcp rx win: 5760[0m
+[0;32mI (3493) wifi_init: tcp mss: 1440[0m
+[0;32mI (3493) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (3493) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (3494) kx_storage: Wi-Fi connecting to 'Ly Hung'...[0m
+[0;33mW (3494) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (3495) phy_init: phy_version 701,f4f1da3a,Mar  3 2025,15:50:10[0m
+[0;32mI (3529) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (3529) wifi:enable tsf[0m
+[0;33mW (3530) kx_acq: PPG_INT (GPIO6) silent >1.5s -> draining MAX30102 FIFO via 500ms timer fallback[0m
+[0;32mI (3539) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3540) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3592) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3627) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3663) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (3664) wifi:security: WPA2-PSK, phy: bgn, rssi: -49[0m
+[0;32mI (3666) wifi:pm start, type: 1[0m
+
+[0;32mI (3666) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (3666) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (3719) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (4037) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=431 R=580 | [NO-FINGER][0m
+[0;32mI (4172) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (5215) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (5216) wifi:Set ps type: 1, coexist: 0[0m
+
+[0;32mI (5364) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;32mI (5376) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (5377) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (5390) kx_storage: Live MQTT connected (persistent kxwatch_9FCD853C) -> subscribed kxwatch/9FCD853C/cmd[0m
+[0;32mI (5409) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (6038) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=439 R=593 | [NO-FINGER][0m
+[0;32mI (8038) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=420 R=574 | [NO-FINGER][0m
+[0;32mI (10039) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=433 R=583 | [NO-FINGER][0m
+[0;32mI (12040) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=446 R=566 | [NO-FINGER][0m
+[0;32mI (13403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (14041) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=428 R=584 | [NO-FINGER][0m
+[0;32mI (16042) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=439 R=594 | [NO-FINGER][0m
+[0;32mI (18043) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=428 R=583 | [NO-FINGER][0m
+[0;32mI (20044) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=543 R=1173 | [NO-FINGER][0m
+[0;32mI (21403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (22044) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=465 R=744 | [NO-FINGER][0m
+[0;32mI (24045) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=11mg | IR=498 R=641 | [NO-FINGER][0m
+[0;32mI (26046) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=2993 R=2837 | [NO-FINGER][0m
+[0;32mI (28047) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=9mg | IR=3218 R=2991 | [NO-FINGER][0m
+[0;32mI (29403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (30048) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=9mg | IR=3641 R=3256 | [NO-FINGER][0m
+[0;32mI (32049) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=2305 R=2309 | [NO-FINGER][0m
+[0;32mI (34050) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=9mg | IR=546 R=698 | [NO-FINGER][0m
+[0;32mI (36051) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=433 R=584 | [NO-FINGER][0m
+[0;32mI (37406) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (38052) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=431 R=583 | [NO-FINGER][0m
+[0;32mI (40052) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=430 R=583 | [NO-FINGER][0m
+[0;32mI (42053) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=430 R=583 | [NO-FINGER][0m
+[0;32mI (44054) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=429 R=577 | [NO-FINGER][0m
+[0;32mI (45409) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (46055) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=429 R=581 | [NO-FINGER][0m
+[0;32mI (48060) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=434 R=586 | [NO-FINGER][0m
+[0;32mI (50062) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=441 R=564 | [NO-FINGER][0m
+[0;32mI (52062) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=415 R=575 | [NO-FINGER][0m
+[0;32mI (53404) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (54063) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=427 R=582 | [NO-FINGER][0m
+[0;32mI (54294) kx_sys_fsm: STATUS | State=ACTIVE_UI | Bat=4195mV(99%) | UTC=1797967665(SYNCED) | ACC=OK(INT1=0) | HOTKEY(GPIO39)=1(irqs=0) | TP(GPIO8=1, probed=IDLE@100kHz) | TH[HR 42..130, SpO2<88%, T>38.0C][0m
+[0;32mI (54295) kx_board: ============================================================[0m
+[0;32mI (54296) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (54296) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (54296) kx_board:  Internal SRAM Free: 119 KB | Octal PSRAM: 7.96 / 8.00 MB[0m
+[0;32mI (54296) kx_board: ============================================================[0m
+[0;32mI (56065) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=430 R=583 | [NO-FINGER][0m
+[0;32mI (56812) kx_sys_fsm: STATUS | State=ACTIVE_UI | Bat=4195mV(99%) | UTC=1797967667(SYNCED) | ACC=OK(INT1=0) | HOTKEY(GPIO39)=1(irqs=0) | TP(GPIO8=1, probed=IDLE@100kHz) | TH[HR 42..130, SpO2<88%, T>38.0C][0m
+[0;32mI (56813) kx_board: ============================================================[0m
+[0;32mI (56813) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (56814) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (56814) kx_board:  Internal SRAM Free: 119 KB | Octal PSRAM: 7.96 / 8.00 MB[0m
+[0;32mI (56814) kx_board: ============================================================[0m
+[0;32mI (58065) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=440 R=563 | [NO-FINGER][0m
+[0;32mI (60066) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=416 R=576 | [NO-FINGER][0m
+[0;32mI (61403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (62067) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=432 R=585 | [NO-FINGER][0m
+[0;32mI (63064) kx_ui: ACTIVE_UI idle 60s -> display OFF (tap screen or press Hotkey to wake)[0m
+[0;32mI (63568) kx_sys_fsm: OFF_WRIST detected (>60s) -> CONFIG_KX_OFF_WRIST_DEEP_SLEEP=n, staying in ACTIVE_UI (USB-JTAG/Hotkey remain active)[0m
+[0;32mI (64068) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=442 R=567 | [NO-FINGER][0m
+[0;32mI (66069) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=419 R=579 | [NO-FINGER][0m
+[0;32mI (68070) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=431 R=584 | [NO-FINGER][0m
+[0;32mI (69404) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (70071) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=435 R=592 | [NO-FINGER][0m
+[0;32mI (72072) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=442 R=566 | [NO-FINGER][0m
+[0;32mI (74073) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=419 R=580 | [NO-FINGER][0m
+[0;32mI (76074) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=431 R=587 | [NO-FINGER][0m
+[0;32mI (77401) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (78074) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=442 R=568 | [NO-FINGER][0m
+[0;32mI (80075) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=420 R=577 | [NO-FINGER][0m
+[0;32mI (82076) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=431 R=588 | [NO-FINGER][0m
+[0;32mI (84077) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=10mg | IR=443 R=565 | [NO-FINGER][0m
+[0;32mI (85402) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (86078) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=417 R=574 | [NO-FINGER][0m
+[0;32mI (88079) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=430 R=583 | [NO-FINGER][0m
+[0;32mI (90080) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=436 R=572 | [NO-FINGER][0m
+[0;32mI (92081) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=412 R=572 | [NO-FINGER][0m
+[0;32mI (93402) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (94082) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=428 R=579 | [NO-FINGER][0m
+[0;32mI (96083) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=441 R=559 | [NO-FINGER][0m
+[0;32mI (98084) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=420 R=576 | [NO-FINGER][0m
+[0;32mI (100085) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=430 R=584 | [NO-FINGER][0m
+[0;32mI (101399) kx_storage: MQTT cmd received: set_time[0m
+[0;32mI (101400) kx_time: Wall-clock synced to UTC=1797967712[0m
+[0;32mI (101526) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (101538) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (102086) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=440 R=562 | [NO-FINGER][0m
+[0;32mI (104087) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=425 R=578 | [NO-FINGER][0m
+[0;32mI (106088) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=432 R=588 | [NO-FINGER][0m
+[0;32mI (108089) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=413 R=572 | [NO-FINGER][0m
+[0;32mI (108830) kx_sys_fsm: Hotkey SHORT_PRESS in ACTIVE_UI[0m
+[0;32mI (108950) kx_ui: ACTIVE_UI display woken by Hotkey[0m
+[0;32mI (109409) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (110090) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=124mg | IR=482 R=596 | [NO-FINGER][0m
+[0;32mI (112091) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=10mg | IR=851 R=1568 | [NO-FINGER][0m
+[0;32mI (114092) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=9mg | IR=1896 R=5190 | [NO-FINGER][0m
+[0;32mI (116093) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=1940 R=5009 | [NO-FINGER][0m
+[0;32mI (117403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (118094) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=144mg | IR=105770 R=100092 | [ACQUIRING][0m
+[0;32mI (120094) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=18mg | IR=1587 R=2383 | [NO-FINGER][0m
+[0;32mI (122095) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=14mg | IR=457 R=609 | [NO-FINGER][0m
+[0;32mI (124096) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=457 R=612 | [NO-FINGER][0m
+[0;32mI (125403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (126097) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=438 R=554 | [NO-FINGER][0m
+[0;32mI (128098) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=414 R=562 | [NO-FINGER][0m
+[0;32mI (130099) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=427 R=566 | [NO-FINGER][0m
+[0;32mI (132100) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=436 R=554 | [NO-FINGER][0m
+[0;32mI (133402) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (134101) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=411 R=558 | [NO-FINGER][0m
+[0;32mI (136101) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=423 R=563 | [NO-FINGER][0m
+[0;32mI (138102) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=428 R=569 | [NO-FINGER][0m
+[0;32mI (140103) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=435 R=562 | [NO-FINGER][0m
+[0;32mI (141403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (142107) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=428 R=553 | [NO-FINGER][0m
+[0;32mI (144108) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=415 R=561 | [NO-FINGER][0m
+[0;32mI (146109) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=425 R=564 | [NO-FINGER][0m
+[0;32mI (148110) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=428 R=567 | [NO-FINGER][0m
+[0;32mI (149483) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (150111) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=432 R=569 | [NO-FINGER][0m
+[0;32mI (152111) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=437 R=546 | [NO-FINGER][0m
+[0;32mI (154111) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=411 R=558 | [NO-FINGER][0m
+[0;32mI (156112) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=427 R=564 | [NO-FINGER][0m
+[0;32mI (157403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (158113) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=435 R=565 | [NO-FINGER][0m
+[0;32mI (160114) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=410 R=557 | [NO-FINGER][0m
+[0;32mI (161312) kx_sys_fsm: STATUS | State=ACTIVE_UI | Bat=4192mV(99%) | UTC=1797967771(SYNCED) | ACC=OK(INT1=0) | HOTKEY(GPIO39)=1(irqs=1) | TP(GPIO8=1, probed=IDLE@100kHz) | TH[HR 42..130, SpO2<88%, T>38.0C][0m
+[0;32mI (161313) kx_board: ============================================================[0m
+[0;32mI (161313) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (161314) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (161314) kx_board:  Internal SRAM Free: 119 KB | Octal PSRAM: 7.96 / 8.00 MB[0m
+[0;32mI (161314) kx_board: ============================================================[0m
+[0;32mI (162115) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=10mg | IR=426 R=562 | [NO-FINGER][0m
+[0;32mI (164116) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=437 R=540 | [NO-FINGER][0m
+[0;32mI (165404) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (166117) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=418 R=557 | [NO-FINGER][0m
+[0;32mI (168118) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=430 R=573 | [NO-FINGER][0m
+[0;32mI (168837) kx_ui: ACTIVE_UI idle 60s -> display OFF (tap screen or press Hotkey to wake)[0m
+[0;32mI (170118) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=408 R=556 | [NO-FINGER][0m
+[0;32mI (172119) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=427 R=564 | [NO-FINGER][0m
+[0;32mI (173408) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (174120) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=12mg | IR=2370 R=3324 | [NO-FINGER][0m
+[0;32mI (176121) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=705 R=1506 | [NO-FINGER][0m
+[0;32mI (178122) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=466 R=651 | [NO-FINGER][0m
+[0;32mI (179122) kx_sys_fsm: OFF_WRIST detected (>60s) -> CONFIG_KX_OFF_WRIST_DEEP_SLEEP=n, staying in ACTIVE_UI (USB-JTAG/Hotkey remain active)[0m
+[0;32mI (179939) kx_sys_fsm: Hotkey SHORT_PRESS in ACTIVE_UI[0m
+[0;32mI (180059) kx_ui: ACTIVE_UI display woken by Hotkey[0m
+[0;32mI (180123) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=10mg | IR=435 R=600 | [NO-FINGER][0m
+[0;32mI (181402) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (182124) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=510 R=653 | [NO-FINGER][0m
+[0;32mI (184125) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=419 R=558 | [NO-FINGER][0m
+[0;32mI (186126) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=425 R=566 | [NO-FINGER][0m
+[0;32mI (188126) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=442 R=547 | [NO-FINGER][0m
+[0;32mI (189403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (190130) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=420 R=558 | [NO-FINGER][0m
+[0;32mI (192131) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=428 R=557 | [NO-FINGER][0m
+[0;32mI (194132) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=11mg | IR=6311 R=5530 | [NO-FINGER][0m
+[0;32mI (195132) kx_acq: PPG AGC: LED Red 0x3C->0x84 (DC=13060) | IR 0x3C->0x84 (DC=15231)[0m
+[0;32mI (196133) kx_dsp_task: LIVE | HR=-- (IBI=407ms, n=1, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.75% | SQI=60 | ACC=4mg | IR=36187 R=31487 | [ACQUIRING][0m
+[0;32mI (196633) kx_acq: PPG AGC: LED Red 0x84->0xA0 (DC=31742) | IR 0x84->0xA0 (DC=36289)[0m
+[0;32mI (197402) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (198134) kx_dsp_task: LIVE | HR=-- (IBI=389ms, n=1, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.63% | SQI=60 | ACC=6mg | IR=42757 R=37686 | [ACQUIRING][0m
+[0;32mI (200140) kx_dsp_task: LIVE | HR=-- (IBI=408ms, n=5, CONF=0.11, COH=1.00) | SpO2=-- | PI=0.59% | SQI=60 | ACC=5mg | IR=43331 R=38386 | [ACQUIRING][0m
+[0;32mI (202135) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=1341 R=1670 | [NO-FINGER][0m
+[0;32mI (204136) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=450 R=599 | [NO-FINGER][0m
+[0;32mI (205404) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (206137) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=428 R=549 | [NO-FINGER][0m
+[0;32mI (208138) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=412 R=554 | [NO-FINGER][0m
+[0;32mI (210139) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=424 R=567 | [NO-FINGER][0m
+[0;32mI (212140) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=409 R=551 | [NO-FINGER][0m
+[0;32mI (213404) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (214141) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=421 R=559 | [NO-FINGER][0m
+[0;32mI (216142) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=430 R=559 | [NO-FINGER][0m
+[0;32mI (218143) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=406 R=553 | [NO-FINGER][0m
+[0;32mI (220144) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=422 R=560 | [NO-FINGER][0m
+[0;32mI (221405) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (222145) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=432 R=554 | [NO-FINGER][0m
+[0;32mI (224145) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=407 R=554 | [NO-FINGER][0m
+[0;32mI (226146) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=422 R=564 | [NO-FINGER][0m
+[0;32mI (228147) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=432 R=542 | [NO-FINGER][0m
+[0;32mI (229411) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (230148) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=420 R=558 | [NO-FINGER][0m
+[0;32mI (232149) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=428 R=561 | [NO-FINGER][0m
+[0;32mI (234150) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=406 R=551 | [NO-FINGER][0m
+[0;32mI (236150) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=421 R=560 | [NO-FINGER][0m
+[0;32mI (237414) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (238151) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=429 R=543 | [NO-FINGER][0m
+[0;32mI (239957) kx_ui: ACTIVE_UI idle 60s -> display OFF (tap screen or press Hotkey to wake)[0m
+[0;32mI (240152) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=418 R=553 | [NO-FINGER][0m
+[0;32mI (242153) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=3mg | IR=427 R=567 | [NO-FINGER][0m
+[0;32mI (244154) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=9mg | IR=414 R=546 | [NO-FINGER][0m
+[0;32mI (245417) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (246155) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=416 R=555 | [NO-FINGER][0m
+[0;32mI (248156) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=421 R=560 | [NO-FINGER][0m
+[0;32mI (250157) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=431 R=546 | [NO-FINGER][0m
+[0;32mI (252158) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=406 R=554 | [NO-FINGER][0m
+[0;32mI (253402) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (254159) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=421 R=560 | [NO-FINGER][0m
+[0;32mI (256160) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=430 R=541 | [NO-FINGER][0m
+[0;32mI (258161) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=405 R=548 | [NO-FINGER][0m
+[0;32mI (260162) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=418 R=554 | [NO-FINGER][0m
+[0;32mI (260662) kx_sys_fsm: OFF_WRIST detected (>60s) -> CONFIG_KX_OFF_WRIST_DEEP_SLEEP=n, staying in ACTIVE_UI (USB-JTAG/Hotkey remain active)[0m
+[0;32mI (261403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (262163) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=429 R=545 | [NO-FINGER][0m
+[0;32mI (264164) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=3mg | IR=403 R=550 | [NO-FINGER][0m
+[0;32mI (266164) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=419 R=556 | [NO-FINGER][0m
+[0;32mI (268165) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=3mg | IR=427 R=566 | [NO-FINGER][0m
+[0;32mI (269405) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (270166) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=415 R=549 | [NO-FINGER][0m
+[0;32mI (272167) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=417 R=557 | [NO-FINGER][0m
+[0;32mI (274172) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=423 R=561 | [NO-FINGER][0m
+[0;32mI (276172) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=427 R=562 | [NO-FINGER][0m
+[0;32mI (277403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (278173) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=428 R=538 | [NO-FINGER][0m
+[0;32mI (280174) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=412 R=555 | [NO-FINGER][0m
+[0;32mI (282175) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=419 R=555 | [NO-FINGER][0m
+[0;32mI (284176) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=432 R=537 | [NO-FINGER][0m
+[0;32mI (285406) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (286177) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=415 R=557 | [NO-FINGER][0m
+[0;32mI (288178) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=425 R=570 | [NO-FINGER][0m
+[0;32mI (290179) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=404 R=553 | [NO-FINGER][0m
+[0;32mI (292180) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=423 R=565 | [NO-FINGER][0m
+[0;32mI (293407) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (294181) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=10mg | IR=427 R=553 | [NO-FINGER][0m
+[0;32mI (296181) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=3077 R=2082 | [NO-FINGER][0m
+[0;32mI (298182) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=3733 R=2923 | [NO-FINGER][0m
+[0;32mI (300184) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=9mg | IR=3065 R=2193 | [NO-FINGER][0m
+[0;32mI (301410) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (302184) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=10mg | IR=5069 R=3887 | [NO-FINGER][0m
+[0;32mI (304185) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=11mg | IR=4168 R=3095 | [NO-FINGER][0m
+[0;32mI (306187) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=5508 R=4350 | [NO-FINGER][0m
+[0;32mI (308187) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=4515 R=2976 | [NO-FINGER][0m
+[0;32mI (309404) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (310188) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=5185 R=3564 | [NO-FINGER][0m
+[0;32mI (312189) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=4183 R=2984 | [NO-FINGER][0m
+[0;32mI (314190) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=480 R=575 | [NO-FINGER][0m
+[0;32mI (316191) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=418 R=559 | [NO-FINGER][0m
+[0;32mI (317406) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (318192) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=427 R=572 | [NO-FINGER][0m
+[0;32mI (320193) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=421 R=549 | [NO-FINGER][0m
+[0;32mI (322196) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=420 R=559 | [NO-FINGER][0m
+[0;32mI (324197) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=426 R=569 | [NO-FINGER][0m
+[0;32mI (325410) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (326198) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=431 R=544 | [NO-FINGER][0m
+[0;32mI (328199) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=415 R=558 | [NO-FINGER][0m
+[0;32mI (330200) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=612 R=764 | [NO-FINGER][0m
+[0;32mI (332201) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=480 R=617 | [NO-FINGER][0m
+[0;32mI (333412) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (334202) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=421 R=574 | [NO-FINGER][0m
+[0;32mI (336203) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=425 R=569 | [NO-FINGER][0m
+[0;32mI (338204) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=419 R=544 | [NO-FINGER][0m
+[0;32mI (340204) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=421 R=559 | [NO-FINGER][0m
+[0;32mI (341410) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (342205) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=437 R=541 | [NO-FINGER][0m
+[0;32mI (344206) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=421 R=558 | [NO-FINGER][0m
+[0;32mI (346207) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=435 R=546 | [NO-FINGER][0m
+[0;32mI (348208) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=419 R=557 | [NO-FINGER][0m
+[0;32mI (349436) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (350209) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=437 R=538 | [NO-FINGER][0m
+[0;32mI (352210) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=180mg | IR=564 R=674 | [NO-FINGER][0m
+[0;32mI (354211) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=196mg | IR=568 R=692 | [NO-FINGER][0m
+[0;32mI (356212) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=111mg | IR=621 R=692 | [NO-FINGER][0m
+[0;32mI (357405) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (358213) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=11mg | IR=420 R=553 | [NO-FINGER][0m
+[0;32mI (360213) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=412 R=548 | [NO-FINGER][0m
+[0;32mI (362214) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=405 R=545 | [NO-FINGER][0m
+[0;32mI (364215) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=437 R=535 | [NO-FINGER][0m
+[0;32mI (365417) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (366217) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=425 R=574 | [NO-FINGER][0m
+[0;32mI (368217) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=423 R=558 | [NO-FINGER][0m
+[0;32mI (370218) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=416 R=556 | [NO-FINGER][0m
+[0;32mI (372219) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=418 R=549 | [NO-FINGER][0m
+[0;32mI (373402) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (374220) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=432 R=554 | [NO-FINGER][0m
+[0;32mI (376221) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=425 R=566 | [NO-FINGER][0m
+[0;32mI (378221) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=423 R=559 | [NO-FINGER][0m
+[0;32mI (380222) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=416 R=559 | [NO-FINGER][0m
+[0;32mI (381403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (382223) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=406 R=556 | [NO-FINGER][0m
+[0;32mI (384224) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=404 R=552 | [NO-FINGER][0m
+[0;32mI (386225) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=418 R=549 | [NO-FINGER][0m
+[0;32mI (388226) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=433 R=547 | [NO-FINGER][0m
+[0;32mI (389403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (390226) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=446 R=543 | [NO-FINGER][0m
+[0;32mI (392228) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=454 R=541 | [NO-FINGER][0m
+[0;32mI (394228) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=455 R=541 | [NO-FINGER][0m
+[0;32mI (396229) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=455 R=542 | [NO-FINGER][0m
+[0;32mI (397405) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (398230) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=450 R=543 | [NO-FINGER][0m
+[0;32mI (400231) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=429 R=547 | [NO-FINGER][0m
+[0;32mI (402232) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=404 R=554 | [NO-FINGER][0m
+[0;32mI (404233) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=2821 R=1822 | [NO-FINGER][0m
+[0;32mI (405401) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (406234) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=3381 R=1884 | [NO-FINGER][0m
+[0;32mI (408235) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=1494 R=922 | [NO-FINGER][0m
+[0;32mI (410235) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=2053 R=1143 | [NO-FINGER][0m
+[0;32mI (412236) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=2287 R=1278 | [NO-FINGER][0m
+[0;32mI (413403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (414237) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=1517 R=912 | [NO-FINGER][0m
+[0;32mI (416239) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=1066 R=917 | [NO-FINGER][0m
+[0;32mI (418240) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=448 R=543 | [NO-FINGER][0m
+[0;32mI (420241) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=407 R=555 | [NO-FINGER][0m
+[0;32mI (421404) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (422242) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=419 R=557 | [NO-FINGER][0m
+[0;32mI (424242) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=423 R=562 | [NO-FINGER][0m
+[0;32mI (426243) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=424 R=578 | [NO-FINGER][0m
+[0;32mI (428244) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=1962 R=1340 | [NO-FINGER][0m
+[0;32mI (429402) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (430245) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=1847 R=1070 | [NO-FINGER][0m
+[0;32mI (432246) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=2552 R=1610 | [NO-FINGER][0m
+[0;32mI (434247) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=3015 R=1853 | [NO-FINGER][0m
+[0;32mI (436248) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=2419 R=1465 | [NO-FINGER][0m
+[0;32mI (437403) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (438249) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=9mg | IR=2659 R=1566 | [NO-FINGER][0m
+[0;32mI (440249) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=1996 R=1204 | [NO-FINGER][0m
+[0;32mI (442250) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=2502 R=1564 | [NO-FINGER][0m
+[0;32mI (444252) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=3033 R=2044 | [NO-FINGER][0m
+[0;32mI (445402) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (446252) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=2807 R=1651 | [NO-FINGER][0m
+[0;32mI (448253) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=3442 R=2081 | [NO-FINGER][0m
+[0;32mI (450255) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=1824 R=1072 | [NO-FINGER][0m
+[0;32mI (452256) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=2585 R=1465 | [NO-FINGER][0m
+[0;32mI (453402) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (454256) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=10mg | IR=1871 R=1092 | [NO-FINGER][0m
+[0;32mI (456257) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=2466 R=1474 | [NO-FINGER][0m
+[0;32mI (458258) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=2276 R=1325 | [NO-FINGER][0m
+[0;32mI (460259) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=10mg | IR=2764 R=1657 | [NO-FINGER][0m
+[0;32mI (461405) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (462260) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=3440 R=2131 | [NO-FINGER][0m
+[0;32mI (464261) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=8mg | IR=2624 R=1535 | [NO-FINGER][0m
+[0;32mI (466262) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=3260 R=1883 | [NO-FINGER][0m
+[0;32mI (468263) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=9mg | IR=2615 R=1551 | [NO-FINGER][0m
+[0;32mI (469401) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (470264) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=3088 R=1844 | [NO-FINGER][0m
+[0;32mI (472265) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=3237 R=1897 | [NO-FINGER][0m
+[0;32mI (474266) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=3097 R=1862 | [NO-FINGER][0m
+[0;32mI (476267) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=9mg | IR=2292 R=1302 | [NO-FINGER][0m
+[0;32mI (477404) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (478268) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=7mg | IR=3180 R=1701 | [NO-FINGER][0m
+[0;32mI (480269) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=628 R=647 | [NO-FINGER][0m
+[0;32mI (482270) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=411 R=553 | [NO-FINGER][0m
+[0;32mI (484270) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=433 R=548 | [NO-FINGER][0m
+[0;32mI (485401) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (486271) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=6mg | IR=420 R=560 | [NO-FINGER][0m
+[0;32mI (488272) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=417 R=554 | [NO-FINGER][0m
+[0;32mI (490273) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=413 R=555 | [NO-FINGER][0m
+[0;32mI (492275) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=412 R=547 | [NO-FINGER][0m
+[0;32mI (493402) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (494275) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=419 R=547 | [NO-FINGER][0m
+[0;32mI (496276) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=425 R=548 | [NO-FINGER][0m
+[0;32mI (498277) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=423 R=550 | [NO-FINGER][0m
+[0;32mI (500283) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=4mg | IR=417 R=553 | [NO-FINGER][0m
+[0;32mI (501404) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (502283) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | ACC=5mg | IR=416 R=556 | [NO-FINGER][0m

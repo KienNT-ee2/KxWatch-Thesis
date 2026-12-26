@@ -1,0 +1,525 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037af0a
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+[0;32mI (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 16 2026 22:22:35[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (27) boot: chip revision: v0.2[0m
+[0;32mI (27) boot: efuse block revision: v1.4[0m
+[0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (27) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (28) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (28) boot: Enabling RNG early entropy source...[0m
+[0;32mI (28) boot: Partition Table:[0m
+[0;32mI (28) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (29) boot:  2 factory          factory app      00 00 00010000 00400000[0m
+[0;32mI (30) boot:  3 littlefs         Unknown data     01 82 00410000 00800000[0m
+[0;32mI (30) boot: End of partition table[0m
+[0;32mI (30) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=10c78h ( 68728) map[0m
+[0;32mI (41) esp_image: segment 1: paddr=00020ca0 vaddr=3fc97f00 size=030c0h ( 12480) load[0m
+[0;32mI (44) esp_image: segment 2: paddr=00023d68 vaddr=40374000 size=0c2b0h ( 49840) load[0m
+[0;32mI (53) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=24a64h (150116) map[0m
+[0;32mI (76) esp_image: segment 4: paddr=00054a8c vaddr=403802b0 size=07b68h ( 31592) load[0m
+[0;32mI (82) esp_image: segment 5: paddr=0005c5fc vaddr=50000000 size=0001ch (    28) load[0m
+[0;32mI (83) esp_image: segment 6: paddr=0005c620 vaddr=600fe000 size=00058h (    88) load[0m
+[0;32mI (91) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (91) boot: Disabling RNG early entropy source...[0m
+[0;32mI (92) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (92) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (92) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (92) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (93) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (93) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (93) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (93) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (93) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (94) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (94) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (95) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (95) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (95) esp_psram: Speed: 80MHz[0m
+[0;32mI (95) cpu_start: Multicore app[0m
+[0;32mI (522) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (568) cpu_start: Pro cpu start user code[0m
+[0;32mI (568) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (568) app_init: Application information:[0m
+[0;32mI (568) app_init: Project name:     kxwatch_firmware[0m
+[0;32mI (568) app_init: App version:      357b9d6-dirty[0m
+[0;32mI (568) app_init: Compile time:     Dec 16 2026 22:21:24[0m
+[0;32mI (569) app_init: ELF file SHA256:  5081b5690...[0m
+[0;32mI (569) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (569) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (569) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (569) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (569) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (570) heap_init: At 3FC9BD40 len 0004D9D0 (310 KiB): RAM[0m
+[0;32mI (570) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (570) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (570) heap_init: At 600FE058 len 00001F90 (7 KiB): RTCRAM[0m
+[0;32mI (571) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (571) spi_flash: detected chip: gd[0m
+[0;32mI (571) spi_flash: flash io: qio[0m
+[0;32mI (572) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (573) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (573) main_task: Started on CPU0[0m
+[0;32mI (574) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (575) main_task: Calling app_main()[0m
+[0;32mI (1575) kx_main: ============================================================[0m
+[0;32mI (1575) kx_main:    KxWatch Dual-Plane Firmware v1.0 (ESP32-S3-WROOM-1-N16R8)[0m
+[0;32mI (1575) kx_main:    Wakeup Cause : COLD_BOOT / RESET[0m
+[0;32mI (1575) kx_main:    Bring-up Mode: ON | Mock Mode: OFF | Light Sleep: OFF[0m
+[0;32mI (1575) kx_main: ============================================================[0m
+[0;32mI (1576) kx_bringup: Starting Hardware Bring-up & Sensor Verification Mode...[0m
+[0;32mI (1576) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1576) gpio: GPIO[38]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1577) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1577) gpio: GPIO[48]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1577) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;33mW (1638) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs[0m
+[0;32mI (1639) kx_board: Hardware buses initialized (I2C0=GPIO4/5, I2C1=GPIO17/18, SPI2=GPIO11/12)[0m
+[0;32mI (1639) kx_board: ============================================================[0m
+[0;32mI (1639) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (1640) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (1640) kx_board:  Internal SRAM Free: 349 KB | Octal PSRAM: 8.00 / 8.00 MB[0m
+[0;32mI (1640) kx_board: ============================================================[0m
+[0;32mI (1641) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1642) gpio: GPIO[8]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1642) gpio: GPIO[15]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1642) gpio: GPIO[7]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 1| Intr:1 [0m
+
+==========================================================================
+   KXWATCH SENSOR DETECTION & STABILITY TEST (15s)
+   Keep board still on desk (or touch MAX30102/TMP117 to verify response)
+   Press any key to abort early...
+==========================================================================
+
+[I2C SCAN] I2C0 Sensors (GPIO4=SDA, GPIO5=SCL):
+  -> Found 0x48 (TMP117 Skin Temp)
+  -> Found 0x57 (MAX30102 PPG/SpO2)
+[INIT] LIS2DW12 (0x19): FAIL (ESP_ERR_INVALID_STATE)
+[INIT] TMP117   (0x48): ESP_OK | DEV_ID  =0x0117 (exp 0x0117)
+[INIT] MAX30102 (0x57): ESP_OK | PART_ID =0x15 (exp 0x15) | FIFO 50Hz=ESP_OK
+[0;33mW (1846) kx_cst816t: CST816T probe returned ESP_ERR_INVALID_STATE (normal if untouched/asleep)[0m
+[INIT] CST816T  (0x15): ESP_ERR_INVALID_STATE (normal if display FPC detached or untouched)
+[PWR ] Battery ADC: V_Bat=0 mV (0%) | V_ADC=0 mV
+
+--- LIVE STREAM (1 Hz summary) ---
+[ 1.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:  51(50.5Hz R=1118 IR=915) | TMP:22.01C | INT(A/P/T):0/0/1 | ERR:0
+[ 2.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 101(50.0Hz R=1326 IR=943) | TMP:22.01C | INT(A/P/T):0/0/1 | ERR:0
+[ 3.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 152(50.1Hz R=1090 IR=970) | TMP:21.98C | INT(A/P/T):0/0/2 | ERR:0
+[ 4.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 203(50.2Hz R=2888 IR=2680) | TMP:21.98C | INT(A/P/T):0/0/2 | ERR:0
+[ 5.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 254(50.3Hz R=87193 IR=80673) | TMP:21.96C | INT(A/P/T):0/0/3 | ERR:0
+[ 6.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 304(50.1Hz R=78578 IR=73541) | TMP:21.96C | INT(A/P/T):0/0/3 | ERR:0
+[ 7.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 355(50.2Hz R=114557 IR=124072) | TMP:21.95C | INT(A/P/T):0/0/4 | ERR:0
+[ 8.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 406(50.2Hz R=115389 IR=125301) | TMP:21.95C | INT(A/P/T):0/0/4 | ERR:0
+[ 9.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 456(50.1Hz R=112309 IR=119090) | TMP:21.98C | INT(A/P/T):0/0/5 | ERR:0
+[10.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 502(50.2Hz R=113773 IR=121801) | TMP:21.98C | INT(A/P/T):0/0/5 | ERR:0
+[11.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 553(50.2Hz R=115322 IR=125204) | TMP:21.99C | INT(A/P/T):0/0/6 | ERR:0
+[12.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 603(50.1Hz R=114486 IR=123624) | TMP:21.99C | INT(A/P/T):0/0/6 | ERR:0
+[13.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 654(50.1Hz R=114359 IR=123603) | TMP:22.02C | INT(A/P/T):0/0/7 | ERR:0
+[14.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 705(50.2Hz R=114262 IR=123377) | TMP:22.02C | INT(A/P/T):0/0/7 | ERR:0
+
+========================= SENSOR HEALTH REPORT (15.1s) =========================
+1. LIS2DW12 (0x19) [FAIL]
+   ID=0x00 | Samples=0 (ODR=0.00 Hz, exp ~25 Hz) | INT1(GPIO7)=0 | I2C_Err=0
+2. MAX30102 (0x57) [WARN]
+   ID=0x15 | Samples=750 (ODR=49.79 Hz, exp ~50 Hz) | PPG_INT(GPIO6)=0 | I2C_Err=0
+   Red_mean=75980 | IR_mean=80011 | IR_p2p=124988 | State=ON-SKIN | Zero=0 Sat=0
+   [WARN] No PPG_INT pulses on GPIO6 -> check FPC pin 7 & R3 pull-up.
+3. TMP117   (0x48) [PASS]
+   ID=0x0117 | Reads=8 | TEMP_ALERT(GPIO15)=8 | I2C_Err=0
+   Temp mean=21.993 C [min=21.953, max=22.047, drift=0.094 C]
+4. I2C0 BUS HEALTH: Total_Err=0 | Auto_Recoveries=0
+>>> OVERALL: FAILED (check sensor connections / pull-ups / FPC cable) <<<
+==========================================================================
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream — tilt/touch/warm sensors, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+
+==========================================================================
+   KXWATCH SENSOR DETECTION & STABILITY TEST (30s)
+   Keep board still on desk (or touch MAX30102/TMP117 to verify response)
+   Press any key to abort early...
+==========================================================================
+
+[I2C SCAN] I2C0 Sensors (GPIO4=SDA, GPIO5=SCL):
+  -> Found 0x48 (TMP117 Skin Temp)
+  -> Found 0x57 (MAX30102 PPG/SpO2)
+[INIT] LIS2DW12 (0x19): FAIL (ESP_ERR_INVALID_STATE)
+[INIT] TMP117   (0x48): ESP_OK | DEV_ID  =0x0117 (exp 0x0117)
+[INIT] MAX30102 (0x57): ESP_OK | PART_ID =0x15 (exp 0x15) | FIFO 50Hz=ESP_OK
+[0;33mW (158280) kx_cst816t: CST816T probe returned ESP_ERR_INVALID_STATE (normal if untouched/asleep)[0m
+[INIT] CST816T  (0x15): ESP_ERR_INVALID_STATE (normal if display FPC detached or untouched)
+[PWR ] Battery ADC: V_Bat=0 mV (0%) | V_ADC=0 mV
+
+--- LIVE STREAM (1 Hz summary) ---
+
+[INFO] Stopped early by user.
+
+========================= SENSOR HEALTH REPORT (0.1s) =========================
+1. LIS2DW12 (0x19) [FAIL]
+   ID=0x00 | Samples=0 (ODR=0.00 Hz, exp ~25 Hz) | INT1(GPIO7)=0 | I2C_Err=0
+2. MAX30102 (0x57) [FAIL]
+   ID=0x15 | Samples=0 (ODR=0.00 Hz, exp ~50 Hz) | PPG_INT(GPIO6)=0 | I2C_Err=0
+   [WARN] No PPG_INT pulses on GPIO6 -> check FPC pin 7 & R3 pull-up.
+3. TMP117   (0x48) [FAIL]
+   ID=0x0117 | Reads=0 | TEMP_ALERT(GPIO15)=0 | I2C_Err=0
+   [WARN] No TEMP_ALERT pulses on GPIO15 -> check FPC pin 9 & R5 pull-up.
+4. I2C0 BUS HEALTH: Total_Err=0 | Auto_Recoveries=0
+>>> OVERALL: FAILED (check sensor connections / pull-ups / FPC cable) <<<
+==========================================================================
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream — tilt/touch/warm sensors, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+
+==========================================================================
+   KXWATCH SENSOR DETECTION & STABILITY TEST (30s)
+   Keep board still on desk (or touch MAX30102/TMP117 to verify response)
+   Press any key to abort early...
+==========================================================================
+
+[I2C SCAN] I2C0 Sensors (GPIO4=SDA, GPIO5=SCL):
+  -> Found 0x48 (TMP117 Skin Temp)
+  -> Found 0x57 (MAX30102 PPG/SpO2)
+[INIT] LIS2DW12 (0x19): FAIL (ESP_ERR_INVALID_STATE)
+[INIT] TMP117   (0x48): ESP_OK | DEV_ID  =0x0117 (exp 0x0117)
+[INIT] MAX30102 (0x57): ESP_OK | PART_ID =0x15 (exp 0x15) | FIFO 50Hz=ESP_OK
+[0;33mW (161053) kx_cst816t: CST816T probe returned ESP_ERR_INVALID_STATE (normal if untouched/asleep)[0m
+[INIT] CST816T  (0x15): ESP_ERR_INVALID_STATE (normal if display FPC detached or untouched)
+[PWR ] Battery ADC: V_Bat=0 mV (0%) | V_ADC=0 mV
+
+--- LIVE STREAM (1 Hz summary) ---
+[ 1.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:  51(50.5Hz R=969 IR=809) | TMP:21.97C | INT(A/P/T):0/0/1 | ERR:0
+[ 2.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 101(50.0Hz R=1298 IR=984) | TMP:21.97C | INT(A/P/T):0/0/1 | ERR:0
+[ 3.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 152(50.1Hz R=1162 IR=857) | TMP:21.91C | INT(A/P/T):0/0/2 | ERR:0
+[ 4.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 203(50.2Hz R=1411 IR=1101) | TMP:21.91C | INT(A/P/T):0/0/2 | ERR:0
+[ 5.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 254(50.3Hz R=1288 IR=952) | TMP:21.87C | INT(A/P/T):0/0/3 | ERR:0
+[ 6.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 304(50.1Hz R=1456 IR=1174) | TMP:21.87C | INT(A/P/T):0/0/3 | ERR:0
+[ 7.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 355(50.2Hz R=1274 IR=969) | TMP:21.84C | INT(A/P/T):0/0/4 | ERR:0
+[ 8.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 406(50.2Hz R=1439 IR=1147) | TMP:21.84C | INT(A/P/T):0/0/4 | ERR:0
+[ 9.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 456(50.1Hz R=1005 IR=725) | TMP:21.80C | INT(A/P/T):0/0/5 | ERR:0
+[10.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 502(50.2Hz R=1174 IR=928) | TMP:21.80C | INT(A/P/T):0/0/5 | ERR:0
+[11.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 553(50.2Hz R=1001 IR=690) | TMP:21.77C | INT(A/P/T):0/0/6 | ERR:0
+[12.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 603(50.1Hz R=1170 IR=876) | TMP:21.77C | INT(A/P/T):0/0/6 | ERR:0
+[13.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 654(50.1Hz R=1002 IR=722) | TMP:21.73C | INT(A/P/T):0/0/7 | ERR:0
+[14.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 705(50.2Hz R=1722 IR=1817) | TMP:21.73C | INT(A/P/T):0/0/7 | ERR:0
+[15.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 756(50.2Hz R=1478 IR=1662) | TMP:23.02C | INT(A/P/T):0/0/8 | ERR:0
+[16.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 806(50.1Hz R=1668 IR=1691) | TMP:23.02C | INT(A/P/T):0/0/8 | ERR:0
+[17.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 857(50.2Hz R=1494 IR=1805) | TMP:24.09C | INT(A/P/T):0/0/9 | ERR:0
+[18.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 908(50.2Hz R=1684 IR=1710) | TMP:24.09C | INT(A/P/T):0/0/9 | ERR:0
+[19.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 953(50.1Hz R=1679 IR=1734) | TMP:24.69C | INT(A/P/T):0/0/10 | ERR:0
+[20.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1004(50.2Hz R=1582 IR=1593) | TMP:24.69C | INT(A/P/T):0/0/10 | ERR:0
+[21.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1055(50.2Hz R=1649 IR=1756) | TMP:25.10C | INT(A/P/T):0/0/11 | ERR:0
+[22.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1105(50.1Hz R=1526 IR=1572) | TMP:25.10C | INT(A/P/T):0/0/11 | ERR:0
+[23.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1156(50.2Hz R=1634 IR=1716) | TMP:25.41C | INT(A/P/T):0/0/12 | ERR:0
+[24.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1207(50.2Hz R=2257 IR=2828) | TMP:25.41C | INT(A/P/T):0/0/12 | ERR:0
+[25.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1258(50.2Hz R=108098 IR=110275) | TMP:25.55C | INT(A/P/T):0/0/13 | ERR:0
+[26.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1308(50.1Hz R=107749 IR=109971) | TMP:25.55C | INT(A/P/T):0/0/13 | ERR:0
+[27.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1359(50.2Hz R=107515 IR=109904) | TMP:25.18C | INT(A/P/T):0/0/14 | ERR:0
+[28.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1405(50.2Hz R=107527 IR=110074) | TMP:25.18C | INT(A/P/T):0/0/14 | ERR:0
+[29.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1455(50.1Hz R=107257 IR=109674) | TMP:24.87C | INT(A/P/T):0/0/15 | ERR:0
+
+========================= SENSOR HEALTH REPORT (30.0s) =========================
+1. LIS2DW12 (0x19) [FAIL]
+   ID=0x00 | Samples=0 (ODR=0.00 Hz, exp ~25 Hz) | INT1(GPIO7)=0 | I2C_Err=0
+2. MAX30102 (0x57) [WARN]
+   ID=0x15 | Samples=1501 (ODR=49.99 Hz, exp ~50 Hz) | PPG_INT(GPIO6)=0 | I2C_Err=0
+   Red_mean=21470 | IR_mean=21789 | IR_p2p=111882 | State=ON-SKIN | Zero=0 Sat=0
+   [WARN] No PPG_INT pulses on GPIO6 -> check FPC pin 7 & R3 pull-up.
+3. TMP117   (0x48) [WARN]
+   ID=0x0117 | Reads=15 | TEMP_ALERT(GPIO15)=15 | I2C_Err=0
+   Temp mean=23.385 C [min=21.734, max=25.547, drift=3.812 C]
+4. I2C0 BUS HEALTH: Total_Err=0 | Auto_Recoveries=0
+>>> OVERALL: FAILED (check sensor connections / pull-ups / FPC cable) <<<
+==========================================================================
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream — tilt/touch/warm sensors, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+
+==========================================================================
+   KXWATCH SENSOR DETECTION & STABILITY TEST (30s)
+   Keep board still on desk (or touch MAX30102/TMP117 to verify response)
+   Press any key to abort early...
+==========================================================================
+
+[I2C SCAN] I2C0 Sensors (GPIO4=SDA, GPIO5=SCL):
+  -> Found 0x48 (TMP117 Skin Temp)
+  -> Found 0x57 (MAX30102 PPG/SpO2)
+[INIT] LIS2DW12 (0x19): FAIL (ESP_ERR_INVALID_STATE)
+[INIT] TMP117   (0x48): ESP_OK | DEV_ID  =0x0117 (exp 0x0117)
+[INIT] MAX30102 (0x57): ESP_OK | PART_ID =0x15 (exp 0x15) | FIFO 50Hz=ESP_OK
+[0;33mW (410900) kx_cst816t: CST816T probe returned ESP_ERR_INVALID_STATE (normal if untouched/asleep)[0m
+[INIT] CST816T  (0x15): ESP_ERR_INVALID_STATE (normal if display FPC detached or untouched)
+[PWR ] Battery ADC: V_Bat=0 mV (0%) | V_ADC=0 mV
+
+--- LIVE STREAM (1 Hz summary) ---
+[ 1.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:  51(50.5Hz R=901 IR=854) | TMP:20.81C | INT(A/P/T):0/0/1 | ERR:0
+[ 2.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 101(50.0Hz R=949 IR=648) | TMP:20.81C | INT(A/P/T):0/0/1 | ERR:0
+[ 3.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 152(50.1Hz R=1532 IR=1398) | TMP:20.80C | INT(A/P/T):0/0/2 | ERR:0
+[ 4.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 203(50.2Hz R=1146 IR=982) | TMP:20.80C | INT(A/P/T):0/0/2 | ERR:0
+[ 5.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 254(50.3Hz R=1188 IR=1062) | TMP:20.80C | INT(A/P/T):0/0/3 | ERR:0
+[ 6.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 304(50.1Hz R=1367 IR=1391) | TMP:20.80C | INT(A/P/T):0/0/3 | ERR:0
+[ 7.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 355(50.2Hz R=73304 IR=89523) | TMP:20.80C | INT(A/P/T):0/0/4 | ERR:0
+[ 8.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 406(50.2Hz R=14099 IR=17671) | TMP:20.80C | INT(A/P/T):0/0/4 | ERR:0
+[ 9.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 456(50.1Hz R=128291 IR=156585) | TMP:20.85C | INT(A/P/T):0/0/5 | ERR:0
+[10.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 502(50.2Hz R=132374 IR=157315) | TMP:20.85C | INT(A/P/T):0/0/5 | ERR:0
+[11.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 553(50.2Hz R=115272 IR=151056) | TMP:20.93C | INT(A/P/T):0/0/6 | ERR:0
+[12.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 603(50.1Hz R=119466 IR=153682) | TMP:20.93C | INT(A/P/T):0/0/6 | ERR:0
+[13.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 654(50.1Hz R=120830 IR=154145) | TMP:21.02C | INT(A/P/T):0/0/7 | ERR:0
+[14.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 705(50.2Hz R=120311 IR=153811) | TMP:21.02C | INT(A/P/T):0/0/7 | ERR:0
+[15.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 756(50.2Hz R=115759 IR=150313) | TMP:21.12C | INT(A/P/T):0/0/8 | ERR:0
+[16.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 806(50.1Hz R=111641 IR=147013) | TMP:21.12C | INT(A/P/T):0/0/8 | ERR:0
+[17.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 857(50.2Hz R=4274 IR=4489) | TMP:21.23C | INT(A/P/T):0/0/9 | ERR:0
+[18.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 908(50.2Hz R=1252 IR=1130) | TMP:21.23C | INT(A/P/T):0/0/9 | ERR:0
+[19.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 953(50.1Hz R=1100 IR=875) | TMP:21.28C | INT(A/P/T):0/0/10 | ERR:0
+[20.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1004(50.2Hz R=57053 IR=64808) | TMP:21.28C | INT(A/P/T):0/0/10 | ERR:0
+[21.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1055(50.2Hz R=61241 IR=72024) | TMP:21.30C | INT(A/P/T):0/0/11 | ERR:0
+[22.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1105(50.1Hz R=91143 IR=101057) | TMP:21.30C | INT(A/P/T):0/0/11 | ERR:0
+[23.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1156(50.2Hz R=92691 IR=103195) | TMP:21.36C | INT(A/P/T):0/0/12 | ERR:0
+[24.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1207(50.2Hz R=91923 IR=102701) | TMP:21.36C | INT(A/P/T):0/0/12 | ERR:0
+[25.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1258(50.2Hz R=90148 IR=101015) | TMP:21.41C | INT(A/P/T):0/0/13 | ERR:0
+[26.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1308(50.1Hz R=97693 IR=108216) | TMP:21.41C | INT(A/P/T):0/0/13 | ERR:0
+[27.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1359(50.2Hz R=90380 IR=101526) | TMP:21.48C | INT(A/P/T):0/0/14 | ERR:0
+[28.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1405(50.2Hz R=90387 IR=101656) | TMP:21.48C | INT(A/P/T):0/0/14 | ERR:0
+[29.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1455(50.1Hz R=91100 IR=102425) | TMP:21.54C | INT(A/P/T):0/0/15 | ERR:0
+
+========================= SENSOR HEALTH REPORT (30.0s) =========================
+1. LIS2DW12 (0x19) [FAIL]
+   ID=0x00 | Samples=0 (ODR=0.00 Hz, exp ~25 Hz) | INT1(GPIO7)=0 | I2C_Err=0
+2. MAX30102 (0x57) [WARN]
+   ID=0x15 | Samples=1501 (ODR=49.99 Hz, exp ~50 Hz) | PPG_INT(GPIO6)=0 | I2C_Err=0
+   Red_mean=64804 | IR_mean=78039 | IR_p2p=157475 | State=ON-SKIN | Zero=0 Sat=0
+   [WARN] No PPG_INT pulses on GPIO6 -> check FPC pin 7 & R3 pull-up.
+3. TMP117   (0x48) [PASS]
+   ID=0x0117 | Reads=15 | TEMP_ALERT(GPIO15)=15 | I2C_Err=0
+   Temp mean=21.117 C [min=20.797, max=21.539, drift=0.742 C]
+4. I2C0 BUS HEALTH: Total_Err=0 | Auto_Recoveries=0
+>>> OVERALL: FAILED (check sensor connections / pull-ups / FPC cable) <<<
+==========================================================================
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream — tilt/touch/warm sensors, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+E BOD: Brownout detector was triggered
+
+
+[0;32mI (1622) kx_main: ============================================================[0m
+[0;32mI (1622) kx_main:    KxWatch Dual-Plane Firmware v1.0 (ESP32-S3-WROOM-1-N16R8)[0m
+[0;32mI (1622) kx_main:    Wakeup Cause : COLD_BOOT / RESET[0m
+[0;32mI (1622) kx_main:    Bring-up Mode: ON | Mock Mode: OFF | Light Sleep: OFF[0m
+[0;32mI (1622) kx_main: ============================================================[0m
+[0;32mI (1623) kx_bringup: Starting Hardware Bring-up & Sensor Verification Mode...[0m
+[0;32mI (1623) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1623) gpio: GPIO[38]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1624) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1624) gpio: GPIO[48]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1624) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;33mW (1686) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs[0m
+[0;32mI (1687) kx_board: Hardware buses initialized (I2C0=GPIO4/5, I2C1=GPIO17/18, SPI2=GPIO11/12)[0m
+[0;32mI (1687) kx_board: ============================================================[0m
+[0;32mI (1687) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (1688) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (1688) kx_board:  Internal SRAM Free: 349 KB | Octal PSRAM: 8.00 / 8.00 MB[0m
+[0;32mI (1688) kx_board: ============================================================[0m
+[0;32mI (1689) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1690) gpio: GPIO[8]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1690) gpio: GPIO[15]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1690) gpio: GPIO[7]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 1| Intr:1 [0m
+
+==========================================================================
+   KXWATCH SENSOR DETECTION & STABILITY TEST (15s)
+   Keep board still on desk (or touch MAX30102/TMP117 to verify response)
+   Press any key to abort early...
+==========================================================================
+
+[I2C SCAN] I2C0 Sensors (GPIO4=SDA, GPIO5=SCL):
+  -> Found 0x48 (TMP117 Skin Temp)
+  -> Found 0x57 (MAX30102 PPG/SpO2)
+[INIT] LIS2DW12 (0x19): FAIL (ESP_ERR_INVALID_STATE)
+[INIT] TMP117   (0x48): ESP_OK | DEV_ID  =0x0117 (exp 0x0117)
+[INIT] MAX30102 (0x57): ESP_OK | PART_ID =0x15 (exp 0x15) | FIFO 50Hz=ESP_OK
+[0;33mW (1894) kx_cst816t: CST816T probe returned ESP_ERR_INVALID_STATE (normal if untouched/asleep)[0m
+[INIT] CST816T  (0x15): ESP_ERR_INVALID_STATE (normal if display FPC detached or untouched)
+[PWR ] Battery ADC: V_Bat=781 mV (0%) | V_ADC=137 mV
+
+--- LIVE STREAM (1 Hz summary) ---
+[ 1.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:  51(50.5Hz R=1133 IR=843) | TMP:21.50C | INT(A/P/T):0/0/1 | ERR:0
+[ 2.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 101(50.0Hz R=1121 IR=856) | TMP:21.50C | INT(A/P/T):0/0/1 | ERR:0
+[ 3.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 152(50.1Hz R=929 IR=635) | TMP:21.49C | INT(A/P/T):0/0/2 | ERR:0
+[ 4.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 203(50.2Hz R=973 IR=713) | TMP:21.49C | INT(A/P/T):0/0/2 | ERR:0
+[ 5.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 254(50.3Hz R=1073 IR=727) | TMP:21.48C | INT(A/P/T):0/0/3 | ERR:0
+[ 6.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 304(50.1Hz R=1111 IR=808) | TMP:21.48C | INT(A/P/T):0/0/3 | ERR:0
+[ 7.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 355(50.2Hz R=1151 IR=862) | TMP:21.47C | INT(A/P/T):0/0/4 | ERR:0
+[ 8.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 406(50.2Hz R=1205 IR=1041) | TMP:21.47C | INT(A/P/T):0/0/4 | ERR:0
+[ 9.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 456(50.1Hz R=1189 IR=1038) | TMP:21.48C | INT(A/P/T):0/0/5 | ERR:0
+[10.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 502(50.2Hz R=1222 IR=1073) | TMP:21.48C | INT(A/P/T):0/0/5 | ERR:0
+[11.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 553(50.2Hz R=1211 IR=1109) | TMP:21.47C | INT(A/P/T):0/0/6 | ERR:0
+[12.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 603(50.1Hz R=1723 IR=1366) | TMP:21.47C | INT(A/P/T):0/0/6 | ERR:0
+[13.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 654(50.1Hz R=1371 IR=1138) | TMP:21.47C | INT(A/P/T):0/0/7 | ERR:0
+[14.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 705(50.2Hz R=1108 IR=850) | TMP:21.47C | INT(A/P/T):0/0/7 | ERR:0
+
+========================= SENSOR HEALTH REPORT (15.1s) =========================
+1. LIS2DW12 (0x19) [FAIL]
+   ID=0x00 | Samples=0 (ODR=0.00 Hz, exp ~25 Hz) | INT1(GPIO7)=0 | I2C_Err=0
+2. MAX30102 (0x57) [WARN]
+   ID=0x15 | Samples=750 (ODR=49.79 Hz, exp ~50 Hz) | PPG_INT(GPIO6)=0 | I2C_Err=0
+   Red_mean=1189 | IR_mean=981 | IR_p2p=1945 | State=NO-FINGER | Zero=0 Sat=0
+   [WARN] No PPG_INT pulses on GPIO6 -> check FPC pin 7 & R3 pull-up.
+3. TMP117   (0x48) [PASS]
+   ID=0x0117 | Reads=8 | TEMP_ALERT(GPIO15)=8 | I2C_Err=0
+   Temp mean=21.477 C [min=21.453, max=21.500, drift=0.047 C]
+4. I2C0 BUS HEALTH: Total_Err=0 | Auto_Recoveries=0
+>>> OVERALL: FAILED (check sensor connections / pull-ups / FPC cable) <<<
+==========================================================================
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream — tilt/touch/warm sensors, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+
+==========================================================================
+   KXWATCH SENSOR DETECTION & STABILITY TEST (30s)
+   Keep board still on desk (or touch MAX30102/TMP117 to verify response)
+   Press any key to abort early...
+==========================================================================
+
+[I2C SCAN] I2C0 Sensors (GPIO4=SDA, GPIO5=SCL):
+  -> Found 0x48 (TMP117 Skin Temp)
+  -> Found 0x57 (MAX30102 PPG/SpO2)
+[INIT] LIS2DW12 (0x19): FAIL (ESP_ERR_INVALID_STATE)
+[INIT] TMP117   (0x48): ESP_OK | DEV_ID  =0x0117 (exp 0x0117)
+[INIT] MAX30102 (0x57): ESP_OK | PART_ID =0x15 (exp 0x15) | FIFO 50Hz=ESP_OK
+[0;33mW (29579) kx_cst816t: CST816T probe returned ESP_ERR_INVALID_STATE (normal if untouched/asleep)[0m
+[INIT] CST816T  (0x15): ESP_ERR_INVALID_STATE (normal if display FPC detached or untouched)
+[PWR ] Battery ADC: V_Bat=553 mV (0%) | V_ADC=97 mV
+
+--- LIVE STREAM (1 Hz summary) ---
+[ 1.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:  51(50.5Hz R=1139 IR=842) | TMP:21.42C | INT(A/P/T):0/0/1 | ERR:0
+[ 2.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 101(50.0Hz R=1128 IR=814) | TMP:21.42C | INT(A/P/T):0/0/1 | ERR:0
+[ 3.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 152(50.1Hz R=1100 IR=788) | TMP:21.41C | INT(A/P/T):0/0/2 | ERR:0
+[ 4.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 203(50.2Hz R=1090 IR=774) | TMP:21.41C | INT(A/P/T):0/0/2 | ERR:0
+[ 5.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 254(50.3Hz R=1095 IR=771) | TMP:21.41C | INT(A/P/T):0/0/3 | ERR:0
+[ 6.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 304(50.1Hz R=1059 IR=771) | TMP:21.41C | INT(A/P/T):0/0/3 | ERR:0
+[ 7.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 355(50.2Hz R=1048 IR=778) | TMP:21.40C | INT(A/P/T):0/0/4 | ERR:0
+[ 8.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 406(50.2Hz R=1049 IR=797) | TMP:21.40C | INT(A/P/T):0/0/4 | ERR:0
+[ 9.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 456(50.1Hz R=1028 IR=811) | TMP:21.39C | INT(A/P/T):0/0/5 | ERR:0
+[10.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 502(50.2Hz R=1670 IR=1501) | TMP:21.39C | INT(A/P/T):0/0/5 | ERR:0
+[11.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 553(50.2Hz R=3946 IR=4705) | TMP:21.38C | INT(A/P/T):0/0/6 | ERR:0
+[12.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 603(50.1Hz R=3988 IR=4650) | TMP:21.38C | INT(A/P/T):0/0/6 | ERR:0
+[13.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 654(50.1Hz R=4478 IR=5294) | TMP:21.39C | INT(A/P/T):0/0/7 | ERR:0
+[14.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 705(50.2Hz R=5432 IR=6497) | TMP:21.39C | INT(A/P/T):0/0/7 | ERR:0
+[15.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 756(50.2Hz R=4119 IR=4319) | TMP:21.41C | INT(A/P/T):0/0/8 | ERR:0
+[16.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 806(50.1Hz R=23384 IR=28980) | TMP:21.41C | INT(A/P/T):0/0/8 | ERR:0
+[17.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 857(50.2Hz R=30109 IR=37422) | TMP:21.41C | INT(A/P/T):0/0/9 | ERR:0
+[18.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 908(50.2Hz R=33786 IR=41531) | TMP:21.41C | INT(A/P/T):0/0/9 | ERR:0
+[19.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 953(50.1Hz R=32998 IR=40750) | TMP:21.43C | INT(A/P/T):0/0/10 | ERR:0
+[20.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1004(50.2Hz R=35718 IR=43680) | TMP:21.43C | INT(A/P/T):0/0/10 | ERR:0
+[21.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1055(50.2Hz R=33811 IR=41573) | TMP:21.45C | INT(A/P/T):0/0/11 | ERR:0
+[22.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1105(50.1Hz R=35924 IR=43802) | TMP:21.45C | INT(A/P/T):0/0/11 | ERR:0
+[23.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1156(50.2Hz R=36207 IR=44048) | TMP:21.47C | INT(A/P/T):0/0/12 | ERR:0
+[24.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1207(50.2Hz R=35364 IR=43029) | TMP:21.47C | INT(A/P/T):0/0/12 | ERR:0
+[25.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1258(50.2Hz R=37232 IR=44945) | TMP:21.48C | INT(A/P/T):0/0/13 | ERR:0
+[26.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1308(50.1Hz R=35978 IR=43600) | TMP:21.48C | INT(A/P/T):0/0/13 | ERR:0
+[27.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1359(50.2Hz R=36425 IR=44237) | TMP:21.50C | INT(A/P/T):0/0/14 | ERR:0
+[28.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1405(50.2Hz R=36812 IR=44556) | TMP:21.50C | INT(A/P/T):0/0/14 | ERR:0
+[29.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:1455(50.1Hz R=39699 IR=47427) | TMP:21.52C | INT(A/P/T):0/0/15 | ERR:0
+
+========================= SENSOR HEALTH REPORT (30.0s) =========================
+1. LIS2DW12 (0x19) [FAIL]
+   ID=0x00 | Samples=0 (ODR=0.00 Hz, exp ~25 Hz) | INT1(GPIO7)=0 | I2C_Err=0
+2. MAX30102 (0x57) [WARN]
+   ID=0x15 | Samples=1501 (ODR=49.99 Hz, exp ~50 Hz) | PPG_INT(GPIO6)=0 | I2C_Err=0
+   Red_mean=17780 | IR_mean=21443 | IR_p2p=47109 | State=ON-SKIN | Zero=0 Sat=0
+   [WARN] No PPG_INT pulses on GPIO6 -> check FPC pin 7 & R3 pull-up.
+3. TMP117   (0x48) [PASS]
+   ID=0x0117 | Reads=15 | TEMP_ALERT(GPIO15)=15 | I2C_Err=0
+   Temp mean=21.431 C [min=21.383, max=21.516, drift=0.133 C]
+4. I2C0 BUS HEALTH: Total_Err=0 | Auto_Recoveries=0
+>>> OVERALL: FAILED (check sensor connections / pull-ups / FPC cable) <<<
+==========================================================================
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream — tilt/touch/warm sensors, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+E BOD: Brownout detector was triggered
+
+

@@ -1,0 +1,102 @@
+[1/5] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Asus ROG\Desktop\DATN_KienNT\Code\KxWatch-Thesis\firmware\build_hw_live\esp-idf\esptool_py" && C:\ESP_IDF\Env\python_env\idf5.4_py3.11_env\Scripts\python.exe C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/partition_table/check_sizes.py --offset 0x8000 partition --type app "C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/partition_table/partition-table.bin" "C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/kxwatch_firmware.bin""
+kxwatch_firmware.bin binary size 0x19df60 bytes. Smallest app partition is 0x400000 bytes. 0x2620a0 bytes (60%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Asus ROG\Desktop\DATN_KienNT\Code\KxWatch-Thesis\firmware\build_hw_live\bootloader\esp-idf\esptool_py" && C:\ESP_IDF\Env\python_env\idf5.4_py3.11_env\Scripts\python.exe C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 "C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/bootloader.bin""
+Bootloader binary size 0x56c0 bytes. 0x2940 bytes (32%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] C:\WINDOWS\system32\cmd.exe /C "cd /D C:\ESP_IDF\Env\frameworks\esp-idf-v5.4.3\components\esptool_py && C:\ESP_IDF\Env\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3 -D SERIAL_TOOL=C:/ESP_IDF/Env/python_env/idf5.4_py3.11_env/Scripts/python.exe;;C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/esptool_py/esptool/esptool.py;--chip;esp32s3 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D "WORKING_DIRECTORY=C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live" -P C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/esptool_py/run_serial_tool.cmake"
+esptool.py --chip esp32s3 -p COM12 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 16MB 0x0 bootloader/bootloader.bin 0x10000 kxwatch_firmware.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.10.0
+Serial port COM12
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: 14:c1:9f:cd:85:3c
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00005fff...
+Flash will be erased from 0x00010000 to 0x001adfff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 22208 bytes to 14089...
+Writing at 0x00000000... (100 %)
+Wrote 22208 bytes (14089 compressed) at 0x00000000 in 0.4 seconds (effective 463.9 kbit/s)...
+Hash of data verified.
+Compressed 1695584 bytes to 991046...
+Writing at 0x00010000... (1 %)
+Writing at 0x0001b58f... (3 %)
+Writing at 0x00028ae5... (4 %)
+Writing at 0x000327c3... (6 %)
+Writing at 0x00039fa9... (8 %)
+Writing at 0x00042ed1... (9 %)
+Writing at 0x0004e7d6... (11 %)
+Writing at 0x00061a7c... (13 %)
+Writing at 0x0006a190... (14 %)
+Writing at 0x000730d6... (16 %)
+Writing at 0x00079410... (18 %)
+Writing at 0x0007f7c8... (19 %)
+Writing at 0x0008591b... (21 %)
+Writing at 0x0008ba47... (22 %)
+Writing at 0x00091af2... (24 %)
+Writing at 0x00097623... (26 %)
+Writing at 0x0009dc61... (27 %)
+Writing at 0x000a3835... (29 %)
+Writing at 0x000a994c... (31 %)
+Writing at 0x000b0531... (32 %)
+Writing at 0x000b5e25... (34 %)
+Writing at 0x000bbaec... (36 %)
+Writing at 0x000c1976... (37 %)
+Writing at 0x000c77f5... (39 %)
+Writing at 0x000ce82c... (40 %)
+Writing at 0x000d6eb0... (42 %)
+Writing at 0x000ddb35... (44 %)
+Writing at 0x000e485b... (45 %)
+Writing at 0x000eaa0d... (47 %)
+Writing at 0x000f1030... (49 %)
+Writing at 0x000f73a1... (50 %)
+Writing at 0x000fd5bc... (52 %)
+Writing at 0x00103277... (54 %)
+Writing at 0x00109187... (55 %)
+Writing at 0x0010f2f1... (57 %)
+Writing at 0x001154c2... (59 %)
+Writing at 0x0011aa21... (60 %)
+Writing at 0x0011fc80... (62 %)
+Writing at 0x00125203... (63 %)
+Writing at 0x0012a9e4... (65 %)
+Writing at 0x0012ff2a... (67 %)
+Writing at 0x0013520c... (68 %)
+Writing at 0x0013a7bd... (70 %)
+Writing at 0x00140b31... (72 %)
+Writing at 0x0014690d... (73 %)
+Writing at 0x0014c27f... (75 %)
+Writing at 0x00151eb5... (77 %)
+Writing at 0x00157cce... (78 %)
+Writing at 0x0015d4cd... (80 %)
+Writing at 0x0016328f... (81 %)
+Writing at 0x00168dec... (83 %)
+Writing at 0x0016e575... (85 %)
+Writing at 0x00173a8b... (86 %)
+Writing at 0x0017b22c... (88 %)
+Writing at 0x00183cee... (90 %)
+Writing at 0x0018a249... (91 %)
+Writing at 0x00192fee... (93 %)
+Writing at 0x00198c58... (95 %)
+Writing at 0x0019efe8... (96 %)
+Writing at 0x001a5c61... (98 %)
+Writing at 0x001aae82... (100 %)
+Wrote 1695584 bytes (991046 compressed) at 0x00010000 in 12.9 seconds (effective 1049.5 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 122...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (122 compressed) at 0x00008000 in 0.1 seconds (effective 319.2 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...

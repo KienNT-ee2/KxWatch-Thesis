@@ -1,0 +1,26 @@
+# KxWatch Hardware Live Preset (Real I2C0 sensors + Wi-Fi HTTP .kxb Sync + MQTT QoS 1)
+# Automatically bypasses LIS2DW12 if absent and drains MAX30102 FIFO via 500ms fallback if PPG_INT silent.
+# Update CONFIG_KX_WIFI_SSID / PASSWORD / BACKEND_SYNC_URL / MQTT_BROKER_URI before flashing!
+
+CONFIG_KX_BRINGUP_MODE=n
+CONFIG_KX_MOCK_MODE=n
+CONFIG_KX_PM_LIGHT_SLEEP=n
+CONFIG_KX_OFF_WRIST_DEEP_SLEEP=n
+CONFIG_KX_ENABLE_SERIAL_CLI=y
+CONFIG_KX_ENABLE_A3_ML=y
+# 0 = luon sang khi debug tren ban (bam ngan Hotkey de tat/bat man hinh thu cong)
+CONFIG_KX_UI_IDLE_TIMEOUT_SEC=0
+
+# PCB that gerber-kxwatch_Y2 chi co Native USB-C (GPIO19/20), khong co UART0.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=n
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+CONFIG_KX_WIFI_ENABLE_SYNC=y
+# Giu MQTT o che do WIFI_PS_MAX_MODEM trong SLEEP_MONITORING de App gui lenh stop_sleep tuc thi (<1s).
+# Dat =n (cung CONFIG_KX_PM_LIGHT_SLEEP=y) khi do dong ngu tieu chuan <4.5 mA qua dem.
+CONFIG_KX_SLEEP_KEEP_MQTT_ALIVE=y
+CONFIG_KX_WIFI_SSID="KxWatch_Lab"
+CONFIG_KX_WIFI_PASSWORD=""
+CONFIG_KX_BACKEND_SYNC_URL="http://192.168.1.100:8000/api/v1/sessions/binary"
+CONFIG_KX_MQTT_BROKER_URI="mqtt://192.168.1.100:1883"

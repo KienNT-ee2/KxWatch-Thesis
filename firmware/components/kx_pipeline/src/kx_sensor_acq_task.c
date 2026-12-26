@@ -182,12 +182,11 @@ static void run_ppg_dual_agc(const kx_ppg_sample_t *samples, uint16_t count) {
     s_agc_off_cnt = 0U;
 
     kx_meas_mode_t mm = (kx_meas_mode_t)atomic_load(&s_meas_mode);
-    /* Active/HR/SpO2: raise wrist DC floor (75k -> 115k, target 155k/165k) so weak wrist PPG
-     * gets ~2x stronger AC amplitude instead of stalling at 0x3C (12 mA).
-     * Sleep mode keeps conservative 90k..205k / target 125k to preserve overnight battery budget. */
-    uint32_t lo_dc     = s_acq_sleep_mode ? 90000UL  : 115000UL;
+    /* Active/HR/SpO2: wrist DC floor 130k..215k (target 160k / 170k SpO2) so neither Red nor IR
+     * stalls near 115k on wrist skin; Sleep mode keeps conservative 90k..205k / target 125k. */
+    uint32_t lo_dc     = s_acq_sleep_mode ? 90000UL  : 130000UL;
     uint32_t hi_dc     = s_acq_sleep_mode ? 205000UL : 215000UL;
-    uint32_t target_dc = s_acq_sleep_mode ? 125000UL : ((mm == KX_MEAS_MODE_SPO2) ? 165000UL : 155000UL);
+    uint32_t target_dc = s_acq_sleep_mode ? 125000UL : ((mm == KX_MEAS_MODE_SPO2) ? 170000UL : 160000UL);
     uint8_t max_pa = s_acq_sleep_mode ? PPG_AGC_MAX_PA_SLEEP
                                       : ((mm == KX_MEAS_MODE_SPO2) ? PPG_AGC_MAX_PA_SPO2 : PPG_AGC_MAX_PA_ACTIVE);
     bool urgent = false;

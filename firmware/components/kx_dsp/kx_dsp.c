@@ -8,14 +8,14 @@
 #endif
 
 /* 4th-order Butterworth Bandpass (2 cascaded 2nd-order sections @ fs = 50 Hz):
- * HPF fc = 0.60 Hz (-31 dB @ 0.25 Hz respiratory drift)
+ * HPF fc = 0.72 Hz (-10 dB @ 36 BPM / -6.5 dB @ 42 BPM respiratory drift; flat >= 55 BPM)
  * LPF fc = 3.50 Hz (preserves 2nd harmonic up to 105 BPM HR, -33 dB @ 10 Hz)
  */
-#define PPG_HP_B0   0.94808079f
-#define PPG_HP_B1  -1.89616157f
-#define PPG_HP_B2   0.94808079f
-#define PPG_HP_A1  -1.89346415f
-#define PPG_HP_A2   0.89885899f
+#define PPG_HP_B0   0.93802422f
+#define PPG_HP_B1  -1.87604844f
+#define PPG_HP_B2   0.93802422f
+#define PPG_HP_A1  -1.87220375f
+#define PPG_HP_A2   0.87989314f
 
 #define PPG_LP_B0   0.03657484f
 #define PPG_LP_B1   0.07314967f
@@ -755,31 +755,63 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
 
     if (good_hr_obs) {
         if (ctx->live_hr_tracked <= 0.0f) {
-            /* Fast-lock: immediate lock on clear coherent pulse, or 2-frame consistency check on weak wrist */
-            if (conf >= 0.42f && (!use_red || coh >= 0.58f) && peak_snr >= 3.0f) {
+            /* Guard sub-52 BPM respiratory / 0.6 Hz HPF-ringing overlap zone:
+             * never 1-frame fast-lock below 52 BPM (prevents AGC step-transient false locks at ~42 BPM). */
+            bool low_init_zone = (exact_bpm < 52.0f);
+            if (!low_init_zone && conf >= 0.42f && (!use_red || coh >= 0.58f) && peak_snr >= 3.0f) {
+                /* Fast-lock: immediate lock on clear coherent pulse (>= 52 BPM) */
                 ctx->live_hr_tracked = exact_bpm;
                 ctx->live_hr_hold_ticks = 6U; /* Initial hold until confirmed by next tick */
                 ctx->live_hr_lock_ticks = 1U;
                 ctx->live_hr_cand = exact_bpm;
+                ctx->live_hr_jump_cnt = 0U;
                 ctx->live_hr_avg_head = 0U;
                 ctx->live_hr_avg_count = 0U;
                 push_avg_ring(ctx->live_hr_avg_ring, KX_DSP_HR_AVG_WINDOW,
                               &ctx->live_hr_avg_head, &ctx->live_hr_avg_count, exact_bpm);
-            } else if (n >= 125U && ctx->live_hr_cand > 0.0f &&
-                       fabsf(exact_bpm - ctx->live_hr_cand) <= 8.0f) {
-                float init_hr = 0.5f * (exact_bpm + ctx->live_hr_cand);
-                ctx->live_hr_tracked = init_hr;
-                ctx->live_hr_hold_ticks = 24U; /* 12s hold-over through strong wrist motion */
-                ctx->live_hr_lock_ticks = 1U;
-                ctx->live_hr_avg_head = 0U;
-                ctx->live_hr_avg_count = 0U;
-                push_avg_ring(ctx->live_hr_avg_ring, KX_DSP_HR_AVG_WINDOW,
-                              &ctx->live_hr_avg_head, &ctx->live_hr_avg_count, init_hr);
-            } else if (n >= 125U) {
+            } else if (n >= (low_init_zone ? 225U : 125U) && ctx->live_hr_cand > 0.0f &&
+                       fabsf(exact_bpm - ctx->live_hr_cand) <= (low_init_zone ? 5.0f : 8.0f)) {
+                if (low_init_zone) {
+                    /* Sub-52 BPM initial lock requires full >=4.5s window, high PSR/conf & 4 agreeing ticks (2.0s) */
+                    if (conf >= 0.48f && psr >= 2.5f && (!use_red || coh >= 0.68f)) {
+                        if (ctx->live_hr_jump_cnt < 250U) ctx->live_hr_jump_cnt++;
+                        ctx->live_hr_cand = 0.5f * (ctx->live_hr_cand + exact_bpm);
+                        if (ctx->live_hr_jump_cnt >= 4U) {
+                            float init_hr = ctx->live_hr_cand;
+                            ctx->live_hr_tracked = init_hr;
+                            ctx->live_hr_hold_ticks = 10U;
+                            ctx->live_hr_lock_ticks = 1U;
+                            ctx->live_hr_jump_cnt = 0U;
+                            ctx->live_hr_avg_head = 0U;
+                            ctx->live_hr_avg_count = 0U;
+                            push_avg_ring(ctx->live_hr_avg_ring, KX_DSP_HR_AVG_WINDOW,
+                                          &ctx->live_hr_avg_head, &ctx->live_hr_avg_count, init_hr);
+                        }
+                    } else {
+                        ctx->live_hr_jump_cnt = 0U;
+                    }
+                } else {
+                    float init_hr = 0.5f * (exact_bpm + ctx->live_hr_cand);
+                    ctx->live_hr_tracked = init_hr;
+                    ctx->live_hr_hold_ticks = 10U;
+                    ctx->live_hr_lock_ticks = 1U;
+                    ctx->live_hr_jump_cnt = 0U;
+                    ctx->live_hr_avg_head = 0U;
+                    ctx->live_hr_avg_count = 0U;
+                    push_avg_ring(ctx->live_hr_avg_ring, KX_DSP_HR_AVG_WINDOW,
+                                  &ctx->live_hr_avg_head, &ctx->live_hr_avg_count, init_hr);
+                }
+            } else if (n >= (low_init_zone ? 225U : 125U)) {
                 ctx->live_hr_cand = exact_bpm;
+                ctx->live_hr_jump_cnt = (low_init_zone && conf >= 0.48f && psr >= 2.5f &&
+                                         (!use_red || coh >= 0.68f)) ? 1U : 0U;
             }
         } else {
             float diff = exact_bpm - ctx->live_hr_tracked;
+            bool low_trap_escape = (ctx->live_hr_tracked < 52.0f &&
+                                    exact_bpm >= 55.0f && exact_bpm <= 120.0f &&
+                                    conf >= 0.30f && psr >= 2.0f &&
+                                    (!use_red || coh >= 0.65f));
             if (fabsf(diff) <= 15.0f) {
                 /* Commercial-watch style damped tracking (smooth EMA + physiological slew limit <= 1.8 bpm / 0.5s) */
                 float alpha = (conf >= 0.55f) ? 0.25f : 0.16f;
@@ -799,9 +831,10 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
                     if (ctx->live_r_base <= 0.0f) ctx->live_r_base = spec_r_obs;
                     else ctx->live_r_base += 0.08f * (spec_r_obs - ctx->live_r_base);
                 }
-            } else if (conf >= 0.52f && (!use_red || coh >= 0.58f)) {
+            } else if (low_trap_escape || (conf >= 0.52f && (!use_red || coh >= 0.58f))) {
                 /* Physiological steady-lock jump guard:
-                 * Prevents sudden light-leak / strap-shift drops (e.g. 76 -> 49 bpm) once locked >= 8s. */
+                 * - Strictly blocks downward light-leak / strap-shift drops (e.g. 76 -> 49 bpm).
+                 * - Allows nimble upward escape if trapped in sub-52 BPM zone while true pulse is 55..120 BPM. */
                 bool steady_lock = (ctx->live_hr_lock_ticks >= 16U);
                 bool r_leak_suspect = (use_red && spec_r_obs > 0.0f &&
                                        (spec_r_obs > 0.92f ||
@@ -816,7 +849,9 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
                 uint8_t req_ticks = 3U;
                 bool jump_ok = !r_leak_suspect;
 
-                if (steady_lock) {
+                if (low_trap_escape) {
+                    req_ticks = 3U; /* 1.5s confirmation to escape a <52 BPM false lock up to normal HR */
+                } else if (steady_lock) {
                     if (low_zone_drop || looks_like_halving) {
                         req_ticks = 10U; /* Require 5.0s continuous confirmation for deep drop (<58 bpm) */
                         float ibi_spread = 1.0f;
@@ -841,7 +876,7 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
                         if (ctx->live_hr_jump_cnt < 250U) ctx->live_hr_jump_cnt++;
                         ctx->live_hr_jump_cand = 0.5f * (ctx->live_hr_jump_cand + exact_bpm);
                         if (ctx->live_hr_jump_cnt >= req_ticks) {
-                            if (steady_lock) {
+                            if (steady_lock && !low_trap_escape) {
                                 /* Steady lock: NEVER hard-teleport; ramp smoothly at physiological slew (<= 3 bpm/0.5s) */
                                 float jdiff = ctx->live_hr_jump_cand - ctx->live_hr_tracked;
                                 float jstep = jdiff;
@@ -852,7 +887,7 @@ static void update_spectral_hr_spo2(kx_dsp_epoch_ctx_t *ctx) {
                                 push_avg_ring(ctx->live_hr_avg_ring, KX_DSP_HR_AVG_WINDOW,
                                               &ctx->live_hr_avg_head, &ctx->live_hr_avg_count, ctx->live_hr_tracked);
                             } else {
-                                /* Early lock (< 8s): allow fast self-correction of initial harmonic lock */
+                                /* Early lock (< 8s) or upward escape from <52 BPM trap: snap cleanly */
                                 ctx->live_hr_tracked = ctx->live_hr_jump_cand;
                                 ctx->live_hr_jump_cnt = 0U;
                                 ctx->live_hr_hold_ticks = 24U;

@@ -194,7 +194,7 @@ typedef struct {
 
 #ifdef KX_DSP_ENABLE_TRACE
 #define KX_DSP_TRACE_SPEC_BINS 124U
-#define KX_DSP_TRACE_BPM_MIN   36U
+#define KX_DSP_TRACE_BPM_MIN   42U
     /* Compile-time optional stage trace (0 bytes RAM / 0 CPU overhead on ESP32 when undefined) */
     struct {
         float    ir_raw;

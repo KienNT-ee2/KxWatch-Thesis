@@ -1,0 +1,16 @@
+# ==============================================================================
+# KxWatch Sensor Detection & Stability Test Overlay (gerber-kxwatch_Y2 PCB)
+# Usage:
+#   idf.py -D SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.sensor_test" build
+# ==============================================================================
+
+CONFIG_KX_BRINGUP_MODE=y
+CONFIG_KX_BRINGUP_AUTO_SENSOR_TEST=y
+CONFIG_KX_MOCK_MODE=n
+CONFIG_KX_PM_LIGHT_SLEEP=n
+
+# PCB that gerber-kxwatch_Y2 chi co Native USB-C (GPIO19/20), khong co UART0.
+# Dat USB Serial/JTAG lam Primary Console de ca printf() lan getchar() deu hoat dong!
+CONFIG_ESP_CONSOLE_UART_DEFAULT=n
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y

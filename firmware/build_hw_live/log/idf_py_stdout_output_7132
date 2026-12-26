@@ -1,0 +1,398 @@
+[0;32mI (263) esp_image: segment 3: paddr=0018ca90 vaddr=3fca0e6c sizeESP-ROM:esp32s3-20210327[0m
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200c4cb
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+[0;32mI (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 23 2026 02:09:43[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (27) boot: chip revision: v0.2[0m
+[0;32mI (27) boot: efuse block revision: v1.4[0m
+[0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (27) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (28) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (28) boot: Enabling RNG early entropy source...[0m
+[0;32mI (28) boot: Partition Table:[0m
+[0;32mI (28) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (29) boot:  2 factory          factory app      00 00 00010000 00400000[0m
+[0;32mI (30) boot:  3 littlefs         Unknown data     01 82 00410000 00800000[0m
+[0;32mI (30) boot: End of partition table[0m
+[0;32mI (30) esp_image: segment 0: paddr=00010020 vaddr=3c120020 size=5f284h (389764) map[0m
+[0;32mI (89) esp_image: segment 1: paddr=0006f2ac vaddr=3fca0100 size=00d6ch (  3436) load[0m
+[0;32mI (90) esp_image: segment 2: paddr=00070020 vaddr=42000020 size=11ca68h (1165928) map[0m
+[0;32mI (263) esp_image: segment 3: paddr=0018ca90 vaddr=3fca0e6c size=04764h ( 18276) load[0m
+[0;32mI (267) esp_image: segment 4: paddr=001911fc vaddr=40374000 size=1c0e4h (114916) load[0m
+[0;32mI (289) esp_image: segment 5: paddr=001ad2e8 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (289) esp_image: segment 6: paddr=001ad318 vaddr=600fe000 size=00058h (    88) load[0m
+[0;32mI (300) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (300) boot: Disabling RNG early entropy source...[0m
+[0;32mI (301) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (302) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (302) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (302) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (302) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (302) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (303) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (303) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (303) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (303) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (303) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (304) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (304) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (305) esp_psram: Speed: 80MHz[0m
+[0;32mI (305) cpu_start: Multicore app[0m
+[0;32mI (731) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (777) cpu_start: Pro cpu start user code[0m
+[0;32mI (777) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (778) app_init: Application information:[0m
+[0;32mI (778) app_init: Project name:     kxwatch_firmware[0m
+[0;32mI (778) app_init: App version:      9d83f52-dirty[0m
+[0;32mI (778) app_init: Compile time:     Dec 24 2026 11:27:28[0m
+[0;32mI (778) app_init: ELF file SHA256:  6154844ac...[0m
+[0;32mI (778) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (779) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (779) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (779) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (779) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (779) heap_init: At 3FCAD500 len 0003C210 (240 KiB): RAM[0m
+[0;32mI (779) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (780) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (780) heap_init: At 600FE058 len 00001F90 (7 KiB): RTCRAM[0m
+[0;32mI (780) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (781) spi_flash: detected chip: gd[0m
+[0;32mI (781) spi_flash: flash io: qio[0m
+[0;32mI (782) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (782) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (783) main_task: Started on CPU0[0m
+[0;32mI (784) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (785) main_task: Calling app_main()[0m
+[0;32mI (1785) kx_main: ============================================================[0m
+[0;32mI (1785) kx_main:    KxWatch Dual-Plane Firmware v1.0 (ESP32-S3-WROOM-1-N16R8)[0m
+[0;32mI (1785) kx_main:    Wakeup Cause : COLD_BOOT / RESET[0m
+[0;32mI (1785) kx_main:    Bring-up Mode: OFF | Mock Mode: OFF | Light Sleep: OFF[0m
+[0;32mI (1785) kx_main: ============================================================[0m
+[0;32mI (1786) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1786) gpio: GPIO[38]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1786) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1787) gpio: GPIO[48]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1787) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1788) kx_board: Battery ADC1_CH0 curve-fitting calibration enabled[0m
+[0;32mI (1899) kx_board: Hardware buses initialized (I2C0=GPIO4/5, I2C1=GPIO17/18, SPI2=GPIO11/12)[0m
+[0;32mI (1900) kx_board: ============================================================[0m
+[0;32mI (1900) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (1900) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (1900) kx_board:  Internal SRAM Free: 272 KB | Octal PSRAM: 8.00 / 8.00 MB[0m
+[0;32mI (1901) kx_board: ============================================================[0m
+[0;32mI (1901) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: DISABLED[0m
+[0;32mI (1948) kx_time: RTC slow-clock RC recalibrated (#1, cal=7384090)[0m
+[0;32mI (1948) kx_time: kx_time ready | wall=1798088806 | synced=YES[0m
+[0;32mI (1949) gpio: GPIO[39]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (1949) gpio: GPIO[39]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1950) kx_buz_key: Hotkey initialized on GPIO39 (PCB BTN_HOTKEY) | idle_level=1 (expected 1)[0m
+[0;32mI (1971) kx_portal: Net config ready | SSID='duongtin' | Backend='http://192.168.137.186:8000/api/v1/sessions/binary' | MQTT='mqtt://192.168.137.186:1883'[0m
+[0;32mI (1974) kx_storage: LittleFS mounted at /littlefs | Used: 8 KB / 8192 KB[0m
+[0;32mI (1982) kx_storage: Boot Crash Recovery: all .kxb files clean[0m
+[0;32mI (1983) kx_sys_fsm: sys_fsm_task running on Core 0 (Prio 6)[0m
+[0;32mI (1983) kx_storage: storage_sync_task running on Core 0 (Prio 4) | Buffer=8 epochs (256B) | WiFiSync=REAL_HTTP_MQTT | SleepMQTT=MAX_MODEM_ALIVE[0m
+[0;32mI (1984) kx_ui: ui_task running on Core 1 (Prio 3) | Single-Owner SPI2 + I2C1 (LVGL v9)[0m
+[0;32mI (1984) kx_acq: sensor_acq_task running on Core 0 (Prio 7) | Mode=I2C_NUM_0_HW[0m
+[0;32mI (1984) kx_dsp_task: dsp_epoch_task running on Core 0 (Prio 5) | Epoch=30s | A3_ML=ON[0m
+[0;32mI (1985) kx_lis2dw12: Detected LIS2DW12 at 7-bit 0x19 (8-bit W=0x32/R=0x33) @ 400000 Hz | WHO_AM_I=0x44[0m
+[0;32mI (1984) gpio: GPIO[9]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1985) gpio: GPIO[14]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1985) kx_max30102: Detected MAX30102 at 7-bit 0x57 @ 400000 Hz | PART_ID=0x15[0m
+[0;32mI (1984) kx_main: All 5 Dual-Plane FreeRTOS tasks launched cleanly.[0m
+[0;32mI (1986) main_task: Returned from app_main()[0m
+[0;32mI (1996) kx_tmp117: Detected TMP117 at 7-bit 0x48 @ 400000 Hz | DEV_ID=0x0117 (Rev 0)[0m
+[0;32mI (1997) kx_acq: I2C0 sensors init: LIS2DW12=OK | MAX30102=OK | TMP117=OK[0m
+[0;32mI (2000) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (2001) gpio: GPIO[15]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (2001) gpio: GPIO[7]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 1| Intr:1 [0m
+[0;32mI (2438) kx_st7789: ST7789V2 initialized (240x280, y_off=20 @ 20 MHz)[0m
+[0;32mI (2604) kx_cst816t: CST816T detected @ 100 kHz | ChipID = 0xB5[0m
+[0;32mI (2604) gpio: GPIO[8]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (2608) kx_ui_port: LVGL v9.6.1 port initialized (240x280, partial buf 18 KB x 2)[0m
+
+--- KxWatch Interactive Console (HW_LIVE_MODE) ---
+  s : Toggle SLEEP_MONITORING (TIB_START / TIB_END -> SYNC_BATCH)
+  y : Force SYNC_BATCH now (upload pending .kxb + MQTT status/cmd)
+  p : Peek 5s (when in SLEEP_MONITORING)
+  a : Trigger ALERT_SOS (24B binary packet over MQTT QoS 1)
+ l : List & verify saved .kxb files on LittleFS
+  w : Toggle Wi-Fi Setup Portal (SoftAP KxWatch-Setup @ 192.168.4.1)
+  t : Print FSM state, Battery, RTC Time, Sensors, Thresholds
+  d : Run 5s Touch & I2C1 Diagnostic (scan 0x08..0x77 + TP_INT monitor)
+  x : Cycle Sensor Isolation (NORMAL -> MAX30102 SHDN -> ALL I2C0 PAUSED)
+  u : Sync wall-clock to sample UTC (1795820400) [offline test]
+  h : Show this help menu
+---------------------------------------------
+[0;32mI (3485) pp: pp rom version: e7ae62f[0m
+[0;32mI (3486) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (3487) wifi:wifi driver task: 3fcdb080, prio:23, stack:6656, core=0[0m
+[0;32mI (3498) wifi:wifi firmware version: e8ce6e2[0m
+[0;32mI (3498) wifi:wifi certification version: v7.0[0m
+[0;32mI (3498) wifi:config NVS flash: enabled[0m
+[0;32mI (3498) wifi:config nano formatting: disabled[0m
+[0;32mI (3498) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (3499) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (3499) wifi:Init management short buffer num: 32[0m
+[0;32mI (3499) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (3499) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (3499) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (3499) wifi:Init static rx buffer num: 10[0m
+[0;32mI (3500) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (3500) wifi_init: rx ba win: 6[0m
+[0;32mI (3500) wifi_init: accept mbox: 6[0m
+[0;32mI (3501) wifi_init: tcpip mbox: 32[0m
+[0;32mI (3501) wifi_init: udp mbox: 6[0m
+[0;33mW (3501) kx_acq: PPG_INT (GPIO6) silent >1.5s -> draining MAX30102 FIFO via 500ms timer fallback[0m
+[0;32mI (3501) wifi_init: tcp mbox: 6[0m
+[0;32mI (3501) wifi_init: tcp tx win: 5760[0m
+[0;32mI (3502) wifi_init: tcp rx win: 5760[0m
+[0;32mI (3502) wifi_init: tcp mss: 1440[0m
+[0;32mI (3502) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (3502) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (3502) kx_storage: Wi-Fi connecting to 'duongtin'...[0m
+[0;33mW (3503) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (3503) phy_init: phy_version 701,f4f1da3a,Mar  3 2025,15:50:10[0m
+[0;32mI (3540) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (3541) wifi:enable tsf[0m
+[0;32mI (3544) kx_dsp_task: ON-WRIST detected -> triggering immediate TMP117 reading[0m
+[0;32mI (4007) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=ON-DEMAND (R=0.000) | PI=0.01% | SQI=52 | ACC=9mg | IR=105820 R=100842 | [ACQUIRING][0m
+[0;32mI (5954) wifi:flush txq[0m
+[0;32mI (5954) wifi:stop sw txq[0m
+[0;32mI (5954) wifi:lmac stop hw txq[0m
+[0;33mW (5955) kx_storage: Live Wi-Fi connect skipped (AP 'duongtin' unreachable)[0m
+[0;32mI (6016) kx_dsp_task: LIVE | HR=-- (IBI=506ms, n=2, CONF=0.41, COH=0.98) | SpO2=ON-DEMAND (R=0.770) | PI=0.03% | SQI=86 | ACC=7mg | IR=105758 R=100933 | [ACQUIRING][0m
+[0;32mI (8016) kx_dsp_task: LIVE | HR=64.0 bpm (IBI=977ms, n=4, CONF=0.31, COH=1.00) | SpO2=ON-DEMAND (R=0.770) | PI=1.00% | SQI=76 | ACC=57mg | IR=106777 R=100658 | [LOCKED][0m
+[0;32mI (10025) kx_dsp_task: LIVE | HR=-- (IBI=514ms, n=7, CONF=0.18, COH=0.95) | SpO2=ON-DEMAND (R=0.770) | PI=0.52% | SQI=50 | ACC=55mg | IR=102168 R=95739 | [ACQUIRING][0m
+[0;32mI (12023) kx_dsp_task: LIVE | HR=-- (IBI=794ms, n=8, CONF=0.11, COH=0.90) | SpO2=ON-DEMAND (R=0.770) | PI=0.44% | SQI=60 | ACC=32mg | IR=104609 R=98345 | [ACQUIRING][0m
+[0;32mI (14026) kx_dsp_task: LIVE | HR=-- (IBI=1116ms, n=8, CONF=0.45, COH=0.99) | SpO2=ON-DEMAND (R=0.770) | PI=1.98% | SQI=52 | ACC=101mg | IR=98875 R=95100 | [ACQUIRING][0m
+[0;32mI (16024) kx_dsp_task: LIVE | HR=58.4 bpm (IBI=0ms, n=0, CONF=0.44, COH=0.99) | SpO2=ON-DEMAND (R=0.659) | PI=0.39% | SQI=94 | ACC=12mg(M) | IR=99976 R=96637 | [LOCKED][0m
+[0;32mI (18024) kx_dsp_task: LIVE | HR=57.5 bpm (IBI=718ms, n=1, CONF=0.57, COH=0.97) | SpO2=ON-DEMAND (R=0.637) | PI=0.10% | SQI=100 | ACC=30mg | IR=100443 R=96802 | [LOCKED][0m
+[0;32mI (20025) kx_dsp_task: LIVE | HR=56.2 bpm (IBI=743ms, n=2, CONF=0.30, COH=0.99) | SpO2=ON-DEMAND (R=0.637) | PI=0.12% | SQI=86 | ACC=25mg | IR=100060 R=96572 | [LOCKED][0m
+[0;32mI (22026) kx_dsp_task: LIVE | HR=55.5 bpm (IBI=1045ms, n=3, CONF=0.44, COH=0.97) | SpO2=ON-DEMAND (R=0.462) | PI=0.05% | SQI=94 | ACC=17mg | IR=100106 R=96737 | [LOCKED][0m
+[0;32mI (24022) kx_dsp_task: LIVE | HR=54.7 bpm (IBI=1045ms, n=3, CONF=0.33, COH=0.96) | SpO2=ON-DEMAND (R=0.539) | PI=0.02% | SQI=78 | ACC=25mg | IR=100252 R=96821 | [LOCKED][0m
+[0;32mI (26001) kx_ui_port: Touch DOWN x=187 y=105 gest=0x00 (mode=IRQ, irqs=4)[0m
+[0;32mI (26023) kx_dsp_task: LIVE | HR=55.7 bpm (IBI=768ms, n=2, CONF=0.59, COH=0.96) | SpO2=ON-DEMAND (R=0.451) | PI=0.05% | SQI=92 | ACC=25mg | IR=100123 R=96829 | [LOCKED][0m
+[0;32mI (27167) kx_ui_port: Touch DOWN x=118 y=97 gest=0x00 (mode=IRQ, irqs=22)[0m
+[0;32mI (27354) kx_ui_scr: Tab 2 -> Opening Dedicated HEART RATE mode[0m
+[0;32mI (27355) kx_acq: MeasMode -> LIVE_HR (MAX30102 + LIS2DW12 active, TMP117 SHDN)[0m
+[0;32mI (27514) kx_dsp_task: HR_LOG_1M START | Recording 1-minute heart rate logs (Tab 2 Live HR)[0m
+[0;32mI (28024) kx_dsp_task: LIVE | HR=57.4 bpm (IBI=740ms, n=5, CONF=0.15, COH=0.97) | SpO2=ON-DEMAND (R=0.496) | PI=0.02% | SQI=74 | ACC=6mg | IR=100156 R=96879 | [LOCKED][0m
+[0;32mI (30028) kx_dsp_task: LIVE | HR=57.4 bpm (IBI=723ms, n=7, CONF=0.20, COH=0.90) | SpO2=ON-DEMAND (R=0.496) | PI=0.13% | SQI=60 | ACC=113mg | IR=101133 R=97592 | [LOCKED][0m
+[0;32mI (32029) kx_dsp_task: LIVE | HR=58.2 bpm (IBI=1149ms, n=8, CONF=0.33, COH=0.91) | SpO2=ON-DEMAND (R=0.496) | PI=0.10% | SQI=86 | ACC=36mg | IR=100223 R=96929 | [LOCKED][0m
+[0;32mI (34030) kx_dsp_task: LIVE | HR=58.2 bpm (IBI=1478ms, n=1, CONF=0.22, COH=0.98) | SpO2=ON-DEMAND (R=0.496) | PI=0.08% | SQI=82 | ACC=15mg | IR=100313 R=96942 | [LOCKED][0m
+[0;32mI (36027) kx_dsp_task: LIVE | HR=58.7 bpm (IBI=687ms, n=2, CONF=0.24, COH=0.99) | SpO2=ON-DEMAND (R=0.496) | PI=0.02% | SQI=74 | ACC=25mg | IR=100391 R=97035 | [LOCKED][0m
+[0;32mI (38031) kx_dsp_task: LIVE | HR=58.7 bpm (IBI=1135ms, n=4, CONF=0.27, COH=1.00) | SpO2=ON-DEMAND (R=0.496) | PI=0.08% | SQI=72 | ACC=45mg | IR=100167 R=96607 | [LOCKED][0m
+[0;32mI (40032) kx_dsp_task: LIVE | HR=58.7 bpm (IBI=686ms, n=5, CONF=0.25, COH=0.92) | SpO2=ON-DEMAND (R=0.496) | PI=0.07% | SQI=82 | ACC=14mg | IR=100661 R=96993 | [LOCKED][0m
+[0;32mI (42032) kx_dsp_task: LIVE | HR=59.1 bpm (IBI=1515ms, n=6, CONF=0.42, COH=0.99) | SpO2=ON-DEMAND (R=0.496) | PI=0.02% | SQI=86 | ACC=7mg | IR=100674 R=97010 | [LOCKED][0m
+[0;32mI (44029) kx_dsp_task: LIVE | HR=56.5 bpm (IBI=956ms, n=7, CONF=0.54, COH=1.00) | SpO2=ON-DEMAND (R=0.496) | PI=0.01% | SQI=92 | ACC=8mg | IR=100742 R=97078 | [LOCKED][0m
+[0;32mI (46030) kx_dsp_task: LIVE | HR=57.3 bpm (IBI=867ms, n=8, CONF=0.47, COH=0.90) | SpO2=ON-DEMAND (R=1.014) | PI=0.01% | SQI=86 | ACC=7mg | IR=100688 R=96939 | [LOCKED][0m
+[0;32mI (48030) kx_dsp_task: LIVE | HR=62.0 bpm (IBI=901ms, n=8, CONF=0.60, COH=1.00) | SpO2=ON-DEMAND (R=1.120) | PI=0.01% | SQI=92 | ACC=7mg | IR=100662 R=96982 | [LOCKED][0m
+[0;32mI (50031) kx_dsp_task: LIVE | HR=64.5 bpm (IBI=675ms, n=8, CONF=0.23, COH=0.98) | SpO2=ON-DEMAND (R=0.850) | PI=0.01% | SQI=74 | ACC=27mg | IR=100711 R=97010 | [LOCKED][0m
+[0;32mI (52032) kx_dsp_task: LIVE | HR=65.6 bpm (IBI=732ms, n=8, CONF=0.38, COH=0.99) | SpO2=ON-DEMAND (R=0.850) | PI=0.03% | SQI=86 | ACC=8mg | IR=100583 R=96970 | [LOCKED][0m
+[0;32mI (54032) kx_dsp_task: LIVE | HR=65.6 bpm (IBI=708ms, n=8, CONF=0.51, COH=1.00) | SpO2=ON-DEMAND (R=1.104) | PI=0.02% | SQI=92 | ACC=9mg | IR=100615 R=96947 | [LOCKED][0m
+[0;32mI (56034) kx_dsp_task: LIVE | HR=66.7 bpm (IBI=1255ms, n=8, CONF=0.51, COH=0.99) | SpO2=ON-DEMAND (R=0.909) | PI=0.01% | SQI=92 | ACC=7mg | IR=100709 R=97013 | [LOCKED][0m
+[0;32mI (58033) kx_dsp_task: LIVE | HR=68.6 bpm (IBI=1545ms, n=8, CONF=0.26, COH=0.91) | SpO2=ON-DEMAND (R=1.046) | PI=0.01% | SQI=74 | ACC=10mg | IR=100735 R=96937 | [LOCKED][0m
+[0;32mI (60034) kx_dsp_task: LIVE | HR=68.6 bpm (IBI=627ms, n=8, CONF=0.27, COH=0.97) | SpO2=ON-DEMAND (R=1.046) | PI=0.02% | SQI=74 | ACC=8mg | IR=100873 R=97045 | [LOCKED][0m
+[0;32mI (62035) kx_dsp_task: LIVE | HR=70.3 bpm (IBI=1392ms, n=8, CONF=0.15, COH=1.00) | SpO2=ON-DEMAND (R=1.054) | PI=0.03% | SQI=74 | ACC=27mg | IR=101049 R=97182 | [LOCKED][0m
+[0;32mI (64035) kx_dsp_task: LIVE | HR=70.3 bpm (IBI=915ms, n=8, CONF=0.27, COH=1.00) | SpO2=ON-DEMAND (R=1.054) | PI=0.02% | SQI=74 | ACC=19mg | IR=101131 R=97210 | [LOCKED][0m
+[0;32mI (66040) kx_dsp_task: LIVE | HR=71.7 bpm (IBI=958ms, n=8, CONF=0.32, COH=0.93) | SpO2=ON-DEMAND (R=1.054) | PI=0.01% | SQI=78 | ACC=13mg | IR=101108 R=97205 | [LOCKED][0m
+
+--- KxWatch Interactive Console (HW_LIVE_MODE) ---
+  s : Toggle SLEEP_MONITORING (TIB_START / TIB_END -> SYNC_BATCH)
+  y : Force SYNC_BATCH now (upload pending .kxb + MQTT status/cmd)
+  p : Peek 5s (when in SLEEP_MONITORING)
+  a : Trigger ALERT_SOS (24B binary packet over MQTT QoS 1)
+  l : List & verify saved .kxb files on LittleFS
+  w : Toggle Wi-Fi Setup Portal (SoftAP KxWatch-Setup @ 192.168.4.1)
+  t : Print FSM state, Battery, RTC Time, Sensors, Thresholds
+  d : Run 5s Touch & I2C1 Diagnostic (scan 0x08..0x77 + TP_INT monitor)
+  x : Cycle Sensor Isolation (NORMAL -> MAX30102 SHDN -> ALL I2C0 PAUSED)
+  u : Sync wall-clock to sample UTC (1795820400) [offline test]
+  h : Show this help menu
+---------------------------------------------
+[0;32mI (68041) kx_dsp_task: LIVE | HR=71.7 bpm (IBI=774ms, n=8, CONF=0.18, COH=0.98) | SpO2=ON-DEMAND (R=1.054) | PI=0.02% | SQI=74 | ACC=17mg | IR=101189 R=97233 | [LOCKED][0m
+[0;32mI (70041) kx_dsp_task: LIVE | HR=71.7 bpm (IBI=1051ms, n=8, CONF=0.12, COH=0.49) | SpO2=ON-DEMAND (R=1.054) | PI=0.01% | SQI=74 | ACC=8mg | IR=101152 R=97159 | [LOCKED][0m
+[0;32mI (72042) kx_dsp_task: LIVE | HR=71.7 bpm (IBI=561ms, n=8, CONF=0.19, COH=0.96) | SpO2=ON-DEMAND (R=1.054) | PI=0.01% | SQI=62 | ACC=6mg | IR=101178 R=97165 | [LOCKED][0m
+[0;32mI (74043) kx_dsp_task: LIVE | HR=72.1 bpm (IBI=769ms, n=8, CONF=0.54, COH=0.99) | SpO2=ON-DEMAND (R=0.904) | PI=0.01% | SQI=92 | ACC=33mg | IR=101197 R=97176 | [LOCKED][0m
+[0;32mI (76044) kx_dsp_task: LIVE | HR=72.4 bpm (IBI=1333ms, n=8, CONF=0.02, COH=0.81) | SpO2=ON-DEMAND (R=0.768) | PI=0.02% | SQI=74 | ACC=8mg | IR=101161 R=97170 | [LOCKED][0m
+[0;32mI (78048) kx_dsp_task: LIVE | HR=72.2 bpm (IBI=975ms, n=8, CONF=0.30, COH=0.99) | SpO2=ON-DEMAND (R=0.768) | PI=0.11% | SQI=86 | ACC=36mg | IR=102392 R=98079 | [LOCKED][0m
+[0;32mI (80049) kx_dsp_task: LIVE | HR=71.7 bpm (IBI=975ms, n=8, CONF=0.30, COH=1.00) | SpO2=ON-DEMAND (R=0.832) | PI=0.02% | SQI=78 | ACC=8mg | IR=102640 R=98181 | [LOCKED][0m
+[0;32mI (82045) kx_dsp_task: LIVE | HR=71.7 bpm (IBI=680ms, n=8, CONF=0.18, COH=1.00) | SpO2=ON-DEMAND (R=0.832) | PI=0.01% | SQI=74 | ACC=5mg | IR=102699 R=98086 | [LOCKED][0m
+[0;32mI (84046) kx_dsp_task: LIVE | HR=71.7 bpm (IBI=1206ms, n=8, CONF=0.15, COH=0.78) | SpO2=ON-DEMAND (R=0.832) | PI=0.01% | SQI=74 | ACC=6mg | IR=102677 R=98044 | [LOCKED][0m
+[0;32mI (86048) kx_dsp_task: LIVE | HR=71.7 bpm (IBI=1370ms, n=8, CONF=0.32, COH=0.90) | SpO2=ON-DEMAND (R=0.832) | PI=0.01% | SQI=78 | ACC=10mg | IR=102616 R=97991 | [LOCKED][0m
+[0;32mI (87547) kx_dsp_task: HR_LOG_1M | ts=1798088892 | HR=65.9 bpm (min=56.4, max=72.4, n=121, SQI=77, synced=1)[0m
+[0;32mI (87558) kx_storage: HR_LOG_1M buffered offline -> /littlefs/hr_logs.bin (HR=65.9 bpm, ts=1798088892)[0m
+[0;32mI (88047) kx_dsp_task: LIVE | HR=71.2 bpm (IBI=603ms, n=8, CONF=0.43, COH=0.99) | SpO2=ON-DEMAND (R=0.663) | PI=0.01% | SQI=86 | ACC=5mg | IR=102580 R=97964 | [LOCKED][0m
+[0;32mI (90048) kx_dsp_task: LIVE | HR=68.1 bpm (IBI=998ms, n=8, CONF=0.43, COH=1.00) | SpO2=ON-DEMAND (R=0.550) | PI=0.00% | SQI=74 | ACC=6mg | IR=102615 R=97998 | [LOCKED][0m
+[0;32mI (92049) kx_dsp_task: LIVE | HR=67.6 bpm (IBI=648ms, n=8, CONF=0.04, COH=0.86) | SpO2=ON-DEMAND (R=0.605) | PI=0.01% | SQI=74 | ACC=7mg | IR=102614 R=98054 | [LOCKED][0m
+[0;32mI (94049) kx_dsp_task: LIVE | HR=67.5 bpm (IBI=750ms, n=8, CONF=0.34, COH=0.92) | SpO2=ON-DEMAND (R=0.860) | PI=0.02% | SQI=78 | ACC=5mg | IR=102544 R=98052 | [LOCKED][0m
+[0;32mI (96050) kx_dsp_task: LIVE | HR=70.4 bpm (IBI=576ms, n=8, CONF=0.45, COH=0.97) | SpO2=ON-DEMAND (R=0.584) | PI=0.03% | SQI=86 | ACC=9mg | IR=102546 R=98114 | [LOCKED][0m
+[0;32mI (98050) kx_dsp_task: LIVE | HR=71.2 bpm (IBI=764ms, n=8, CONF=0.29, COH=0.98) | SpO2=ON-DEMAND (R=0.584) | PI=0.09% | SQI=86 | ACC=12mg | IR=103494 R=98077 | [LOCKED][0m
+[0;32mI (100052) kx_dsp_task: LIVE | HR=71.9 bpm (IBI=818ms, n=8, CONF=0.27, COH=0.80) | SpO2=ON-DEMAND (R=0.584) | PI=0.03% | SQI=76 | ACC=8mg | IR=103395 R=98233 | [LOCKED][0m
+[0;32mI (102051) kx_dsp_task: LIVE | HR=72.5 bpm (IBI=1299ms, n=8, CONF=0.22, COH=0.97) | SpO2=ON-DEMAND (R=0.584) | PI=0.14% | SQI=82 | ACC=9mg | IR=103334 R=98234 | [LOCKED][0m
+[0;32mI (104057) kx_dsp_task: LIVE | HR=72.5 bpm (IBI=1010ms, n=8, CONF=0.38, COH=1.00) | SpO2=ON-DEMAND (R=0.584) | PI=0.07% | SQI=72 | ACC=95mg | IR=102692 R=98020 | [LOCKED][0m
+[0;32mI (106057) kx_dsp_task: LIVE | HR=72.5 bpm (IBI=795ms, n=8, CONF=0.11, COH=0.98) | SpO2=ON-DEMAND (R=0.584) | PI=0.03% | SQI=74 | ACC=20mg | IR=102444 R=98019 | [LOCKED][0m
+[0;32mI (108058) kx_dsp_task: LIVE | HR=73.3 bpm (IBI=838ms, n=8, CONF=0.26, COH=1.00) | SpO2=ON-DEMAND (R=0.584) | PI=0.10% | SQI=60 | ACC=140mg | IR=103446 R=98032 | [LOCKED][0m
+[0;32mI (110058) kx_dsp_task: LIVE | HR=73.3 bpm (IBI=838ms, n=8, CONF=0.24, COH=0.99) | SpO2=ON-DEMAND (R=0.584) | PI=2.67% | SQI=40 | ACC=111mg | IR=98518 R=92843 | [LOCKED][0m
+[0;32mI (112059) kx_dsp_task: LIVE | HR=73.3 bpm (IBI=0ms, n=0, CONF=0.34, COH=0.97) | SpO2=ON-DEMAND (R=0.584) | PI=0.71% | SQI=66 | ACC=16mg(M) | IR=103182 R=96432 | [LOCKED][0m
+[0;32mI (114060) kx_dsp_task: LIVE | HR=73.3 bpm (IBI=0ms, n=0, CONF=0.50, COH=1.00) | SpO2=ON-DEMAND (R=0.584) | PI=0.12% | SQI=100 | ACC=11mg | IR=102780 R=96298 | [LOCKED][0m
+[0;32mI (116056) kx_dsp_task: LIVE | HR=73.3 bpm (IBI=726ms, n=2, CONF=0.62, COH=0.99) | SpO2=ON-DEMAND (R=0.626) | PI=0.06% | SQI=100 | ACC=7mg | IR=103161 R=96468 | [LOCKED][0m
+[0;32mI (118059) kx_dsp_task: LIVE | HR=73.3 bpm (IBI=975ms, n=4, CONF=0.39, COH=1.00) | SpO2=ON-DEMAND (R=0.497) | PI=0.03% | SQI=86 | ACC=7mg | IR=103208 R=96419 | [LOCKED][0m
+[0;32mI (120057) kx_dsp_task: LIVE | HR=73.0 bpm (IBI=573ms, n=7, CONF=0.21, COH=0.99) | SpO2=ON-DEMAND (R=0.431) | PI=0.07% | SQI=82 | ACC=9mg | IR=103330 R=96463 | [LOCKED][0m
+[0;32mI (122058) kx_dsp_task: LIVE | HR=71.6 bpm (IBI=1076ms, n=8, CONF=0.33, COH=1.00) | SpO2=ON-DEMAND (R=0.431) | PI=0.04% | SQI=78 | ACC=7mg | IR=103579 R=96582 | [LOCKED][0m
+[0;32mI (124059) kx_dsp_task: LIVE | HR=71.6 bpm (IBI=645ms, n=8, CONF=0.20, COH=0.97) | SpO2=ON-DEMAND (R=0.431) | PI=0.08% | SQI=72 | ACC=57mg | IR=101993 R=96529 | [LOCKED][0m
+[0;32mI (126064) kx_dsp_task: LIVE | HR=71.6 bpm (IBI=599ms, n=8, CONF=0.36, COH=0.62) | SpO2=ON-DEMAND (R=0.431) | PI=0.14% | SQI=84 | ACC=77mg | IR=102243 R=97908 | [LOCKED][0m
+[0;32mI (128064) kx_dsp_task: LIVE | HR=71.2 bpm (IBI=599ms, n=8, CONF=0.29, COH=0.93) | SpO2=ON-DEMAND (R=0.431) | PI=1.00% | SQI=56 | ACC=72mg | IR=91966 R=95464 | [LOCKED][0m
+[0;32mI (130065) kx_dsp_task: LIVE | HR=71.2 bpm (IBI=0ms, n=0, CONF=0.35, COH=0.96) | SpO2=ON-DEMAND (R=0.431) | PI=0.32% | SQI=66 | ACC=17mg | IR=91105 R=95802 | [LOCKED][0m
+[0;32mI (132066) kx_dsp_task: LIVE | HR=71.2 bpm (IBI=0ms, n=0, CONF=0.48, COH=0.99) | SpO2=ON-DEMAND (R=0.324) | PI=0.05% | SQI=86 | ACC=9mg | IR=91310 R=95931 | [LOCKED][0m
+[0;32mI (134062) kx_dsp_task: LIVE | HR=71.2 bpm (IBI=0ms, n=0, CONF=0.37, COH=0.99) | SpO2=ON-DEMAND (R=0.608) | PI=0.03% | SQI=86 | ACC=26mg | IR=91342 R=95864 | [LOCKED][0m
+[0;32mI (136064) kx_dsp_task: LIVE | HR=71.2 bpm (IBI=1521ms, n=2, CONF=0.32, COH=1.00) | SpO2=ON-DEMAND (R=0.602) | PI=0.02% | SQI=78 | ACC=7mg | IR=91190 R=95853 | [LOCKED][0m
+[0;32mI (138067) kx_dsp_task: LIVE | HR=71.2 bpm (IBI=1321ms, n=4, CONF=0.19, COH=1.00) | SpO2=ON-DEMAND (R=0.602) | PI=0.25% | SQI=72 | ACC=48mg | IR=94296 R=97425 | [LOCKED][0m
+[0;32mI (140068) kx_dsp_task: LIVE | HR=61.5 bpm (IBI=1379ms, n=6, CONF=0.39, COH=0.91) | SpO2=ON-DEMAND (R=0.512) | PI=0.29% | SQI=94 | ACC=36mg | IR=91583 R=96309 | [LOCKED][0m
+[0;32mI (142069) kx_dsp_task: LIVE | HR=61.2 bpm (IBI=1007ms, n=8, CONF=0.06, COH=1.00) | SpO2=ON-DEMAND (R=0.428) | PI=0.56% | SQI=82 | ACC=29mg | IR=90601 R=95700 | [LOCKED][0m
+[0;32mI (144065) kx_dsp_task: LIVE | HR=61.2 bpm (IBI=1304ms, n=8, CONF=0.34, COH=1.00) | SpO2=ON-DEMAND (R=0.428) | PI=0.13% | SQI=86 | ACC=15mg | IR=91192 R=96258 | [LOCKED][0m
+[0;32mI (146067) kx_dsp_task: LIVE | HR=61.2 bpm (IBI=916ms, n=8, CONF=0.36, COH=0.99) | SpO2=ON-DEMAND (R=0.832) | PI=0.05% | SQI=94 | ACC=7mg | IR=91193 R=96382 | [LOCKED][0m
+[0;32mI (147568) kx_dsp_task: HR_LOG_1M | ts=1798088952 | HR=69.7 bpm (min=61.2, max=73.3, n=97, SQI=81, synced=1)[0m
+[0;32mI (147583) kx_storage: HR_LOG_1M buffered offline -> /littlefs/hr_logs.bin (HR=69.7 bpm, ts=1798088952)[0m
+[0;32mI (148068) kx_dsp_task: LIVE | HR=61.6 bpm (IBI=916ms, n=8, CONF=0.41, COH=1.00) | SpO2=ON-DEMAND (R=0.593) | PI=0.01% | SQI=86 | ACC=8mg | IR=91627 R=96710 | [LOCKED][0m
+[0;32mI (150067) kx_dsp_task: LIVE | HR=61.4 bpm (IBI=790ms, n=8, CONF=0.40, COH=0.99) | SpO2=ON-DEMAND (R=0.531) | PI=0.02% | SQI=86 | ACC=10mg | IR=91798 R=96829 | [LOCKED][0m
+[0;32mI (152068) kx_dsp_task: LIVE | HR=61.4 bpm (IBI=720ms, n=8, CONF=0.29, COH=1.00) | SpO2=ON-DEMAND (R=0.557) | PI=0.03% | SQI=78 | ACC=22mg | IR=91991 R=96942 | [LOCKED][0m
+[0;32mI (154070) kx_dsp_task: LIVE | HR=61.5 bpm (IBI=899ms, n=8, CONF=0.47, COH=1.00) | SpO2=ON-DEMAND (R=0.584) | PI=0.02% | SQI=86 | ACC=13mg | IR=91998 R=96892 | [LOCKED][0m
+[0;32mI (156071) kx_dsp_task: LIVE | HR=61.7 bpm (IBI=796ms, n=8, CONF=0.14, COH=0.98) | SpO2=ON-DEMAND (R=0.531) | PI=0.02% | SQI=74 | ACC=9mg | IR=92312 R=97029 | [LOCKED][0m
+[0;32mI (158072) kx_dsp_task: LIVE | HR=61.7 bpm (IBI=809ms, n=8, CONF=0.26, COH=1.00) | SpO2=ON-DEMAND (R=0.531) | PI=0.05% | SQI=74 | ACC=10mg | IR=92205 R=96980 | [LOCKED][0m
+[0;32mI (160073) kx_dsp_task: LIVE | HR=61.7 bpm (IBI=767ms, n=8, CONF=0.23, COH=0.96) | SpO2=ON-DEMAND (R=0.531) | PI=0.02% | SQI=74 | ACC=10mg | IR=92272 R=96977 | [LOCKED][0m
+[0;32mI (162073) kx_dsp_task: LIVE | HR=61.7 bpm (IBI=725ms, n=8, CONF=0.41, COH=1.00) | SpO2=ON-DEMAND (R=0.537) | PI=0.02% | SQI=86 | ACC=13mg | IR=92539 R=97124 | [LOCKED][0m
+[0;32mI (164074) kx_dsp_task: LIVE | HR=61.7 bpm (IBI=958ms, n=8, CONF=0.34, COH=1.00) | SpO2=ON-DEMAND (R=0.537) | PI=0.04% | SQI=78 | ACC=10mg | IR=92720 R=97235 | [LOCKED][0m
+[0;32mI (166075) kx_dsp_task: LIVE | HR=61.4 bpm (IBI=1203ms, n=8, CONF=0.20, COH=0.99) | SpO2=ON-DEMAND (R=0.691) | PI=0.03% | SQI=74 | ACC=11mg | IR=92719 R=97149 | [LOCKED][0m
+[0;32mI (168075) kx_dsp_task: LIVE | HR=61.4 bpm (IBI=792ms, n=8, CONF=0.33, COH=1.00) | SpO2=ON-DEMAND (R=0.691) | PI=0.02% | SQI=78 | ACC=18mg | IR=92718 R=97133 | [LOCKED][0m
+[0;32mI (170080) kx_dsp_task: LIVE | HR=61.4 bpm (IBI=1394ms, n=8, CONF=0.24, COH=1.00) | SpO2=ON-DEMAND (R=0.678) | PI=0.12% | SQI=82 | ACC=27mg | IR=92156 R=96841 | [LOCKED][0m
+[0;32mI (172081) kx_dsp_task: LIVE | HR=60.8 bpm (IBI=1055ms, n=8, CONF=0.40, COH=1.00) | SpO2=ON-DEMAND (R=0.617) | PI=0.08% | SQI=94 | ACC=24mg | IR=92140 R=96814 | [LOCKED][0m
+[0;32mI (174081) kx_dsp_task: LIVE | HR=60.1 bpm (IBI=859ms, n=8, CONF=0.13, COH=1.00) | SpO2=ON-DEMAND (R=0.617) | PI=0.07% | SQI=82 | ACC=28mg(M) | IR=92183 R=96778 | [LOCKED][0m
+[0;32mI (176085) kx_dsp_task: LIVE | HR=59.0 bpm (IBI=1483ms, n=8, CONF=0.24, COH=1.00) | SpO2=ON-DEMAND (R=0.576) | PI=0.08% | SQI=82 | ACC=16mg | IR=92088 R=96832 | [LOCKED][0m
+[0;32mI (178079) kx_dsp_task: LIVE | HR=58.0 bpm (IBI=1525ms, n=8, CONF=0.27, COH=0.97) | SpO2=ON-DEMAND (R=0.412) | PI=0.04% | SQI=74 | ACC=10mg | IR=92119 R=96800 | [LOCKED][0m
+[0;32mI (180079) kx_dsp_task: LIVE | HR=57.0 bpm (IBI=1002ms, n=8, CONF=0.40, COH=0.99) | SpO2=ON-DEMAND (R=0.478) | PI=0.02% | SQI=86 | ACC=10mg | IR=92285 R=96872 | [LOCKED][0m
+[0;32mI (182080) kx_dsp_task: LIVE | HR=54.2 bpm (IBI=881ms, n=8, CONF=0.54, COH=1.00) | SpO2=ON-DEMAND (R=0.634) | PI=0.02% | SQI=92 | ACC=6mg | IR=92456 R=96937 | [LOCKED][0m
+[0;32mI (184081) kx_dsp_task: LIVE | HR=53.9 bpm (IBI=1189ms, n=8, CONF=0.26, COH=1.00) | SpO2=ON-DEMAND (R=0.625) | PI=0.01% | SQI=74 | ACC=6mg | IR=92531 R=96953 | [LOCKED][0m
+[0;32mI (186081) kx_dsp_task: LIVE | HR=53.9 bpm (IBI=1585ms, n=8, CONF=0.22, COH=0.99) | SpO2=ON-DEMAND (R=0.625) | PI=0.02% | SQI=74 | ACC=6mg | IR=92467 R=96939 | [LOCKED][0m
+[0;32mI (188081) kx_dsp_task: LIVE | HR=54.7 bpm (IBI=803ms, n=8, CONF=0.45, COH=0.99) | SpO2=ON-DEMAND (R=0.579) | PI=0.01% | SQI=86 | ACC=8mg | IR=92368 R=96886 | [LOCKED][0m
+[0;32mI (190082) kx_dsp_task: LIVE | HR=54.6 bpm (IBI=785ms, n=8, CONF=0.23, COH=1.00) | SpO2=ON-DEMAND (R=0.589) | PI=0.01% | SQI=74 | ACC=10mg | IR=92296 R=96827 | [LOCKED][0m
+[0;32mI (192083) kx_dsp_task: LIVE | HR=54.6 bpm (IBI=813ms, n=8, CONF=0.42, COH=0.93) | SpO2=ON-DEMAND (R=0.670) | PI=0.01% | SQI=86 | ACC=9mg | IR=92248 R=96803 | [LOCKED][0m
+[0;32mI (194087) kx_dsp_task: LIVE | HR=54.6 bpm (IBI=1481ms, n=8, CONF=0.20, COH=1.00) | SpO2=ON-DEMAND (R=0.629) | PI=0.13% | SQI=72 | ACC=47mg | IR=95196 R=98777 | [LOCKED][0m
+[0;32mI (196088) kx_dsp_task: LIVE | HR=54.6 bpm (IBI=1481ms, n=8, CONF=0.33, COH=0.97) | SpO2=ON-DEMAND (R=0.629) | PI=0.11% | SQI=46 | ACC=145mg | IR=97045 R=98248 | [LOCKED][0m
+[0;32mI (198089) kx_dsp_task: LIVE | HR=54.6 bpm (IBI=0ms, n=0, CONF=0.07, COH=0.00) | SpO2=ON-DEMAND (R=0.629) | PI=0.40% | SQI=72 | ACC=62mg | IR=99567 R=95766 | [LOCKED][0m
+[0;32mI (200089) kx_dsp_task: LIVE | HR=54.6 bpm (IBI=0ms, n=0, CONF=0.21, COH=0.83) | SpO2=ON-DEMAND (R=0.629) | PI=0.34% | SQI=62 | ACC=22mg | IR=103478 R=97233 | [LOCKED][0m
+[0;32mI (202090) kx_dsp_task: LIVE | HR=53.9 bpm (IBI=0ms, n=0, CONF=0.47, COH=0.93) | SpO2=ON-DEMAND (R=0.814) | PI=0.22% | SQI=84 | ACC=58mg | IR=103887 R=96761 | [LOCKED][0m
+[0;32mI (204091) kx_dsp_task: LIVE | HR=52.9 bpm (IBI=1369ms, n=1, CONF=0.11, COH=0.99) | SpO2=ON-DEMAND (R=0.821) | PI=0.37% | SQI=72 | ACC=54mg | IR=104966 R=96812 | [LOCKED][0m
+[0;32mI (206091) kx_dsp_task: LIVE | HR=52.9 bpm (IBI=1369ms, n=1, CONF=0.17, COH=0.99) | SpO2=ON-DEMAND (R=0.821) | PI=0.12% | SQI=42 | ACC=149mg | IR=104115 R=96366 | [LOCKED][0m
+[0;32mI (207593) kx_dsp_task: HR_LOG_1M | ts=1798089012 | HR=58.1 bpm (min=52.9, max=61.7, n=111, SQI=80, synced=1)[0m
+[0;32mI (207657) kx_storage: HR_LOG_1M buffered offline -> /littlefs/hr_logs.bin (HR=58.1 bpm, ts=1798089012)[0m
+[0;32mI (208092) kx_dsp_task: LIVE | HR=52.9 bpm (IBI=903ms, n=1, CONF=0.22, COH=0.98) | SpO2=ON-DEMAND (R=0.821) | PI=0.50% | SQI=82 | ACC=32mg | IR=104518 R=96177 | [LOCKED][0m
+[0;32mI (210094) kx_dsp_task: LIVE | HR=52.9 bpm (IBI=1193ms, n=2, CONF=0.27, COH=0.99) | SpO2=ON-DEMAND (R=0.821) | PI=0.45% | SQI=72 | ACC=54mg | IR=103865 R=95043 | [LOCKED][0m
+[0;32mI (212093) kx_dsp_task: LIVE | HR=51.7 bpm (IBI=941ms, n=4, CONF=0.28, COH=1.00) | SpO2=ON-DEMAND (R=0.570) | PI=0.25% | SQI=72 | ACC=61mg | IR=105806 R=96580 | [LOCKED][0m
+[0;32mI (214094) kx_dsp_task: LIVE | HR=51.7 bpm (IBI=1235ms, n=5, CONF=0.37, COH=1.00) | SpO2=ON-DEMAND (R=0.570) | PI=0.33% | SQI=94 | ACC=44mg | IR=104591 R=96701 | [LOCKED][0m
+[0;32mI (216095) kx_dsp_task: LIVE | HR=51.7 bpm (IBI=1464ms, n=6, CONF=0.16, COH=0.97) | SpO2=ON-DEMAND (R=0.570) | PI=0.32% | SQI=72 | ACC=58mg | IR=105037 R=96571 | [LOCKED][0m
+[0;32mI (218099) kx_dsp_task: LIVE | HR=51.7 bpm (IBI=1262ms, n=7, CONF=0.17, COH=0.82) | SpO2=ON-DEMAND (R=0.570) | PI=0.59% | SQI=42 | ACC=259mg | IR=106808 R=97621 | [LOCKED][0m
+[0;32mI (220100) kx_dsp_task: LIVE | HR=51.7 bpm (IBI=0ms, n=0, CONF=0.12, COH=1.00) | SpO2=ON-DEMAND (R=0.570) | PI=0.66% | SQI=72 | ACC=60mg | IR=105946 R=97074 | [LOCKED][0m
+[0;32mI (222101) kx_dsp_task: LIVE | HR=50.2 bpm (IBI=1513ms, n=1, CONF=0.40, COH=0.98) | SpO2=ON-DEMAND (R=0.754) | PI=0.14% | SQI=94 | ACC=19mg | IR=107686 R=98002 | [LOCKED][0m
+[0;32mI (224101) kx_dsp_task: LIVE | HR=49.7 bpm (IBI=1513ms, n=1, CONF=0.56, COH=1.00) | SpO2=ON-DEMAND (R=0.744) | PI=0.02% | SQI=92 | ACC=6mg | IR=107725 R=97845 | [LOCKED][0m
+[0;32mI (226098) kx_dsp_task: LIVE | HR=48.8 bpm (IBI=0ms, n=0, CONF=0.39, COH=0.84) | SpO2=ON-DEMAND (R=0.671) | PI=0.01% | SQI=86 | ACC=6mg | IR=107679 R=97742 | [LOCKED][0m
+[0;32mI (228098) kx_dsp_task: LIVE | HR=48.8 bpm (IBI=0ms, n=0, CONF=0.52, COH=1.00) | SpO2=ON-DEMAND (R=0.733) | PI=0.01% | SQI=92 | ACC=10mg | IR=107706 R=97789 | [LOCKED][0m
+[0;32mI (230099) kx_dsp_task: LIVE | HR=48.8 bpm (IBI=922ms, n=1, CONF=0.46, COH=1.00) | SpO2=ON-DEMAND (R=0.709) | PI=0.02% | SQI=86 | ACC=8mg | IR=107762 R=97791 | [LOCKED][0m
+[0;32mI (232100) kx_dsp_task: LIVE | HR=48.8 bpm (IBI=1492ms, n=1, CONF=0.43, COH=0.98) | SpO2=ON-DEMAND (R=0.681) | PI=0.02% | SQI=86 | ACC=5mg | IR=107749 R=97801 | [LOCKED][0m
+[0;32mI (234101) kx_dsp_task: LIVE | HR=48.8 bpm (IBI=1027ms, n=3, CONF=0.21, COH=0.95) | SpO2=ON-DEMAND (R=0.647) | PI=0.01% | SQI=74 | ACC=8mg | IR=107688 R=97760 | [LOCKED][0m
+[0;32mI (236103) kx_dsp_task: LIVE | HR=48.8 bpm (IBI=1166ms, n=5, CONF=0.40, COH=1.00) | SpO2=ON-DEMAND (R=0.713) | PI=0.07% | SQI=94 | ACC=24mg | IR=107860 R=97834 | [LOCKED][0m
+[0;32mI (238101) kx_dsp_task: LIVE | HR=48.8 bpm (IBI=895ms, n=6, CONF=0.18, COH=0.88) | SpO2=ON-DEMAND (R=0.713) | PI=0.02% | SQI=74 | ACC=7mg | IR=107900 R=97831 | [LOCKED][0m
+[0;32mI (240102) kx_dsp_task: LIVE | HR=48.8 bpm (IBI=1503ms, n=1, CONF=0.24, COH=0.82) | SpO2=ON-DEMAND (R=0.713) | PI=0.01% | SQI=74 | ACC=6mg | IR=107874 R=97817 | [LOCKED][0m
+[0;32mI (242103) kx_dsp_task: LIVE | HR=48.2 bpm (IBI=1124ms, n=3, CONF=0.43, COH=1.00) | SpO2=ON-DEMAND (R=0.465) | PI=0.02% | SQI=86 | ACC=6mg | IR=107811 R=97827 | [LOCKED][0m
+[0;32mI (244103) kx_dsp_task: LIVE | HR=48.2 bpm (IBI=944ms, n=4, CONF=0.13, COH=1.00) | SpO2=ON-DEMAND (R=0.633) | PI=0.01% | SQI=74 | ACC=9mg | IR=107799 R=97799 | [LOCKED][0m
+[0;32mI (246104) kx_dsp_task: LIVE | HR=48.2 bpm (IBI=1097ms, n=6, CONF=0.12, COH=0.91) | SpO2=ON-DEMAND (R=0.633) | PI=0.01% | SQI=74 | ACC=5mg | IR=107881 R=97848 | [LOCKED][0m
+[0;32mI (248104) kx_dsp_task: LIVE | HR=48.2 bpm (IBI=881ms, n=7, CONF=0.12, COH=0.81) | SpO2=ON-DEMAND (R=0.633) | PI=0.01% | SQI=74 | ACC=7mg | IR=107853 R=97815 | [LOCKED][0m
+[0;32mI (250105) kx_dsp_task: LIVE | HR=48.2 bpm (IBI=874ms, n=8, CONF=0.60, COH=0.97) | SpO2=ON-DEMAND (R=0.438) | PI=0.02% | SQI=92 | ACC=5mg | IR=107798 R=97831 | [LOCKED][0m
+[0;32mI (252107) kx_dsp_task: LIVE | HR=48.2 bpm (IBI=976ms, n=8, CONF=0.64, COH=0.96) | SpO2=ON-DEMAND (R=0.576) | PI=0.01% | SQI=92 | ACC=6mg | IR=107724 R=97808 | [LOCKED][0m
+[0;32mI (254107) kx_dsp_task: LIVE | HR=48.2 bpm (IBI=1248ms, n=8, CONF=0.29, COH=0.98) | SpO2=ON-DEMAND (R=0.628) | PI=0.02% | SQI=78 | ACC=7mg | IR=107758 R=97854 | [LOCKED][0m
+[0;32mI (256107) kx_dsp_task: LIVE | HR=48.2 bpm (IBI=1124ms, n=8, CONF=0.28, COH=0.98) | SpO2=ON-DEMAND (R=0.628) | PI=0.01% | SQI=74 | ACC=5mg | IR=107777 R=97984 | [LOCKED][0m
+[0;32mI (258108) kx_dsp_task: LIVE | HR=48.7 bpm (IBI=843ms, n=8, CONF=0.40, COH=0.88) | SpO2=ON-DEMAND (R=0.968) | PI=0.02% | SQI=86 | ACC=6mg | IR=107751 R=97937 | [LOCKED][0m
+[0;32mI (260108) kx_dsp_task: LIVE | HR=50.3 bpm (IBI=1038ms, n=8, CONF=0.50, COH=1.00) | SpO2=ON-DEMAND (R=0.673) | PI=0.01% | SQI=92 | ACC=7mg | IR=107814 R=97979 | [LOCKED][0m
+[0;32mI (262109) kx_dsp_task: LIVE | HR=53.1 bpm (IBI=973ms, n=8, CONF=0.44, COH=0.99) | SpO2=ON-DEMAND (R=0.612) | PI=0.01% | SQI=74 | ACC=5mg | IR=107818 R=97929 | [LOCKED][0m
+[0;32mI (264110) kx_dsp_task: LIVE | HR=55.3 bpm (IBI=818ms, n=8, CONF=0.34, COH=0.98) | SpO2=ON-DEMAND (R=0.565) | PI=0.01% | SQI=78 | ACC=7mg | IR=107871 R=97967 | [LOCKED][0m
+[0;32mI (266113) kx_dsp_task: LIVE | HR=57.5 bpm (IBI=1229ms, n=8, CONF=0.47, COH=1.00) | SpO2=ON-DEMAND (R=0.536) | PI=0.01% | SQI=74 | ACC=5mg | IR=107925 R=97995 | [LOCKED][0m
+[0;32mI (267611) kx_dsp_task: HR_LOG_1M | ts=1798089072 | HR=50.2 bpm (min=48.2, max=60.0, n=118, SQI=80, synced=1)[0m
+[0;32mI (267639) kx_storage: HR_LOG_1M buffered offline -> /littlefs/hr_logs.bin (HR=50.2 bpm, ts=1798089072)[0m
+[0;32mI (268111) kx_dsp_task: LIVE | HR=60.7 bpm (IBI=1330ms, n=8, CONF=0.38, COH=0.97) | SpO2=ON-DEMAND (R=0.644) | PI=0.01% | SQI=86 | ACC=6mg | IR=107992 R=98016 | [LOCKED][0m
+[0;32mI (270113) kx_dsp_task: LIVE | HR=62.7 bpm (IBI=714ms, n=8, CONF=0.27, COH=0.97) | SpO2=ON-DEMAND (R=0.558) | PI=0.01% | SQI=74 | ACC=6mg | IR=108032 R=98020 | [LOCKED][0m
+[0;32mI (272112) kx_dsp_task: LIVE | HR=64.5 bpm (IBI=718ms, n=8, CONF=0.34, COH=1.00) | SpO2=ON-DEMAND (R=0.558) | PI=0.02% | SQI=78 | ACC=6mg | IR=108120 R=98017 | [LOCKED][0m
+[0;32mI (274113) kx_dsp_task: LIVE | HR=66.7 bpm (IBI=1467ms, n=8, CONF=0.19, COH=1.00) | SpO2=ON-DEMAND (R=0.675) | PI=0.01% | SQI=62 | ACC=6mg | IR=108135 R=98013 | [LOCKED][0m
+[0;32mI (276114) kx_dsp_task: LIVE | HR=66.7 bpm (IBI=966ms, n=8, CONF=0.27, COH=0.89) | SpO2=ON-DEMAND (R=0.675) | PI=0.01% | SQI=74 | ACC=5mg | IR=108143 R=98041 | [LOCKED][0m
+[0;32mI (278114) kx_dsp_task: LIVE | HR=66.7 bpm (IBI=874ms, n=8, CONF=0.12, COH=0.72) | SpO2=ON-DEMAND (R=0.675) | PI=0.01% | SQI=74 | ACC=6mg | IR=108047 R=98052 | [LOCKED][0m
+[0;32mI (280115) kx_dsp_task: LIVE | HR=71.0 bpm (IBI=915ms, n=8, CONF=0.42, COH=0.98) | SpO2=ON-DEMAND (R=0.565) | PI=0.01% | SQI=74 | ACC=5mg | IR=108064 R=98108 | [LOCKED][0m
+[0;32mI (282115) kx_dsp_task: LIVE | HR=73.3 bpm (IBI=933ms, n=8, CONF=0.37, COH=0.99) | SpO2=ON-DEMAND (R=0.463) | PI=0.01% | SQI=86 | ACC=7mg | IR=108092 R=98105 | [LOCKED][0m
+[0;32mI (284116) kx_dsp_task: LIVE | HR=73.3 bpm (IBI=898ms, n=8, CONF=0.19, COH=1.00) | SpO2=ON-DEMAND (R=0.463) | PI=0.01% | SQI=74 | ACC=10mg | IR=108103 R=98125 | [LOCKED][0m
+[0;32mI (286117) kx_dsp_task: LIVE | HR=72.0 bpm (IBI=898ms, n=8, CONF=0.40, COH=0.96) | SpO2=ON-DEMAND (R=0.476) | PI=0.01% | SQI=74 | ACC=8mg | IR=108136 R=98106 | [LOCKED][0m
+[0;32mI (288119) kx_dsp_task: LIVE | HR=71.3 bpm (IBI=923ms, n=8, CONF=0.35, COH=1.00) | SpO2=ON-DEMAND (R=0.476) | PI=0.01% | SQI=78 | ACC=6mg | IR=108145 R=98105 | [LOCKED][0m
+[0;32mI (290120) kx_dsp_task: LIVE | HR=71.9 bpm (IBI=705ms, n=8, CONF=0.50, COH=0.99) | SpO2=ON-DEMAND (R=0.630) | PI=0.05% | SQI=92 | ACC=35mg | IR=107996 R=98269 | [LOCKED][0m
+[0;32mI (292120) kx_dsp_task: LIVE | HR=72.9 bpm (IBI=968ms, n=8, CONF=0.18, COH=0.98) | SpO2=ON-DEMAND (R=0.455) | PI=0.03% | SQI=74 | ACC=8mg | IR=108057 R=98300 | [LOCKED][0m
+[0;32mI (294121) kx_dsp_task: LIVE | HR=72.9 bpm (IBI=975ms, n=8, CONF=0.29, COH=0.99) | SpO2=ON-DEMAND (R=0.455) | PI=0.03% | SQI=78 | ACC=21mg | IR=107770 R=98241 | [LOCKED][0m
+[0;32mI (296122) kx_dsp_task: LIVE | HR=73.3 bpm (IBI=547ms, n=8, CONF=0.20, COH=1.00) | SpO2=ON-DEMAND (R=0.455) | PI=0.05% | SQI=82 | ACC=30mg | IR=107360 R=98366 | [LOCKED][0m
+[0;32mI (298127) kx_dsp_task: LIVE | HR=73.4 bpm (IBI=1241ms, n=8, CONF=0.40, COH=1.00) | SpO2=ON-DEMAND (R=0.455) | PI=0.18% | SQI=84 | ACC=56mg(M) | IR=107374 R=97760 | [LOCKED][0m
+[0;32mI (300128) kx_dsp_task: LIVE | HR=73.4 bpm (IBI=1045ms, n=8, CONF=0.09, COH=0.71) | SpO2=ON-DEMAND (R=0.664) | PI=0.08% | SQI=60 | ACC=86mg(M) | IR=107313 R=97896 | [LOCKED][0m
+[0;32mI (302128) kx_dsp_task: LIVE | HR=73.4 bpm (IBI=802ms, n=8, CONF=0.36, COH=0.99) | SpO2=ON-DEMAND (R=0.588) | PI=0.12% | SQI=94 | ACC=19mg(M) | IR=107071 R=98067 | [LOCKED][0m
+[0;32mI (304129) kx_dsp_task: LIVE | HR=73.4 bpm (IBI=1017ms, n=8, CONF=0.37, COH=0.96) | SpO2=ON-DEMAND (R=0.577) | PI=0.08% | SQI=94 | ACC=13mg(M) | IR=106918 R=97883 | [LOCKED][0m
+[0;32mI (306125) kx_dsp_task: LIVE | HR=72.0 bpm (IBI=763ms, n=8, CONF=0.41, COH=1.00) | SpO2=ON-DEMAND (R=0.711) | PI=0.02% | SQI=86 | ACC=13mg | IR=106968 R=97836 | [LOCKED][0m
+[0;32mI (308126) kx_dsp_task: LIVE | HR=67.7 bpm (IBI=989ms, n=8, CONF=0.32, COH=0.99) | SpO2=ON-DEMAND (R=0.777) | PI=0.02% | SQI=78 | ACC=9mg | IR=107016 R=97918 | [LOCKED][0m
+[0;32mI (310126) kx_dsp_task: LIVE | HR=67.7 bpm (IBI=1196ms, n=8, CONF=0.23, COH=1.00) | SpO2=ON-DEMAND (R=0.777) | PI=0.02% | SQI=74 | ACC=6mg | IR=106627 R=97821 | [LOCKED][0m
+[0;32mI (312127) kx_dsp_task: LIVE | HR=67.7 bpm (IBI=1202ms, n=8, CONF=0.49, COH=0.97) | SpO2=ON-DEMAND (R=0.576) | PI=0.01% | SQI=92 | ACC=8mg | IR=106486 R=97764 | [LOCKED][0m
+[0;32mI (314128) kx_dsp_task: LIVE | HR=67.7 bpm (IBI=1077ms, n=8, CONF=0.43, COH=1.00) | SpO2=ON-DEMAND (R=0.638) | PI=0.03% | SQI=86 | ACC=17mg | IR=106271 R=97873 | [LOCKED][0m
+[0;32mI (316128) kx_dsp_task: LIVE | HR=65.6 bpm (IBI=846ms, n=8, CONF=0.31, COH=0.99) | SpO2=ON-DEMAND (R=0.433) | PI=0.02% | SQI=78 | ACC=7mg | IR=106254 R=97911 | [LOCKED][0m
+[0;32mI (318129) kx_dsp_task: LIVE | HR=65.6 bpm (IBI=735ms, n=8, CONF=0.06, COH=0.77) | SpO2=ON-DEMAND (R=0.433) | PI=0.03% | SQI=74 | ACC=10mg | IR=106441 R=98181 | [LOCKED][0m
+[0;32mI (320130) kx_dsp_task: LIVE | HR=64.8 bpm (IBI=1113ms, n=8, CONF=0.17, COH=0.36) | SpO2=ON-DEMAND (R=0.433) | PI=0.16% | SQI=82 | ACC=7mg | IR=104010 R=99057 | [LOCKED][0m
+[0;32mI (322130) kx_dsp_task: LIVE | HR=64.8 bpm (IBI=1244ms, n=8, CONF=0.23, COH=0.00) | SpO2=ON-DEMAND (R=0.433) | PI=0.29% | SQI=82 | ACC=38mg | IR=107543 R=99697 | [LOCKED][0m
+[0;32mI (324135) kx_dsp_task: LIVE | HR=64.8 bpm (IBI=906ms, n=8, CONF=0.22, COH=0.72) | SpO2=ON-DEMAND (R=0.433) | PI=0.29% | SQI=82 | ACC=36mg | IR=108314 R=98748 | [LOCKED][0m
+[0;32mI (326137) kx_dsp_task: LIVE | HR=64.8 bpm (IBI=0ms, n=0, CONF=0.46, COH=0.95) | SpO2=ON-DEMAND (R=0.433) | PI=0.80% | SQI=64 | ACC=49mg | IR=99619 R=97226 | [LOCKED][0m
+[0;32mI (327636) kx_dsp_task: HR_LOG_1M | ts=1798089132 | HR=69.2 bpm (min=60.7, max=73.4, n=115, SQI=79, synced=1)[0m
+[0;32mI (327662) kx_storage: HR_LOG_1M buffered offline -> /littlefs/hr_logs.bin (HR=69.2 bpm, ts=1798089132)[0m
+[0;32mI (328136) kx_dsp_task: LIVE | HR=64.8 bpm (IBI=0ms, n=0, CONF=0.34, COH=0.94) | SpO2=ON-DEMAND (R=0.433) | PI=0.43% | SQI=76 | ACC=52mg(M) | IR=100911 R=98182 | [LOCKED][0m
+[0;32mI (330137) kx_dsp_task: LIVE | HR=64.1 bpm (IBI=0ms, n=0, CONF=0.45, COH=1.00) | SpO2=ON-DEMAND (R=0.433) | PI=0.18% | SQI=94 | ACC=43mg | IR=100252 R=97811 | [LOCKED][0m
+[0;32mI (332030) kx_ui_port: Touch DOWN x=193 y=170 gest=0x03 (mode=IRQ, irqs=51)[0m
+[0;32mI (332137) kx_dsp_task: LIVE | HR=64.1 bpm (IBI=726ms, n=2, CONF=0.55, COH=0.94) | SpO2=ON-DEMAND (R=0.468) | PI=0.06% | SQI=100 | ACC=21mg | IR=99611 R=97487 | [LOCKED][0m
+[0;32mI (334138) kx_dsp_task: LIVE | HR=64.1 bpm (IBI=878ms, n=3, CONF=0.32, COH=1.00) | SpO2=ON-DEMAND (R=0.258) | PI=0.03% | SQI=78 | ACC=28mg | IR=99443 R=97562 | [LOCKED][0m
+[0;32mI (336139) kx_dsp_task: LIVE | HR=63.7 bpm (IBI=878ms, n=3, CONF=0.30, COH=0.92) | SpO2=ON-DEMAND (R=0.258) | PI=0.03% | SQI=78 | ACC=16mg | IR=99643 R=97542 | [LOCKED][0m
+[0;32mI (338135) kx_dsp_task: LIVE | HR=63.7 bpm (IBI=1037ms, n=6, CONF=0.20, COH=0.78) | SpO2=ON-DEMAND (R=0.258) | PI=0.07% | SQI=82 | ACC=18mg | IR=99148 R=97758 | [LOCKED][0m
+[0;32mI (340136) kx_dsp_task: LIVE | HR=62.9 bpm (IBI=791ms, n=8, CONF=0.56, COH=0.99) | SpO2=ON-DEMAND (R=0.660) | PI=0.05% | SQI=92 | ACC=11mg | IR=99050 R=97636 | [LOCKED][0m
+[0;32mI (342141) kx_dsp_task: LIVE | HR=62.2 bpm (IBI=1516ms, n=8, CONF=0.21, COH=0.99) | SpO2=ON-DEMAND (R=0.705) | PI=0.04% | SQI=74 | ACC=31mg | IR=99079 R=97781 | [LOCKED][0m
+[0;32mI (344141) kx_dsp_task: LIVE | HR=62.2 bpm (IBI=1516ms, n=8, CONF=0.20, COH=0.56) | SpO2=ON-DEMAND (R=0.705) | PI=0.06% | SQI=82 | ACC=8mg | IR=99870 R=97833 | [LOCKED][0m
+[0;32mI (346142) kx_dsp_task: LIVE | HR=62.2 bpm (IBI=0ms, n=0, CONF=0.20, COH=0.59) | SpO2=ON-DEMAND (R=0.705) | PI=0.01% | SQI=74 | ACC=8mg | IR=99338 R=97626 | [LOCKED][0m
+[0;32mI (348143) kx_dsp_task: LIVE | HR=62.2 bpm (IBI=730ms, n=2, CONF=0.26, COH=0.98) | SpO2=ON-DEMAND (R=0.705) | PI=0.15% | SQI=60 | ACC=99mg | IR=99160 R=97493 | [LOCKED][0m
+[0;32mI (350149) kx_dsp_task: LIVE | HR=62.2 bpm (IBI=917ms, n=4, CONF=0.22, COH=0.37) | SpO2=ON-DEMAND (R=0.705) | PI=0.09% | SQI=82 | ACC=13mg | IR=99905 R=97895 | [LOCKED][0m
+[0;32mI (352148) kx_dsp_task: LIVE | HR=62.2 bpm (IBI=693ms, n=5, CONF=0.27, COH=1.00) | SpO2=ON-DEMAND (R=0.705) | PI=0.04% | SQI=74 | ACC=11mg | IR=99444 R=97611 | [LOCKED][0m
+[0;32mI (354144) kx_dsp_task: LIVE | HR=-- (IBI=1296ms, n=1, CONF=0.17, COH=0.70) | SpO2=ON-DEMAND (R=0.705) | PI=0.03% | SQI=52 | ACC=6mg | IR=99030 R=97470 | [ACQUIRING][0m
+[0;32mI (356146) kx_dsp_task: LIVE | HR=-- (IBI=1304ms, n=3, CONF=0.33, COH=0.84) | SpO2=ON-DEMAND (R=0.705) | PI=0.06% | SQI=86 | ACC=7mg | IR=99130 R=97572 | [ACQUIRING][0m
+[0;32mI (358145) kx_dsp_task: LIVE | HR=-- (IBI=698ms, n=5, CONF=0.22, COH=0.84) | SpO2=ON-DEMAND (R=0.705) | PI=0.03% | SQI=52 | ACC=23mg | IR=99038 R=97518 | [ACQUIRING][0m
+[0;32mI (360146) kx_dsp_task: LIVE | HR=70.8 bpm (IBI=509ms, n=8, CONF=0.24, COH=0.99) | SpO2=ON-DEMAND (R=0.464) | PI=0.05% | SQI=74 | ACC=11mg | IR=98837 R=97505 | [LOCKED][0m
+[0;32mI (362147) kx_dsp_task: LIVE | HR=70.8 bpm (IBI=658ms, n=8, CONF=0.14, COH=1.00) | SpO2=ON-DEMAND (R=0.464) | PI=0.02% | SQI=74 | ACC=11mg | IR=98925 R=97545 | [LOCKED][0m
+[0;32mI (364148) kx_dsp_task: LIVE | HR=70.8 bpm (IBI=1196ms, n=8, CONF=0.53, COH=1.00) | SpO2=ON-DEMAND (R=0.329) | PI=0.02% | SQI=92 | ACC=10mg | IR=99050 R=97491 | [LOCKED][0m
+[0;32mI (366149) kx_dsp_task: LIVE | HR=70.8 bpm (IBI=629ms, n=8, CONF=0.22, COH=0.96) | SpO2=ON-DEMAND (R=0.305) | PI=0.02% | SQI=74 | ACC=6mg | IR=98996 R=97411 | [LOCKED][0m
+[0;32mI (368153) kx_dsp_task: LIVE | HR=70.8 bpm (IBI=629ms, n=8, CONF=0.14, COH=0.37) | SpO2=ON-DEMAND (R=0.233) | PI=0.01% | SQI=74 | ACC=7mg | IR=98996 R=97327 | [LOCKED][0m
+[0;32mI (370150) kx_dsp_task: LIVE | HR=70.3 bpm (IBI=0ms, n=0, CONF=0.34, COH=0.98) | SpO2=ON-DEMAND (R=0.233) | PI=0.06% | SQI=86 | ACC=11mg | IR=99293 R=97318 | [LOCKED][0m
+[0;32mI (372150) kx_dsp_task: LIVE | HR=68.2 bpm (IBI=1449ms, n=2, CONF=0.58, COH=1.00) | SpO2=ON-DEMAND (R=0.203) | PI=0.02% | SQI=92 | ACC=6mg | IR=99143 R=97209 | [LOCKED][0m
+[0;32mI (374151) kx_dsp_task: LIVE | HR=67.5 bpm (IBI=662ms, n=5, CONF=0.51, COH=1.00) | SpO2=ON-DEMAND (R=0.261) | PI=0.01% | SQI=92 | ACC=6mg | IR=99123 R=97153 | [LOCKED][0m
+[0;32mI (376152) kx_dsp_task: LIVE | HR=65.4 bpm (IBI=636ms, n=7, CONF=0.36, COH=0.95) | SpO2=ON-DEMAND (R=0.327) | PI=0.01% | SQI=86 | ACC=5mg | IR=99198 R=97110 | [LOCKED][0m
+[0;32mI (378152) kx_dsp_task: LIVE | HR=66.9 bpm (IBI=792ms, n=8, CONF=0.46, COH=0.90) | SpO2=ON-DEMAND (R=0.339) | PI=0.02% | SQI=86 | ACC=6mg | IR=99103 R=96986 | [LOCKED][0m
+[0;32mI (380153) kx_dsp_task: LIVE | HR=68.0 bpm (IBI=633ms, n=8, CONF=0.54, COH=0.93) | SpO2=ON-DEMAND (R=0.415) | PI=0.01% | SQI=92 | ACC=7mg | IR=98999 R=96928 | [LOCKED][0m
+[0;32mI (382154) kx_dsp_task: LIVE | HR=68.3 bpm (IBI=633ms, n=8, CONF=0.36, COH=0.98) | SpO2=ON-DEMAND (R=0.518) | PI=0.01% | SQI=66 | ACC=7mg | IR=98913 R=96884 | [LOCKED][0m
+[0;32mI (384154) kx_dsp_task: LIVE | HR=68.3 bpm (IBI=601ms, n=8, CONF=0.36, COH=0.90) | SpO2=ON-DEMAND (R=0.415) | PI=0.01% | SQI=86 | ACC=9mg | IR=98901 R=96874 | [LOCKED][0m
+[0;32mI (386156) kx_dsp_task: LIVE | HR=68.3 bpm (IBI=868ms, n=8, CONF=0.43, COH=1.00) | SpO2=ON-DEMAND (R=0.322) | PI=0.02% | SQI=86 | ACC=8mg | IR=98912 R=96855 | [LOCKED][0m
+[0;32mI (387570) kx_dsp_task: HR_LOG_1M | ts=1798089192 | HR=66.0 bpm (min=51.6, max=70.8, n=107, SQI=82, synced=1)[0m
+[0;32mI (387596) kx_storage: HR_LOG_1M buffered offline -> /littlefs/hr_logs.bin (HR=66.0 bpm, ts=1798089192)[0m
+[0;32mI (388156) kx_dsp_task: LIVE | HR=68.6 bpm (IBI=1230ms, n=8, CONF=0.30, COH=0.80) | SpO2=ON-DEMAND (R=0.369) | PI=0.09% | SQI=86 | ACC=18mg | IR=99091 R=96733 | [LOCKED][0m

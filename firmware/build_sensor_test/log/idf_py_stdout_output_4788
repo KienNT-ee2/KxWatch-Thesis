@@ -1,0 +1,40 @@
+[1/32] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Asus ROG\Desktop\DATN_KienNT\Code\KxWatch-Thesis\firmware\build_sensor_test\bootloader\esp-idf\esptool_py" && C:\ESP_IDF\Env\python_env\idf5.4_py3.11_env\Scripts\python.exe C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 "C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_sensor_test/bootloader/bootloader.bin""
+Bootloader binary size 0x56c0 bytes. 0x2940 bytes (32%) free.
+[2/32] No install step for 'bootloader'
+[3/32] Completed 'bootloader'
+[4/32] Building C object esp-idf/kx_sleep_algo/CMakeFiles/__idf_kx_sleep_algo.dir/kx_sleep_algo.c.obj
+[5/32] Building C object esp-idf/kx_dsp/CMakeFiles/__idf_kx_dsp.dir/kx_dsp.c.obj
+[6/32] Linking C static library esp-idf\kx_sleep_algo\libkx_sleep_algo.a
+[7/32] Linking C static library esp-idf\kx_dsp\libkx_dsp.a
+[8/32] Building C object esp-idf/kx_sys_fsm/CMakeFiles/__idf_kx_sys_fsm.dir/src/kx_time.c.obj
+[9/32] Building C object esp-idf/kx_drivers/CMakeFiles/__idf_kx_drivers.dir/src/kx_buzzer_hotkey.c.obj
+[10/32] Building C object esp-idf/kx_drivers/CMakeFiles/__idf_kx_drivers.dir/src/kx_max30102.c.obj
+[11/32] Building C object esp-idf/kx_drivers/CMakeFiles/__idf_kx_drivers.dir/src/kx_lis2dw12.c.obj
+[12/32] Building C object esp-idf/kx_board/CMakeFiles/__idf_kx_board.dir/kx_board.c.obj
+[13/32] Building C object esp-idf/kx_drivers/CMakeFiles/__idf_kx_drivers.dir/src/kx_st7789.c.obj
+[14/32] Building C object esp-idf/kx_pipeline/CMakeFiles/__idf_kx_pipeline.dir/src/kx_dsp_epoch_task.c.obj
+[15/32] Building C object esp-idf/kx_ui/CMakeFiles/__idf_kx_ui.dir/src/kx_ui.c.obj
+[16/32] Building C object esp-idf/kx_pipeline/CMakeFiles/__idf_kx_pipeline.dir/src/kx_sensor_acq_task.c.obj
+[17/32] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj
+[18/32] Linking C static library esp-idf\kx_board\libkx_board.a
+[19/32] Building C object esp-idf/kx_sys_fsm/CMakeFiles/__idf_kx_sys_fsm.dir/src/kx_sys_fsm.c.obj
+[20/32] Linking C static library esp-idf\kx_drivers\libkx_drivers.a
+[21/32] Linking C static library esp-idf\kx_sys_fsm\libkx_sys_fsm.a
+[22/32] Linking C static library esp-idf\kx_pipeline\libkx_pipeline.a
+[23/32] Linking C static library esp-idf\kx_ui\libkx_ui.a
+[24/32] Building C object esp-idf/kx_bringup/CMakeFiles/__idf_kx_bringup.dir/src/kx_bringup.c.obj
+[25/32] Linking C static library esp-idf\kx_bringup\libkx_bringup.a
+[26/32] Building C object esp-idf/kx_storage_sync/CMakeFiles/__idf_kx_storage_sync.dir/src/kx_storage_sync.c.obj
+[27/32] Linking C static library esp-idf\kx_storage_sync\libkx_storage_sync.a
+[28/32] Linking C static library esp-idf\main\libmain.a
+[29/32] Generating ld/sections.ld
+[30/32] Linking CXX executable kxwatch_firmware.elf
+[31/32] Generating binary image from built executable
+esptool.py v4.10.0
+Creating esp32s3 image...
+Merged 3 ELF sections
+Successfully created esp32s3 image.
+Generated C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_sensor_test/kxwatch_firmware.bin
+[32/32] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Asus ROG\Desktop\DATN_KienNT\Code\KxWatch-Thesis\firmware\build_sensor_test\esp-idf\esptool_py" && C:\ESP_IDF\Env\python_env\idf5.4_py3.11_env\Scripts\python.exe C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/partition_table/check_sizes.py --offset 0x8000 partition --type app "C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_sensor_test/partition_table/partition-table.bin" "C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_sensor_test/kxwatch_firmware.bin""
+kxwatch_firmware.bin binary size 0x54980 bytes. Smallest app partition is 0x400000 bytes. 0x3ab680 bytes (92%) free.

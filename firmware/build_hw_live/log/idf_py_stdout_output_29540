@@ -1,0 +1,269 @@
+[0;32mI (258) esp_image: segment 3: paddr=001845c4 vaddr=3fca2730 sizeESP-ROM:esp32s3-20210327[0m
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200c3f8
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+[0;32mI (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 22 2026 00:09:13[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (27) boot: chip revision: v0.2[0m
+[0;32mI (27) boot: efuse block revision: v1.4[0m
+[0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (27) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (28) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (28) boot: Enabling RNG early entropy source...[0m
+[0;32mI (28) boot: Partition Table:[0m
+[0;32mI (28) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (29) boot:  2 factory          factory app      00 00 00010000 00400000[0m
+[0;32mI (30) boot:  3 littlefs         Unknown data     01 82 00410000 00800000[0m
+[0;32mI (30) boot: End of partition table[0m
+[0;32mI (30) esp_image: segment 0: paddr=00010020 vaddr=3c120020 size=5d8c0h (383168) map[0m
+[0;32mI (88) esp_image: segment 1: paddr=0006d8e8 vaddr=3fca0000 size=02730h ( 10032) load[0m
+[0;32mI (90) esp_image: segment 2: paddr=00070020 vaddr=42000020 size=11459ch (1131932) map[0m
+[0;32mI (258) esp_image: segment 3: paddr=001845c4 vaddr=3fca2730 size=02d60h ( 11616) load[0m
+[0;32mI (261) esp_image: segment 4: paddr=0018732c vaddr=40374000 size=1bf64h (114532) load[0m
+[0;32mI (283) esp_image: segment 5: paddr=001a3298 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (283) esp_image: segment 6: paddr=001a32c8 vaddr=600fe000 size=0006ch (   108) load[0m
+[0;32mI (294) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (294) boot: Disabling RNG early entropy source...[0m
+[0;32mI (295) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (295) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (296) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (296) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (296) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (296) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (296) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (297) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (297) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (297) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (297) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (298) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (298) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (299) esp_psram: Speed: 80MHz[0m
+[0;32mI (299) cpu_start: Multicore app[0m
+[0;32mI (725) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (771) cpu_start: Pro cpu start user code[0m
+[0;32mI (771) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (772) app_init: Application information:[0m
+[0;32mI (772) app_init: Project name:     kxwatch_firmware[0m
+[0;32mI (772) app_init: App version:      877f0cc-dirty[0m
+[0;32mI (772) app_init: Compile time:     Dec 22 2026 00:10:31[0m
+[0;32mI (772) app_init: ELF file SHA256:  358576010...[0m
+[0;32mI (772) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (773) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (773) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (773) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (773) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (773) heap_init: At 3FCAC270 len 0003D4A0 (245 KiB): RAM[0m
+[0;32mI (773) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (774) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (774) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM[0m
+[0;32mI (774) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (775) spi_flash: detected chip: gd[0m
+[0;32mI (775) spi_flash: flash io: qio[0m
+[0;32mI (776) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (776) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (777) main_task: Started on CPU0[0m
+[0;32mI (778) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (779) main_task: Calling app_main()[0m
+[0;32mI (1779) kx_main: ============================================================[0m
+[0;32mI (1779) kx_main:    KxWatch Dual-Plane Firmware v1.0 (ESP32-S3-WROOM-1-N16R8)[0m
+[0;32mI (1779) kx_main:    Wakeup Cause : COLD_BOOT / RESET[0m
+[0;32mI (1779) kx_main:    Bring-up Mode: OFF | Mock Mode: OFF | Light Sleep: OFF[0m
+[0;32mI (1779) kx_main: ============================================================[0m
+[0;32mI (1780) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1780) gpio: GPIO[38]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1780) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1781) gpio: GPIO[48]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1781) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;33mW (1842) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs[0m
+[0;32mI (1843) kx_board: Hardware buses initialized (I2C0=GPIO4/5, I2C1=GPIO17/18, SPI2=GPIO11/12)[0m
+[0;32mI (1843) kx_board: ============================================================[0m
+[0;32mI (1843) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (1844) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (1844) kx_board:  Internal SRAM Free: 279 KB | Octal PSRAM: 8.00 / 8.00 MB[0m
+[0;32mI (1845) kx_board: ============================================================[0m
+[0;32mI (1845) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: DISABLED[0m
+[0;32mI (1886) kx_time: RTC slow-clock RC recalibrated (#1, cal=7351206)[0m
+[0;32mI (1886) kx_time: kx_time ready | wall=44 | synced=NO (offline fallback)[0m
+[0;32mI (1887) gpio: GPIO[39]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1887) kx_buz_key: Hotkey initialized on GPIO39 (PCB BTN_HOTKEY)[0m
+[0;32mI (1901) kx_portal: Net config ready | SSID='KxWatch_Lab' | Backend='http://192.168.1.100:8000/api/v1/sessions/binary' | MQTT='mqtt://192.168.1.100:1883'[0m
+[0;32mI (1924) kx_storage: LittleFS mounted at /littlefs | Used: 8 KB / 8192 KB[0m
+[0;32mI (2850) kx_storage: Boot Crash Recovery: all .kxb files clean[0m
+[0;32mI (2851) kx_sys_fsm: sys_fsm_task running on Core 0 (Prio 6)[0m
+[0;32mI (2851) kx_storage: storage_sync_task running on Core 0 (Prio 4) | Buffer=8 epochs (256B) | WiFiSync=REAL_HTTP_MQTT[0m
+[0;32mI (2851) kx_ui: ui_task running on Core 1 (Prio 3) | Single-Owner SPI2 + I2C1 (LVGL v9)[0m
+[0;32mI (2851) kx_acq: sensor_acq_task running on Core 0 (Prio 7) | Mode=I2C_NUM_0_HW[0m
+[0;32mI (2852) kx_dsp_task: dsp_epoch_task running on Core 0 (Prio 5) | Epoch=30s | A3_ML=ON[0m
+[0;32mI (2852) kx_lis2dw12: Detected LIS2DW12 at 7-bit 0x19 (8-bit W=0x32/R=0x33) @ 400000 Hz | WHO_AM_I=0x44[0m
+[0;32mI (2852) gpio: GPIO[9]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (2852) kx_main: All 5 Dual-Plane FreeRTOS tasks launched cleanly.[0m
+[0;32mI (2853) kx_max30102: Detected MAX30102 at 7-bit 0x57 @ 400000 Hz | PART_ID=0x15[0m
+[0;32mI (2853) gpio: GPIO[14]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (2854) main_task: Returned from app_main()[0m
+[0;32mI (2864) kx_tmp117: Detected TMP117 at 7-bit 0x48 @ 400000 Hz | DEV_ID=0x0117 (Rev 0)[0m
+[0;32mI (2865) kx_acq: I2C0 sensors init: LIS2DW12=OK | MAX30102=OK | TMP117=OK[0m
+[1;31mE (2869) gpio: gpio_install_isr_service(504): GPIO isr service already installed[0m
+[0;32mI (2869) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (2869) gpio: GPIO[15]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (2870) gpio: GPIO[7]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 1| Intr:1 [0m
+[0;32mI (3306) kx_st7789: ST7789V2 initialized (240x280, y_off=20 @ 20 MHz)[0m
+[0;32mI (3422) kx_cst816t: CST816T ChipID = 0xB5[0m
+[0;32mI (3422) gpio: GPIO[8]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[1;31mE (3422) gpio: gpio_install_isr_service(504): GPIO isr service already installed[0m
+[0;32mI (3426) kx_ui_port: LVGL v9.6.1 port initialized (240x280, partial buf 18 KB x 2)[0m
+
+--- KxWatch Interactive Console (HW_LIVE_MODE) ---
+  s : Toggle SLEEP_MONITORING (TIB_START / TIB_END -> SYNC_BATCH)
+  y : Force SYNC_BATCH now (upload pending .kxb + MQTT status/cmd)
+  p : Peek 5s (when in SLEEP_MONITORING)
+  a : Trigger ALERT_SOS (24B binary packet over MQTT QoS 1)
+  l : List & verify saved .kxb files on LittleFS
+  w : Toggle Wi-Fi Setup Portal (SoftAP KxWatch-Setup @ 192.168.4.1)
+  t : Print FSM state, Battery, RTC Time, Sensors, Thresholds
+  u : Sync wall-clock to sample UTC (1795820400) [offline test]
+  h : Show this help menu
+---------------------------------------------
+[0;33mW (4370) kx_acq: PPG_INT (GPIO6) silent >1.5s -> draining MAX30102 FIFO via 500ms timer fallback[0m
+[0;32mI (4875) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.01% | SQI=40 | IR=210955 | [ACQUIRING][0m
+[0;32mI (6880) kx_dsp_task: LIVE | HR=-- (IBI=640ms, n=3, CONF=0.19, COH=1.00) | SpO2=-- | PI=0.01% | SQI=40 | IR=210929 | [ACQUIRING][0m
+[0;32mI (8883) kx_dsp_task: LIVE | HR=93.8 bpm (IBI=640ms, n=6, CONF=0.38, COH=0.92) | SpO2=85.3% | PI=0.01% | SQI=64 | IR=210912 | [LOCKED][0m
+[0;32mI (10885) kx_dsp_task: LIVE | HR=93.8 bpm (IBI=620ms, n=8, CONF=0.34, COH=0.99) | SpO2=85.4% | PI=0.01% | SQI=64 | IR=210925 | [LOCKED][0m
+[0;32mI (12886) kx_dsp_task: LIVE | HR=103.1 bpm (IBI=620ms, n=8, CONF=0.35, COH=0.99) | SpO2=85.5% | PI=0.01% | SQI=64 | IR=210913 | [LOCKED][0m
+[0;32mI (14887) kx_dsp_task: LIVE | HR=103.1 bpm (IBI=620ms, n=8, CONF=0.28, COH=1.00) | SpO2=85.5% | PI=0.01% | SQI=64 | IR=210911 | [LOCKED][0m
+[0;32mI (16888) kx_dsp_task: LIVE | HR=93.8 bpm (IBI=620ms, n=8, CONF=0.24, COH=0.96) | SpO2=85.2% | PI=0.01% | SQI=64 | IR=210899 | [LOCKED][0m
+[0;32mI (18890) kx_dsp_task: LIVE | HR=95.2 bpm (IBI=740ms, n=8, CONF=0.33, COH=1.00) | SpO2=86.1% | PI=0.01% | SQI=64 | IR=210884 | [LOCKED][0m
+[0;32mI (20891) kx_dsp_task: LIVE | HR=88.2 bpm (IBI=780ms, n=8, CONF=0.26, COH=1.00) | SpO2=85.6% | PI=0.05% | SQI=76 | IR=210640 | [LOCKED][0m
+[0;32mI (22890) kx_dsp_task: LIVE | HR=84.5 bpm (IBI=700ms, n=8, CONF=0.33, COH=1.00) | SpO2=85.9% | PI=0.08% | SQI=84 | IR=210382 | [LOCKED][0m
+[0;32mI (24890) kx_dsp_task: LIVE | HR=-- (IBI=1060ms, n=8, CONF=0.33, COH=1.00) | SpO2=-- | PI=0.05% | SQI=52 | IR=210939 | [ACQUIRING][0m
+[0;32mI (26891) kx_dsp_task: LIVE | HR=49.0 bpm (IBI=1020ms, n=8, CONF=0.49, COH=1.00) | SpO2=84.9% | PI=0.05% | SQI=84 | IR=210806 | [LOCKED][0m
+[0;32mI (28892) kx_dsp_task: LIVE | HR=49.0 bpm (IBI=0ms, n=0, CONF=0.34, COH=1.00) | SpO2=87.6% | PI=0.07% | SQI=72 | IR=211622 | [LOCKED][0m
+[0;32mI (30893) kx_dsp_task: LIVE | HR=-- (IBI=1600ms, n=1, CONF=0.24, COH=1.00) | SpO2=-- | PI=0.03% | SQI=52 | IR=212020 | [ACQUIRING][0m
+[0;32mI (32893) kx_dsp_task: LIVE | HR=-- (IBI=860ms, n=3, CONF=0.31, COH=1.00) | SpO2=-- | PI=0.04% | SQI=52 | IR=211707 | [ACQUIRING][0m
+[0;33mW (32895) kx_dsp_task: CRITICAL SpO2 detected (85.4% < 88.0%) -> triggering ALERT_SOS[0m
+[0;32mI (32895) kx_sys_fsm: FSM Transition: ACTIVE_UI -> ALERT_SOS[0m
+[0;33mW (33506) kx_storage: ALERT_SOS (24B, CRC=OK) | topic=kxwatch/9FCD853C/alert | type=4 | sev=2 | HR=87.0 | SpO2=85.4% | T=22.38C | Bat=81%[0m
+[0;32mI (33509) pp: pp rom version: e7ae62f[0m
+[0;32mI (33510) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (33511) wifi:wifi driver task: 3fcd6748, prio:23, stack:6656, core=0[0m
+[0;32mI (33519) wifi:wifi firmware version: e8ce6e2[0m
+[0;32mI (33520) wifi:wifi certification version: v7.0[0m
+[0;32mI (33520) wifi:config NVS flash: enabled[0m
+[0;32mI (33520) wifi:config nano formatting: disabled[0m
+[0;32mI (33521) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (33521) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (33521) wifi:Init management short buffer num: 32[0m
+[0;32mI (33522) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (33522) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (33522) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (33523) wifi:Init static rx buffer num: 10[0m
+[0;32mI (33523) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (33524) wifi_init: rx ba win: 6[0m
+[0;32mI (33525) wifi_init: accept mbox: 6[0m
+[0;32mI (33525) wifi_init: tcpip mbox: 32[0m
+[0;32mI (33525) wifi_init: udp mbox: 6[0m
+[0;32mI (33525) wifi_init: tcp mbox: 6[0m
+[0;32mI (33525) wifi_init: tcp tx win: 5760[0m
+[0;32mI (33525) wifi_init: tcp rx win: 5760[0m
+[0;32mI (33526) wifi_init: tcp mss: 1440[0m
+[0;32mI (33526) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (33526) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (33526) kx_storage: Wi-Fi connecting to 'KxWatch_Lab'...[0m
+[0;32mI (33527) phy_init: phy_version 701,f4f1da3a,Mar  3 2025,15:50:10[0m
+[0;32mI (33565) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (33577) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (33578) wifi:enable tsf[0m
+[0;32mI (33806) kx_sys_fsm: FSM Transition: ALERT_SOS -> ACTIVE_UI[0m
+[0;32mI (34885) kx_dsp_task: LIVE | HR=-- (IBI=860ms, n=3, CONF=0.31, COH=1.00) | SpO2=-- | PI=0.04% | SQI=32 | IR=211707 | [ACQUIRING][0m
+[0;32mI (35989) wifi:flush txq[0m
+[0;32mI (35989) wifi:stop sw txq[0m
+[0;32mI (35989) wifi:lmac stop hw txq[0m
+[1;31mE (35990) kx_storage: ALERT_SOS Wi-Fi connect failed — alert could not be pushed over MQTT[0m
+[0;32mI (36893) kx_dsp_task: LIVE | HR=-- (IBI=860ms, n=3, CONF=0.30, COH=0.99) | SpO2=-- | PI=0.11% | SQI=40 | IR=214315 | [ACQUIRING][0m
+[0;32mI (38896) kx_dsp_task: LIVE | HR=57.7 bpm (IBI=1040ms, n=5, CONF=0.40, COH=0.97) | SpO2=93.9% | PI=0.10% | SQI=64 | IR=216100 | [LOCKED][0m
+[0;32mI (39450) kx_ui_scr: UI SOS overlay dismissed[0m
+[0;32mI (40896) kx_dsp_task: LIVE | HR=54.0 bpm (IBI=1500ms, n=7, CONF=0.51, COH=1.00) | SpO2=97.9% | PI=0.04% | SQI=64 | IR=216661 | [LOCKED][0m
+[0;32mI (41883) kx_ui_scr: UI Hold 1s confirmed -> 3s Sleep Countdown[0m
+[0;32mI (42898) kx_dsp_task: LIVE | HR=49.2 bpm (IBI=820ms, n=8, CONF=0.57, COH=0.97) | SpO2=98.7% | PI=0.09% | SQI=72 | IR=214401 | [LOCKED][0m
+[0;32mI (44898) kx_dsp_task: LIVE | HR=48.6 bpm (IBI=1440ms, n=8, CONF=0.31, COH=0.89) | SpO2=90.9% | PI=0.10% | SQI=60 | IR=210761 | [LOCKED][0m
+[0;32mI (44906) kx_ui_scr: 3s Sleep Countdown finished -> TIB_START (KX_TRIG_TOUCHSCREEN)[0m
+[0;33mW (45007) kx_sys_fsm: Wall-clock unsynced (87 < 1700000000) -> flagging KX_HDR_FLAG_TIME_UNSYNCED[0m
+[0;32mI (45017) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SLEEP_MONITORING[0m
+[0;32mI (45018) kx_sys_fsm: SLEEP_MONITORING active | session_id=87 | bat=82% | light_sleep=DISABLED (debug mode)[0m
+[0;32mI (45028) kx_storage: Opened /littlefs/sess_87.kxb (32B header, flags=0x01)[0m
+[0;33mW (51385) kx_acq: PPG_INT (GPIO6) silent >1.5s -> draining MAX30102 FIFO via 500ms timer fallback[0m
+[0;33mW (57373) kx_acq: PPG_INT (GPIO6) silent >1.5s -> draining MAX30102 FIFO via 500ms timer fallback[0m
+[0;33mW (67839) kx_acq: PPG_INT (GPIO6) silent >1.5s -> draining MAX30102 FIFO via 500ms timer fallback[0m
+[0;33mW (75355) kx_dsp_task: CRITICAL SpO2 detected (76.0% < 88.0%) -> triggering ALERT_SOS[0m
+[0;32mI (75356) kx_sys_fsm: FSM Transition: SLEEP_MONITORING -> ALERT_SOS[0m
+[0;32mI (75357) kx_dsp_task: EPOCH #000 | ts=87 | HR=71.7 (std=19.5, ibi=19, RMSSD=190.4) | SpO2=76.0% | T=22.49C | ENMO=5mg MAD=12mg Z=82.5d | SQI=80 | flags=0xFB | P(Sleep)=99/255 [WAKE][0m
+[0;33mW (75967) kx_storage: ALERT_SOS (24B, CRC=OK) | topic=kxwatch/9FCD853C/alert | type=4 | sev=2 | HR=71.7 | SpO2=76.0% | T=22.49C | Bat=83%[0m
+[0;32mI (75968) kx_storage: Wi-Fi connecting to 'KxWatch_Lab'...[0m
+[0;32mI (75971) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (75972) wifi:enable tsf[0m
+[0;32mI (76267) kx_sys_fsm: FSM Transition: ALERT_SOS -> SLEEP_MONITORING[0m
+[0;32mI (78384) wifi:flush txq[0m
+[0;32mI (78384) wifi:stop sw txq[0m
+[0;32mI (78384) wifi:lmac stop hw txq[0m
+[1;31mE (78385) kx_storage: ALERT_SOS Wi-Fi connect failed — alert could not be pushed over MQTT[0m
+[0;33mW (105307) kx_dsp_task: CRITICAL SpO2 detected (77.3% < 88.0%) -> triggering ALERT_SOS[0m
+[0;32mI (105308) kx_sys_fsm: FSM Transition: SLEEP_MONITORING -> ALERT_SOS[0m
+[0;32mI (105309) kx_dsp_task: EPOCH #001 | ts=117 | HR=85.0 (std=30.2, ibi=17, RMSSD=195.0) | SpO2=77.3% | T=22.59C | ENMO=11mg MAD=28mg Z=77.1d | SQI=80 | flags=0xFB | P(Sleep)=0/255 [WAKE][0m
+[0;33mW (105919) kx_storage: ALERT_SOS (24B, CRC=OK) | topic=kxwatch/9FCD853C/alert | type=4 | sev=2 | HR=85.0 | SpO2=77.3% | T=22.59C | Bat=83%[0m
+[0;32mI (105920) kx_storage: Wi-Fi connecting to 'KxWatch_Lab'...[0m
+[0;32mI (105923) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (105923) wifi:enable tsf[0m
+[0;32mI (106219) kx_sys_fsm: FSM Transition: ALERT_SOS -> SLEEP_MONITORING[0m
+[0;32mI (108336) wifi:flush txq[0m
+[0;32mI (108336) wifi:stop sw txq[0m
+[0;32mI (108336) wifi:lmac stop hw txq[0m
+[1;31mE (108336) kx_storage: ALERT_SOS Wi-Fi connect failed — alert could not be pushed over MQTT[0m
+[0;33mW (135392) kx_dsp_task: CRITICAL SpO2 detected (85.6% < 88.0%) -> triggering ALERT_SOS[0m
+[0;32mI (135393) kx_sys_fsm: FSM Transition: SLEEP_MONITORING -> ALERT_SOS[0m
+[0;32mI (135393) kx_dsp_task: EPOCH #002 | ts=147 | HR=70.8 (std=27.7, ibi=19, RMSSD=NaN) | SpO2=85.6% | T=22.84C | ENMO=1mg MAD=8mg Z=52.2d | SQI=80 | flags=0xFB | P(Sleep)=110/255 [WAKE][0m
+[0;33mW (136003) kx_storage: ALERT_SOS (24B, CRC=OK) | topic=kxwatch/9FCD853C/alert | type=4 | sev=2 | HR=70.8 | SpO2=85.6% | T=22.84C | Bat=84%[0m
+[0;32mI (136004) kx_storage: Wi-Fi connecting to 'KxWatch_Lab'...[0m
+[0;32mI (136007) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (136008) wifi:enable tsf[0m
+[0;32mI (136303) kx_sys_fsm: FSM Transition: ALERT_SOS -> SLEEP_MONITORING[0m
+[0;32mI (138420) wifi:flush txq[0m
+[0;32mI (138420) wifi:stop sw txq[0m
+[0;32mI (138420) wifi:lmac stop hw txq[0m
+[1;31mE (138420) kx_storage: ALERT_SOS Wi-Fi connect failed — alert could not be pushed over MQTT[0m
+[0;33mW (165404) kx_dsp_task: CRITICAL SpO2 detected (83.3% < 88.0%) -> triggering ALERT_SOS[0m
+[0;32mI (165404) kx_sys_fsm: FSM Transition: SLEEP_MONITORING -> ALERT_SOS[0m
+[0;32mI (165405) kx_dsp_task: EPOCH #003 | ts=177 | HR=62.7 (std=9.4, ibi=7, RMSSD=NaN) | SpO2=83.3% | T=23.27C | ENMO=4mg MAD=19mg Z=58.2d | SQI=65 | flags=0xFB | P(Sleep)=14/255 [WAKE][0m
+[0;33mW (166014) kx_storage: ALERT_SOS (24B, CRC=OK) | topic=kxwatch/9FCD853C/alert | type=4 | sev=2 | HR=62.7 | SpO2=83.3% | T=23.27C | Bat=84%[0m
+[0;32mI (166015) kx_storage: Wi-Fi connecting to 'KxWatch_Lab'...[0m
+[0;32mI (166018) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (166018) wifi:enable tsf[0m
+[0;32mI (166314) kx_sys_fsm: FSM Transition: ALERT_SOS -> SLEEP_MONITORING[0m
+[0;32mI (168431) wifi:flush txq[0m
+[0;32mI (168431) wifi:stop sw txq[0m
+[0;32mI (168431) wifi:lmac stop hw txq[0m
+[1;31mE (168432) kx_storage: ALERT_SOS Wi-Fi connect failed — alert could not be pushed over MQTT[0m
+[0;32mI (195265) kx_dsp_task: EPOCH #004 | ts=207 | HR=NaN (std=0.0, ibi=1, RMSSD=NaN) | SpO2=NaN | T=23.47C | ENMO=3mg MAD=10mg Z=80.9d | SQI=40 | flags=0xCB | P(Sleep)=128/255 [SLEEP][0m
+[0;32mI (225451) kx_dsp_task: EPOCH #005 | ts=237 | HR=69.7 (std=27.8, ibi=7, RMSSD=NaN) | SpO2=NaN | T=23.56C | ENMO=1mg MAD=4mg Z=85.0d | SQI=85 | flags=0xD9 | P(Sleep)=212/255 [SLEEP][0m
+[0;32mI (255463) kx_dsp_task: EPOCH #006 | ts=267 | HR=NaN (std=0.0, ibi=0, RMSSD=NaN) | SpO2=NaN | T=23.59C | ENMO=0mg MAD=3mg Z=85.0d | SQI=40 | flags=0xC9 | P(Sleep)=221/255 [SLEEP][0m
+[0;32mI (285202) kx_dsp_task: EPOCH #007 | ts=297 | HR=NaN (std=0.0, ibi=1, RMSSD=NaN) | SpO2=NaN | T=23.59C | ENMO=0mg MAD=3mg Z=84.9d | SQI=60 | flags=0xC9 | P(Sleep)=219/255 [SLEEP][0m
+[0;32mI (285209) kx_storage: Flushed 8 epochs (256 B) -> /littlefs/sess_87.kxb (total=8 epochs)[0m
+[0;32mI (315495) kx_dsp_task: EPOCH #008 | ts=327 | HR=NaN (std=0.0, ibi=0, RMSSD=NaN) | SpO2=NaN | T=23.59C | ENMO=0mg MAD=2mg Z=84.8d | SQI=40 | flags=0xC9 | P(Sleep)=227/255 [SLEEP][0m
+[0;32mI (345490) kx_dsp_task: EPOCH #009 | ts=357 | HR=NaN (std=0.0, ibi=0, RMSSD=NaN) | SpO2=NaN | T=23.59C | ENMO=0mg MAD=2mg Z=84.8d | SQI=40 | flags=0xC9 | P(Sleep)=228/255 [SLEEP][0m
+[0;32mI (375025) kx_dsp_task: EPOCH #010 | ts=387 | HR=56.6 (std=0.0, ibi=0, RMSSD=NaN) | SpO2=NaN | T=23.57C | ENMO=0mg MAD=2mg Z=84.8d | SQI=70 | flags=0xD9 | P(Sleep)=248/255 [SLEEP][0m
+[0;32mI (405043) kx_dsp_task: EPOCH #011 | ts=417 | HR=NaN (std=0.0, ibi=0, RMSSD=NaN) | SpO2=NaN | T=23.55C | ENMO=0mg MAD=2mg Z=84.8d | SQI=40 | flags=0xC9 | P(Sleep)=235/255 [SLEEP][0m
+[0;32mI (435061) kx_dsp_task: EPOCH #012 | ts=447 | HR=NaN (std=0.0, ibi=0, RMSSD=NaN) | SpO2=NaN | T=23.53C | ENMO=0mg MAD=2mg Z=84.8d | SQI=40 | flags=0xC9 | P(Sleep)=232/255 [SLEEP][0m
+[0;32mI (465073) kx_dsp_task: EPOCH #013 | ts=477 | HR=NaN (std=0.0, ibi=0, RMSSD=NaN) | SpO2=NaN | T=23.52C | ENMO=0mg MAD=2mg Z=84.8d | SQI=40 | flags=0xC9 | P(Sleep)=239/255 [SLEEP][0m
+[0;32mI (495093) kx_dsp_task: EPOCH #014 | ts=507 | HR=NaN (std=0.0, ibi=0, RMSSD=NaN) | SpO2=NaN | T=23.49C | ENMO=0mg MAD=2mg Z=84.8d | SQI=40 | flags=0xC9 | P(Sleep)=241/255 [SLEEP][0m
+[0;32mI (525111) kx_dsp_task: EPOCH #015 | ts=537 | HR=NaN (std=0.0, ibi=0, RMSSD=NaN) | SpO2=NaN | T=23.47C | ENMO=0mg MAD=2mg Z=84.8d | SQI=40 | flags=0xC9 | P(Sleep)=241/255 [SLEEP][0m
+[0;32mI (525155) kx_storage: Flushed 8 epochs (256 B) -> /littlefs/sess_87.kxb (total=16 epochs)[0m
+[0;32mI (555022) kx_dsp_task: EPOCH #016 | ts=567 | HR=NaN (std=0.0, ibi=2, RMSSD=NaN) | SpO2=NaN | T=23.45C | ENMO=0mg MAD=3mg Z=84.8d | SQI=52 | flags=0xC9 | P(Sleep)=241/255 [SLEEP][0m

@@ -1,0 +1,72 @@
+[1/64] Building C object esp-idf/perfmon/CMakeFiles/__idf_perfmon.dir/xtensa_perfmon_access.c.obj
+[2/64] Building C object esp-idf/perfmon/CMakeFiles/__idf_perfmon.dir/xtensa_perfmon_apis.c.obj
+[3/64] Building C object esp-idf/nvs_sec_provider/CMakeFiles/__idf_nvs_sec_provider.dir/nvs_sec_provider.c.obj
+[4/64] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_cache.c.obj
+[5/64] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_gc.c.obj
+[6/64] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_check.c.obj
+[7/64] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_hydrogen.c.obj
+[8/64] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs/src/spiffs_nucleus.c.obj
+[9/64] Building C object esp-idf/rt/CMakeFiles/__idf_rt.dir/FreeRTOS_POSIX_utils.c.obj
+[10/64] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/spiffs_api.c.obj
+[11/64] Building C object esp-idf/fatfs/CMakeFiles/__idf_fatfs.dir/vfs/vfs_fat_spiflash.c.obj
+[12/64] Building C object esp-idf/rt/CMakeFiles/__idf_rt.dir/FreeRTOS_POSIX_mqueue.c.obj
+[13/64] Building C object esp-idf/touch_element/CMakeFiles/__idf_touch_element.dir/touch_slider.c.obj
+[14/64] Building C object esp-idf/touch_element/CMakeFiles/__idf_touch_element.dir/touch_button.c.obj
+[15/64] Building C object esp-idf/touch_element/CMakeFiles/__idf_touch_element.dir/touch_matrix.c.obj
+[16/64] Building C object esp-idf/usb/CMakeFiles/__idf_usb.dir/usb_private.c.obj
+[17/64] Building C object esp-idf/touch_element/CMakeFiles/__idf_touch_element.dir/touch_element.c.obj
+[18/64] Building C object esp-idf/usb/CMakeFiles/__idf_usb.dir/enum.c.obj
+[19/64] Building C object esp-idf/spiffs/CMakeFiles/__idf_spiffs.dir/esp_spiffs.c.obj
+[20/64] Building C object esp-idf/usb/CMakeFiles/__idf_usb.dir/hcd_dwc.c.obj
+[21/64] Linking C static library esp-idf\kx_bringup\libkx_bringup.a
+[22/64] Building C object esp-idf/usb/CMakeFiles/__idf_usb.dir/usb_helpers.c.obj
+[23/64] Building C object esp-idf/usb/CMakeFiles/__idf_usb.dir/hub.c.obj
+[24/64] Building C object esp-idf/usb/CMakeFiles/__idf_usb.dir/usbh.c.obj
+[25/64] Building C object esp-idf/usb/CMakeFiles/__idf_usb.dir/usb_host.c.obj
+[26/64] Building C object esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/proto-c/wifi_config.pb-c.c.obj
+[27/64] Building C object esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/wifi_ctrl.c.obj
+[28/64] Linking C static library esp-idf\app_trace\libapp_trace.a
+[29/64] Building C object esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/proto-c/wifi_scan.pb-c.c.obj
+[30/64] Building C object esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/proto-c/wifi_ctrl.pb-c.c.obj
+[31/64] Building C object esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/wifi_config.c.obj
+[32/64] Linking C static library esp-idf\cmock\libcmock.a
+[33/64] Building C object esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/proto-c/wifi_constants.pb-c.c.obj
+[34/64] Building C object esp-idf/usb/CMakeFiles/__idf_usb.dir/usb_phy.c.obj
+[35/64] Building C object esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/wifi_scan.c.obj
+[36/64] Linking C static library esp-idf\esp_driver_cam\libesp_driver_cam.a
+[37/64] Linking C static library esp-idf\esp_eth\libesp_eth.a
+[38/64] Linking C static library esp-idf\espcoredump\libespcoredump.a
+[39/64] Linking C static library esp-idf\esp_local_ctrl\libesp_local_ctrl.a
+[40/64] Linking C static library esp-idf\esp_hid\libesp_hid.a
+[41/64] Building C object esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/scheme_softap.c.obj
+[42/64] Building C object esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/scheme_console.c.obj
+[43/64] Linking C static library esp-idf\nvs_sec_provider\libnvs_sec_provider.a
+[44/64] Building C object esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/manager.c.obj
+[45/64] Building C object esp-idf/wifi_provisioning/CMakeFiles/__idf_wifi_provisioning.dir/src/handlers.c.obj
+[46/64] Linking C static library esp-idf\perfmon\libperfmon.a
+[47/64] Linking C static library esp-idf\esp_lcd\libesp_lcd.a
+[48/64] Linking C static library esp-idf\rt\librt.a
+[49/64] Linking C static library esp-idf\spiffs\libspiffs.a
+[50/64] Linking C static library esp-idf\fatfs\libfatfs.a
+[51/64] Linking C static library esp-idf\touch_element\libtouch_element.a
+[52/64] Linking C static library esp-idf\usb\libusb.a
+[53/64] Linking C static library esp-idf\wifi_provisioning\libwifi_provisioning.a
+[54/64] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Asus ROG\Desktop\DATN_KienNT\Code\KxWatch-Thesis\firmware\build_hw_live\bootloader\esp-idf\esptool_py" && C:\ESP_IDF\Env\python_env\idf5.4_py3.11_env\Scripts\python.exe C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 "C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/bootloader.bin""
+Bootloader binary size 0x56c0 bytes. 0x2940 bytes (32%) free.
+[55/64] No install step for 'bootloader'
+[56/64] Building C object esp-idf/kx_ui/CMakeFiles/__idf_kx_ui.dir/src/kx_ui_port.c.obj
+[57/64] Completed 'bootloader'
+[58/64] Linking C static library esp-idf\kx_ui\libkx_ui.a
+[59/64] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj
+[60/64] Linking C static library esp-idf\main\libmain.a
+[61/64] Generating ld/sections.ld
+[62/64] Linking CXX executable kxwatch_firmware.elf
+[63/64] Generating binary image from built executable
+esptool.py v4.10.0
+Creating esp32s3 image...
+Merged 4 ELF sections
+Successfully created esp32s3 image.
+Generated C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/kxwatch_firmware.bin
+[64/64] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Asus ROG\Desktop\DATN_KienNT\Code\KxWatch-Thesis\firmware\build_hw_live\esp-idf\esptool_py" && C:\ESP_IDF\Env\python_env\idf5.4_py3.11_env\Scripts\python.exe C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/partition_table/check_sizes.py --offset 0x8000 partition --type app "C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/partition_table/partition-table.bin" "C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/kxwatch_firmware.bin""
+kxwatch_firmware.bin binary size 0x1975a0 bytes. Smallest app partition is 0x400000 bytes. 0x268a60 bytes (60%) free.

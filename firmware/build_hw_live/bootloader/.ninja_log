@@ -1,0 +1,190 @@
+# ninja log v6
+116	555	8191571841384310	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_crc.c.obj	eac59d71b1856242
+6160	7239	8196697822966783	esp-idf/esp_bootloader_format/CMakeFiles/__idf_esp_bootloader_format.dir/esp_bootloader_desc.c.obj	f5938466f66752fc
+298	725	8196697764337236	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_longjmp.S.obj	395f498595a9079
+383	957	8196697765190149	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_cache_writeback_esp32s3.S.obj	566fc1444c7a9375
+153	1506	8196697762898607	esp-idf/log/CMakeFiles/__idf_log.dir/src/noos/log_timestamp.c.obj	11ba205bb7ea387c
+197	1762	8196697763331371	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_sys.c.obj	5cf6ac1fc0a60e0a
+182	892	8196697763185609	esp-idf/log/CMakeFiles/__idf_log.dir/src/noos/log_lock.c.obj	275abb6ea95475ad
+283	1436	8196697764196333	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_gpio.c.obj	577b17b37926fec0
+267	1351	8196697764035552	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_efuse.c.obj	b3d59f1633f81af9
+3828	4203	8191571878499033	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/twai_periph.c.obj	b658ff296a5178ab
+439	2359	8196697765754861	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32s3/esp_cpu_intr.c.obj	424df5cc27f217da
+167	1606	8196697763033967	esp-idf/log/CMakeFiles/__idf_log.dir/src/log_timestamp_common.c.obj	6c0262c0f52bfe4b
+321	1645	8196697764579109	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_systimer.c.obj	d0b71bd05e3ce6d1
+5672	7063	8196697818080241	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/esp32s3/bootloader_soc.c.obj	be66016d332d3141
+6468	7942	8196697826056183	esp-idf/hal/CMakeFiles/__idf_hal.dir/mpu_hal.c.obj	c2a262101e54a001
+233	2312	8196697763695511	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_uart.c.obj	4727d5e07c447350
+366	1951	8196697765023706	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_cache_esp32s2_esp32s3.c.obj	111029ab57d7fe36
+343	2512	8196697764812352	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_wdt.c.obj	f3b0debffa4326fa
+214	1488	8196697763507499	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_print.c.obj	88427d68c8beec49
+730	2376	8196697768669041	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32s3/cpu_region_protect.c.obj	893bd5c47cda779b
+458	1928	8196697765941034	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/esp_memory_utils.c.obj	b7af72dc36736564
+4468	7486	8196697806038932	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/bootloader_flash/src/flash_qio_mode.c.obj	3058cdef716de6be
+3107	3536	8191571871292211	esp-idf/soc/CMakeFiles/__idf_soc.dir/dport_access_common.c.obj	e4ab8a9888b67fd0
+5538	7981	8196697816741299	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_console_loader.c.obj	99a60080d67dc9d
+5640	7415	8196697817764658	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/esp32s3/bootloader_sha.c.obj	1f49fbe68a6fd34c
+249	2132	8196697763854238	esp-idf/esp_rom/CMakeFiles/__idf_esp_rom.dir/patches/esp_rom_spiflash.c.obj	d3e24357d4ee9a10
+398	2730	8196697765345900	esp-idf/esp_common/CMakeFiles/__idf_esp_common.dir/src/esp_err_to_name.c.obj	52e3711c1217e768
+3162	6467	8196697792983594	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_clock_init.c.obj	3cd8334a93ae9596
+421	2691	8196697765568052	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/cpu.c.obj	6de3e64ffa353952
+7890	8946	8196697840256858	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/spi_periph.c.obj	7c0708cf3ae937e7
+958	3184	8196697770959420	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32s3/rtc_clk_init.c.obj	395ed25567cb5ee6
+1507	3305	8196697776438608	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32s3/chip_info.c.obj	b2c54506c8caecaf
+3962	6159	8196697800969633	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_random_esp32s3.c.obj	b57bfcdfd8fb94f8
+1610	2145	8196697777482707	esp-idf/log/liblog.a	389b118b7ae4471
+1437	3456	8196697775734866	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32s3/rtc_sleep.c.obj	62e489e381e27120
+3409	4858	8196697795454938	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/flash_encrypt.c.obj	725c68b132f52f9
+1646	3161	8196697777837170	esp-idf/esp_system/CMakeFiles/__idf_esp_system.dir/esp_err.c.obj	730063ff276e53f2
+1352	4834	8196697774891895	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32s3/rtc_init.c.obj	ddb03890bdde920f
+1488	4993	8196697776241244	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32s3/rtc_time.c.obj	470cb54a7970445c
+2691	6256	8196697788265362	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_common.c.obj	fc30106509a434df
+2360	4487	8196697784951152	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_utility.c.obj	366f0a890f4c2a50
+1762	3354	8196697778979430	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32s3/esp_efuse_table.c.obj	8585d847a14d14aa
+1953	3409	8196697780904184	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32s3/esp_efuse_rtc_calib.c.obj	d3d726eb93bea4c3
+1929	4508	8196697780650606	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32s3/esp_efuse_fields.c.obj	b8c0ff9e4ce15b2f
+4834	9076	8196697809710162	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_init.c.obj	f2899e3f51c94581
+4860	6067	8196697809976426	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_clock_loader.c.obj	8dccec93526441d1
+893	4468	8196697770308625	esp-idf/esp_hw_support/CMakeFiles/__idf_esp_hw_support.dir/port/esp32s3/rtc_clk.c.obj	e6061a4c318e4fc4
+3456	5955	8196697795913089	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/secure_boot.c.obj	b2f28d2610b7bbd1
+2145	3961	8196697782802105	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_api.c.obj	d6e19ab945b0dac3
+14	14748	8196710395283204	build.ninja	1f27da8d5e3ce468
+7469	8235	8196697836050150	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/adc_periph.c.obj	e19f8863c99db8fd
+2132	5538	8196697782673823	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/esp32s3/esp_efuse_utility.c.obj	817e887ab105dadd
+3185	5638	8196697793205092	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_mem.c.obj	e66fa0436f734bc5
+4378	7468	8196697805132980	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/bootloader_flash/src/bootloader_flash.c.obj	97a337fb00a4d900
+2312	4606	8196697784473860	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/esp_efuse_fields.c.obj	86ad68b361c76c65
+3370	4377	8196697795068008	esp-idf/esp_common/libesp_common.a	828cd0c8e8e1cd7
+3307	4585	8196697794441425	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_random.c.obj	95a34f801b9225b1
+2513	3370	8196697786483751	esp-idf/esp_rom/libesp_rom.a	313e6fd7b9437922
+2377	5670	8196697785128590	esp-idf/efuse/CMakeFiles/__idf_efuse.dir/src/efuse_controller/keys/with_key_purposes/esp_efuse_api_key.c.obj	491fd0ac76707e43
+6216	8011	8196697823534639	esp-idf/spi_flash/CMakeFiles/__idf_spi_flash.dir/spi_flash_wrap.c.obj	d8dadcd484dcbd0d
+2730	6878	8196697788662613	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_common_loader.c.obj	da1407cf0cc98a51
+4585	6214	8196697807213843	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/flash_partitions.c.obj	a4589de1e9ebd1f9
+6879	8591	8196697830148874	esp-idf/hal/CMakeFiles/__idf_hal.dir/efuse_hal.c.obj	4b591630e21f1840
+3355	5358	8196697794906178	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_efuse.c.obj	e3fc460dc08513f2
+4488	7890	8196697806245584	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/bootloader_flash/src/bootloader_flash_config_esp32s3.c.obj	24a5aab5dc2640c
+5359	7996	8196697814972072	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_console.c.obj	65423973cc38de58
+6257	6935	8196697823953501	esp-idf/hal/CMakeFiles/__idf_hal.dir/hal_utils.c.obj	dc06a15bbed6fd30
+6068	8800	8196697822040030	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_panic.c.obj	236811e694bc2825
+6935	8570	8196697830706290	esp-idf/hal/CMakeFiles/__idf_hal.dir/esp32s3/efuse_hal.c.obj	4b81f42c01e1fa97
+7239	8308	8196697833745210	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/gpio_periph.c.obj	83692f97545290a0
+4994	5794	8196697811298738	esp-idf/esp_hw_support/libesp_hw_support.a	bc9c1eedd0959c6e
+3086	3687	8191571871096389	esp-idf/soc/CMakeFiles/__idf_soc.dir/lldesc.c.obj	62e0abe748ad4a6d
+3123	3720	8191571871465141	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/interrupts.c.obj	3cbe19d4391a23b0
+6974	8627	8196697831102699	esp-idf/hal/CMakeFiles/__idf_hal.dir/mmu_hal.c.obj	d9d23077b4a862b6
+7416	9218	8196697835529463	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/uart_periph.c.obj	ce2e2977831d59d2
+5956	8959	8196697820936004	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/esp32s3/bootloader_esp32s3.c.obj	3e1f1e6cd18c51d1
+3376	3788	8191571873986198	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/gdma_periph.c.obj	dd2cc98f05083ffe
+4042	4327	8191571880659821	esp-idf/xtensa/CMakeFiles/__idf_xtensa.dir/eri.c.obj	a3d99d7618e382cf
+7063	9121	8196697832008522	esp-idf/hal/CMakeFiles/__idf_hal.dir/cache_hal.c.obj	6c2085a09e53fcec
+4607	9299	8196697807424902	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/esp_image_format.c.obj	fbb445313684019f
+4515	9743	8196697806502598	esp-idf/bootloader_support/CMakeFiles/__idf_bootloader_support.dir/src/bootloader_utility.c.obj	d911894cce38329e
+7981	9022	8196697841168668	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/pcnt_periph.c.obj	44a1db4307f12b96
+7486	8554	8196697836220712	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/dedic_gpio_periph.c.obj	d253cafdb70e1f7c
+3687	4011	8191571877093551	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/sdm_periph.c.obj	abe4e327fac6851a
+7943	8847	8196697840775478	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/ledc_periph.c.obj	4d40c9c589026d31
+7996	8931	8196697841314217	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/rmt_periph.c.obj	1ae301e5ca567d4c
+8235	9024	8196697843713862	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/i2c_periph.c.obj	7a594824b6c8bc2a
+3761	4099	8191571877847288	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/lcd_periph.c.obj	2e9f72cf0df04664
+8011	8885	8196697841475357	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/i2s_periph.c.obj	a99c19090d150eed
+5794	6274	8196697819315593	esp-idf/esp_system/libesp_system.a	bfefbd8264d4823e
+8555	9222	8196697846909256	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/timer_periph.c.obj	34e6d336a65256f9
+3815	4141	8191571878373711	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/touch_sensor_periph.c.obj	7abcc071f2d0ad4
+8591	9478	8196697847265678	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/mpi_periph.c.obj	c24d6840f0a406e
+8627	9352	8196697847627861	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/sdmmc_periph.c.obj	ea4514502ca22d0e
+8570	9262	8196697847054707	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/mcpwm_periph.c.obj	f983dfbdafc2f758
+8309	9238	8196697844469867	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/temperature_sensor_periph.c.obj	ca5db07cfa294268
+4075	4271	8191571882759297	project_elf_src_esp32s3.c	58b4e2226579ed2
+4075	4271	8191571882759297	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/project_elf_src_esp32s3.c	58b4e2226579ed2
+3972	4315	8191571879949136	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/usb_dwc_periph.c.obj	ac89ab92db4b8bc7
+4027	4328	8191571880494475	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/cam_periph.c.obj	42b0991551ba338f
+8800	9562	8196697849364862	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/wdt_periph.c.obj	dcc1de32175259b3
+8848	9653	8196697849832770	esp-idf/soc/CMakeFiles/__idf_soc.dir/esp32s3/rtc_io_periph.c.obj	da74bdceac2c133
+8885	9731	8196697850199986	esp-idf/xtensa/CMakeFiles/__idf_xtensa.dir/xt_trax.c.obj	20556d605d60024a
+8931	9966	8196697850672862	esp-idf/main/CMakeFiles/__idf_main.dir/bootloader_start.c.obj	208a2d35f3df6cc3
+4272	4440	8191571882939515	CMakeFiles/bootloader.elf.dir/project_elf_src_esp32s3.c.obj	f1d2eb81f7532590
+6274	6974	8196697824114374	esp-idf/efuse/libefuse.a	56e7ff142672ada3
+3026	4706	8191571870491996	esp-idf/micro-ecc/CMakeFiles/__idf_micro-ecc.dir/uECC_verify_antifault.c.obj	cc4729ecc4a47099
+9744	10439	8196697858802187	esp-idf/bootloader_support/libbootloader_support.a	ca669c6a45c22ed8
+10439	10758	8196697865748906	esp-idf/esp_bootloader_format/libesp_bootloader_format.a	e413ec90a90228cc
+10759	11193	8196697868950135	esp-idf/spi_flash/libspi_flash.a	6a41f97fd93c88d4
+11194	11637	8196697873299124	esp-idf/hal/libhal.a	8545a9a3b070e7b9
+5428	5592	8191571894500291	esp-idf/micro-ecc/libmicro-ecc.a	fd31051359b144fb
+11637	12395	8196697877726541	esp-idf/soc/libsoc.a	e82e06935f54d14
+12395	12731	8196697885313263	esp-idf/xtensa/libxtensa.a	ec78117c829b0803
+12731	13042	8196697888669476	esp-idf/main/libmain.a	c948e399a3c802d2
+13042	13828	8196697891777712	bootloader.elf	bd681729a4181913
+13828	14874	8196697909951189	.bin_timestamp	8937aa5e8f6e167f
+13828	14874	8196697909951189	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/.bin_timestamp	8937aa5e8f6e167f
+49	269	8196707900582634	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+49	269	8196707900582634	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+24	16019	8196710395283204	build.ninja	1f27da8d5e3ce468
+133	647	8196710397476291	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+133	647	8196710397476291	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+53	296	8196712211530455	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+53	296	8196712211530455	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+27	177	8196713318910295	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+27	177	8196713318910295	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+35	187	8196719639603285	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+35	187	8196719639603285	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+27	165	8196722369992767	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+27	165	8196722369992767	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+39	216	8196723664827585	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+39	216	8196723664827585	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+47	315	8196726030788018	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+47	315	8196726030788018	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+26	162	8196729432521176	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+26	162	8196729432521176	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+48	216	8197032351685602	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+48	216	8197032351685602	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+47	210	8197040582964594	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+47	210	8197040582964594	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+60	267	8197052872369810	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+60	267	8197052872369810	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+29	166	8197054905818814	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+29	166	8197054905818814	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+39	222	8197070384888316	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+39	222	8197070384888316	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+30	167	8197071222495123	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+30	167	8197071222495123	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+47	236	8197184209069942	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+47	236	8197184209069942	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+29	161	8197187712073213	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+29	161	8197187712073213	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+48	270	8197225878889365	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+48	270	8197225878889365	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+105	431	8197332293378856	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+105	431	8197332293378856	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+37	180	8197335864025834	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+37	180	8197335864025834	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+39	185	8197457149801268	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+39	185	8197457149801268	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+41	190	8197488318633858	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+41	190	8197488318633858	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+29	165	8197490458773352	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+29	165	8197490458773352	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+49	204	8197578765870088	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+49	204	8197578765870088	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+49	199	8197896475463683	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+49	199	8197896475463683	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+27	170	8197914818195483	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+27	170	8197914818195483	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+27	160	8197919863612322	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+27	160	8197919863612322	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+56	300	8197926103084211	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+56	300	8197926103084211	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+28	164	8197926265982176	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+28	164	8197926265982176	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+49	253	8199799578818886	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+49	253	8199799578818886	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+32	174	8199799641895783	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+32	174	8199799641895783	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+46	221	8199865405110969	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+46	221	8199865405110969	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+22	154	8199884182664945	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+22	154	8199884182664945	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+22	140	8199900611351117	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+22	140	8199900611351117	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+21	126	8199905606950018	esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240
+21	126	8199905606950018	C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_hw_live/bootloader/esp-idf/esptool_py/CMakeFiles/bootloader_check_size	c991592f7b648240

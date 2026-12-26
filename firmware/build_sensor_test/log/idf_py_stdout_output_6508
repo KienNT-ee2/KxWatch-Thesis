@@ -1,0 +1,620 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037af0a
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+[0;32mI (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 16 2026 22:22:35[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (27) boot: chip revision: v0.2[0m
+[0;32mI (27) boot: efuse block revision: v1.4[0m
+[0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (27) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (28) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (28) boot: Enabling RNG early entropy source...[0m
+[0;32mI (28) boot: Partition Table:[0m
+[0;32mI (28) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (29) boot:  2 factory          factory app      00 00 00010000 00400000[0m
+[0;32mI (30) boot:  3 littlefs         Unknown data     01 82 00410000 00800000[0m
+[0;32mI (30) boot: End of partition table[0m
+[0;32mI (31) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=11eb8h ( 73400) map[0m
+[0;32mI (42) esp_image: segment 1: paddr=00021ee0 vaddr=3fc97f00 size=030c0h ( 12480) load[0m
+[0;32mI (44) esp_image: segment 2: paddr=00024fa8 vaddr=40374000 size=0b070h ( 45168) load[0m
+[0;32mI (53) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=28b20h (166688) map[0m
+[0;32mI (79) esp_image: segment 4: paddr=00058b48 vaddr=4037f070 size=08da8h ( 36264) load[0m
+[0;32mI (86) esp_image: segment 5: paddr=000618f8 vaddr=50000000 size=0001ch (    28) load[0m
+[0;32mI (86) esp_image: segment 6: paddr=0006191c vaddr=600fe000 size=00058h (    88) load[0m
+[0;32mI (94) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (94) boot: Disabling RNG early entropy source...[0m
+[0;32mI (95) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (95) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (95) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (96) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (96) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (96) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (96) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (96) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (97) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (97) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (97) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (98) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (98) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (98) esp_psram: Speed: 80MHz[0m
+[0;32mI (99) cpu_start: Multicore app[0m
+[0;32mI (525) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (571) cpu_start: Pro cpu start user code[0m
+[0;32mI (571) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (571) app_init: Application information:[0m
+[0;32mI (571) app_init: Project name:     kxwatch_firmware[0m
+[0;32mI (572) app_init: App version:      357b9d6-dirty[0m
+[0;32mI (572) app_init: Compile time:     Dec 16 2026 22:21:24[0m
+[0;32mI (572) app_init: ELF file SHA256:  cb36f58b3...[0m
+[0;32mI (572) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (572) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (572) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (572) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (573) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (573) heap_init: At 3FC9D538 len 0004C1D8 (304 KiB): RAM[0m
+[0;32mI (573) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (573) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (573) heap_init: At 600FE058 len 00001F90 (7 KiB): RTCRAM[0m
+[0;32mI (574) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (575) spi_flash: detected chip: gd[0m
+[0;32mI (575) spi_flash: flash io: qio[0m
+[0;32mI (575) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (576) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (577) main_task: Started on CPU0[0m
+[0;32mI (578) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (579) main_task: Calling app_main()[0m
+[0;32mI (1579) kx_main: ============================================================[0m
+[0;32mI (1579) kx_main:    KxWatch Dual-Plane Firmware v1.0 (ESP32-S3-WROOM-1-N16R8)[0m
+[0;32mI (1579) kx_main:    Wakeup Cause : COLD_BOOT / RESET[0m
+[0;32mI (1579) kx_main:    Bring-up Mode: ON | Mock Mode: OFF | Light Sleep: OFF[0m
+[0;32mI (1579) kx_main: ============================================================[0m
+[0;32mI (1580) kx_bringup: Starting Hardware Bring-up & Sensor Verification Mode...[0m
+[0;32mI (1580) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1580) gpio: GPIO[38]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1581) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1581) gpio: GPIO[48]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1581) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;33mW (1642) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs[0m
+[0;32mI (1643) kx_board: Hardware buses initialized (I2C0=GPIO4/5, I2C1=GPIO17/18, SPI2=GPIO11/12)[0m
+[0;32mI (1643) kx_board: ============================================================[0m
+[0;32mI (1643) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (1644) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (1644) kx_board:  Internal SRAM Free: 343 KB | Octal PSRAM: 8.00 / 8.00 MB[0m
+[0;32mI (1644) kx_board: ============================================================[0m
+[0;32mI (1645) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1646) gpio: GPIO[8]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1646) gpio: GPIO[15]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1646) gpio: GPIO[7]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 1| Intr:1 [0m
+
+==========================================================================
+   KXWATCH SENSOR DETECTION & STABILITY TEST (15s)
+   Keep board still on desk (or touch MAX30102/TMP117 to verify response)
+   Press any key to abort early...
+==========================================================================
+
+[I2C SCAN] I2C0 Sensors (GPIO4=SDA, GPIO5=SCL):
+  -> Found 7-bit 0x48 (8-bit W=0x90/R=0x91) (TMP117 Skin Temp)
+  -> Found 7-bit 0x57 (8-bit W=0xAE/R=0xAF) (MAX30102 PPG/SpO2)
+[1;31mE (1668) kx_lis2dw12: LIS2DW12 not found at 7-bit 0x19 (8-bit 0x32/0x33) or 0x18 (8-bit 0x30/0x31) @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[INIT] LIS2DW12 (tried 7-bit 0x19 & 0x18 @ 400k/100k): FAIL (ESP_ERR_INVALID_STATE)
+[0;32mI (1669) kx_tmp117: Detected TMP117 at 7-bit 0x48 @ 400000 Hz | DEV_ID=0x0117 (Rev 0)[0m
+[INIT] TMP117   (0x48): ESP_OK | DEV_ID  =0x0117 (exp 0x0117)
+[INIT] MAX30102 (0x57): ESP_OK | PART_ID =0x15 (exp 0x15) | FIFO 50Hz=ESP_OK
+[0;33mW (1852) kx_cst816t: CST816T probe returned ESP_ERR_INVALID_STATE (normal if untouched/asleep)[0m
+[INIT] CST816T  (0x15): ESP_ERR_INVALID_STATE (normal if display FPC detached or untouched)
+[PWR ] Battery ADC: V_Bat=314 mV (0%) | V_ADC=55 mV
+
+--- LIVE STREAM (1 Hz summary) ---
+[ 1.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG:  51(50.5Hz R=885 IR=635) | TMP:25.16C | INT(A/P/T):0/0/1 | ERR:0
+[ 2.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 102(50.5Hz R=886 IR=634) | TMP:25.16C | INT(A/P/T):0/0/1 | ERR:0
+[ 3.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 152(50.1Hz R=889 IR=633) | TMP:25.17C | INT(A/P/T):0/0/2 | ERR:0
+[ 4.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 203(50.2Hz R=892 IR=633) | TMP:25.17C | INT(A/P/T):0/0/2 | ERR:0
+[ 5.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 254(50.3Hz R=888 IR=633) | TMP:25.17C | INT(A/P/T):0/0/3 | ERR:0
+[ 6.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 304(50.1Hz R=889 IR=633) | TMP:25.17C | INT(A/P/T):0/0/3 | ERR:0
+[ 7.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 355(50.2Hz R=886 IR=638) | TMP:25.17C | INT(A/P/T):0/0/4 | ERR:0
+[ 8.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 406(50.2Hz R=887 IR=638) | TMP:25.17C | INT(A/P/T):0/0/4 | ERR:0
+[ 9.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 456(50.1Hz R=886 IR=638) | TMP:25.18C | INT(A/P/T):0/0/5 | ERR:0
+[10.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 502(50.2Hz R=889 IR=633) | TMP:25.18C | INT(A/P/T):0/0/5 | ERR:0
+[11.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 553(50.2Hz R=894 IR=633) | TMP:25.17C | INT(A/P/T):0/0/6 | ERR:0
+[12.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 603(50.1Hz R=887 IR=633) | TMP:25.17C | INT(A/P/T):0/0/6 | ERR:0
+[13.0s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 654(50.1Hz R=886 IR=638) | TMP:25.17C | INT(A/P/T):0/0/7 | ERR:0
+[14.1s] ACC:   0( 0.0Hz |a|=0.000g) | PPG: 705(50.2Hz R=890 IR=639) | TMP:25.17C | INT(A/P/T):0/0/7 | ERR:0
+
+========================= SENSOR HEALTH REPORT (15.1s) =========================
+1. LIS2DW12 (0x19/0x18) [FAIL]
+   ID=0x00 | Samples=0 (ODR=0.00 Hz, exp ~25 Hz) | INT1(GPIO7)=0 | I2C_Err=0
+2. MAX30102 (0x57) [WARN]
+   ID=0x15 | Samples=750 (ODR=49.79 Hz, exp ~50 Hz) | PPG_INT(GPIO6)=0 | I2C_Err=0
+   Red_mean=887 | IR_mean=636 | IR_p2p=17 | State=NO-FINGER | Zero=0 Sat=0
+   [WARN] No PPG_INT pulses on GPIO6 -> check FPC pin 7 & R3 pull-up.
+3. TMP117   (0x48) [PASS]
+   ID=0x0117 | Reads=8 | TEMP_ALERT(GPIO15)=8 | I2C_Err=0
+   Temp mean=25.174 C [min=25.164, max=25.188, drift=0.023 C]
+4. I2C0 BUS HEALTH: Total_Err=0 | Auto_Recoveries=0
+>>> OVERALL: FAILED (check sensor connections / pull-ups / FPC cable) <<<
+==========================================================================
+
+================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================
+  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)
+  r : LIVE Heart Rate & SpO2 Monitor (1 Hz BPM/SpO2/SQI via kx_dsp, '+'/'-' LED, 'q' stop)
+  t : LIVE Skin Temp Monitor (TMP117 1 Hz, 'm' 1SH/CONT, 'a' AVG, 'b' Base, 'p' PPG-Heat)
+  7 : LIVE Sensor Monitor (continuous 2 Hz stream + live HR/SpO2/SQI, 'q' stop)
+  8 : I2C0 Stress Test (200x consecutive ID reads to verify FPC & pull-up stability)
+  9 : Touch CST816T Test (15s — inverted GPIO47 reset + TP_INT GPIO8 + X/Y)
+  1 : Test Battery Switched ADC (GPIO2=1 -> 10ms -> GPIO1 -> GPIO2=0)
+  2 : I2C Scanner (I2C0 Sensors + GPIO47 inverted reset + I2C1 Touch)
+  3 : Init & Verify Sensor IDs (LIS2DW12=0x44, TMP117=0x0117, MAX30102=0x15)
+  4 : Test ST7789 RGB Sweep + Backlight PWM Ramp (GPIO48)
+  5 : Read Single Snapshot (ACC ||a||, TMP117 C, MAX30102 Red/IR)
+  6 : Test Buzzer (GPIO38) & Read Hotkey (GPIO39) + BOOT (GPIO0)
+  i : Print Chip / Flash / Octal PSRAM Info
+  h : Show Menu
+========================================================================================
+
+[TMP LIVE] Starting real-time Skin Temperature Monitor (TMP117 @ 0x48, GPIO15 TEMP_ALERT)...
+           Touch TMP117 / wear on wrist to verify thermal response.
+           Keys: 'm' 1SH/CONT, 'a' AVG(1/8/32/64), 'b' Baseline, 'p' PPG-Heat, 'z' Reset, 'q' Stop
+[0;32mI (28385) kx_tmp117: Detected TMP117 at 7-bit 0x48 @ 400000 Hz | DEV_ID=0x0117 (Rev 0)[0m
+[TMP LIVE] DEV_ID=0x0117 (Rev 0) | I2C=400 kHz | Offset=+0.000 C | CFG=0x0424 | GPIO15=1
+
+t(s)   | State     | Mode | AVG | Conv  | Raw    | Temp(C) | Temp(F) | dT(C)  | Mean +/- Std(C) | INT | PPG
+   0.1 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9A |  25.203 |   77.37 | +0.000 | 25.203 +/- 0.000 |   1 | OFF
+   1.1 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9B |  25.211 |   77.38 | +0.008 | 25.207 +/- 0.006 |   2 | OFF
+   2.1 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9B |  25.211 |   77.38 | +0.008 | 25.208 +/- 0.005 |   3 | OFF
+   3.1 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9B |  25.211 |   77.38 | +0.008 | 25.209 +/- 0.004 |   4 | OFF
+   4.1 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9C |  25.219 |   77.39 | +0.016 | 25.211 +/- 0.006 |   5 | OFF
+   5.1 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9C |  25.219 |   77.39 | +0.016 | 25.212 +/- 0.006 |   6 | OFF
+   6.1 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9C |  25.219 |   77.39 | +0.016 | 25.213 +/- 0.006 |   7 | OFF
+   7.1 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9C |  25.219 |   77.39 | +0.016 | 25.214 +/- 0.006 |   8 | OFF
+   8.1 | WARMING   | 1SH  |  8x | 130ms | 0x0CC3 |  25.523 |   77.94 | +0.320 | 25.248 +/- 0.103 |   9 | OFF
+   9.1 | WARMING   | 1SH  |  8x | 130ms | 0x0D14 |  26.156 |   79.08 | +0.953 | 25.339 +/- 0.303 |  10 | OFF
+  10.1 | WARMING   | 1SH  |  8x | 130ms | 0x0D32 |  26.391 |   79.50 | +1.188 | 25.435 +/- 0.428 |  11 | OFF
+  11.1 | WARMING   | 1SH  |  8x | 130ms | 0x0D46 |  26.547 |   79.78 | +1.344 | 25.527 +/- 0.519 |  12 | OFF
+  12.1 | WARMING   | 1SH  |  8x | 130ms | 0x0D55 |  26.664 |   80.00 | +1.461 | 25.615 +/- 0.589 |  13 | OFF
+  13.1 | WARMING   | 1SH  |  8x | 130ms | 0x0D62 |  26.766 |   80.18 | +1.562 | 25.697 +/- 0.644 |  14 | OFF
+  14.1 | WARMING   | 1SH  |  8x | 130ms | 0x0D6C |  26.844 |   80.32 | +1.641 | 25.773 +/- 0.687 |  15 | OFF
+  15.1 | WARMING   | 1SH  |  8x | 130ms | 0x0D74 |  26.906 |   80.43 | +1.703 | 25.844 +/- 0.722 |  16 | OFF
+  16.1 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D7A |  26.953 |   80.52 | +1.750 | 25.909 +/- 0.749 |  17 | OFF
+  17.1 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D81 |  27.008 |   80.61 | +1.805 | 25.970 +/- 0.771 |  18 | OFF
+  18.1 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D85 |  27.039 |   80.67 | +1.836 | 26.027 +/- 0.789 |  19 | OFF
+  19.1 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D8A |  27.078 |   80.74 | +1.875 | 26.079 +/- 0.803 |  20 | OFF
+  20.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D8E |  27.109 |   80.80 | +1.906 | 26.128 +/- 0.814 |  21 | OFF
+  21.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D91 |  27.133 |   80.84 | +1.930 | 26.174 +/- 0.823 |  22 | OFF
+  22.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D94 |  27.156 |   80.88 | +1.953 | 26.217 +/- 0.830 |  23 | OFF
+  23.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D97 |  27.180 |   80.92 | +1.977 | 26.257 +/- 0.835 |  24 | OFF
+  24.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D99 |  27.195 |   80.95 | +1.992 | 26.294 +/- 0.839 |  25 | OFF
+  25.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D96 |  27.172 |   80.91 | +1.969 | 26.328 +/- 0.840 |  26 | OFF
+  26.2 | COOLING   | 1SH  |  8x | 130ms | 0x0D80 |  27.000 |   80.60 | +1.797 | 26.353 +/- 0.833 |  27 | OFF
+  27.2 | COOLING   | 1SH  |  8x | 130ms | 0x0D70 |  26.875 |   80.38 | +1.672 | 26.372 +/- 0.824 |  28 | OFF
+  28.2 | COOLING   | 1SH  |  8x | 130ms | 0x0D66 |  26.797 |   80.23 | +1.594 | 26.386 +/- 0.813 |  29 | OFF
+  29.2 | COOLING   | 1SH  |  8x | 130ms | 0x0D5C |  26.719 |   80.09 | +1.516 | 26.397 +/- 0.801 |  30 | OFF
+  30.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D54 |  26.656 |   79.98 | +1.453 | 26.406 +/- 0.789 |  31 | OFF
+  31.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D6A |  26.828 |   80.29 | +1.625 | 26.419 +/- 0.779 |  32 | OFF
+  32.2 | WARMING   | 1SH  |  8x | 130ms | 0x0D79 |  26.945 |   80.50 | +1.742 | 26.435 +/- 0.773 |  33 | OFF
+  33.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D68 |  26.812 |   80.26 | +1.609 | 26.446 +/- 0.764 |  34 | OFF
+  34.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D5E |  26.734 |   80.12 | +1.531 | 26.454 +/- 0.754 |  35 | OFF
+  35.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D5B |  26.711 |   80.08 | +1.508 | 26.461 +/- 0.744 |  36 | OFF
+  36.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D54 |  26.656 |   79.98 | +1.453 | 26.467 +/- 0.735 |  37 | OFF
+  37.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D53 |  26.648 |   79.97 | +1.445 | 26.471 +/- 0.725 |  38 | OFF
+  38.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D4E |  26.609 |   79.90 | +1.406 | 26.475 +/- 0.716 |  39 | OFF
+  39.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D49 |  26.570 |   79.83 | +1.367 | 26.477 +/- 0.707 |  40 | OFF
+  40.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D47 |  26.555 |   79.80 | +1.352 | 26.479 +/- 0.698 |  41 | OFF
+  41.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D4B |  26.586 |   79.85 | +1.383 | 26.482 +/- 0.690 |  42 | OFF
+  42.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D48 |  26.562 |   79.81 | +1.359 | 26.484 +/- 0.682 |  43 | OFF
+  43.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D47 |  26.555 |   79.80 | +1.352 | 26.485 +/- 0.674 |  44 | OFF
+  44.2 | WARMING   | 1SH  |  8x | 130ms | 0x0D8F |  27.117 |   80.81 | +1.914 | 26.499 +/- 0.673 |  45 | OFF
+  45.2 | WARMING   | 1SH  |  8x | 130ms | 0x0DB3 |  27.398 |   81.32 | +2.195 | 26.519 +/- 0.678 |  46 | OFF
+  46.2 | WARMING   | 1SH  |  8x | 130ms | 0x0DCA |  27.578 |   81.64 | +2.375 | 26.541 +/- 0.688 |  47 | OFF
+  47.2 | WARMING   | 1SH  |  8x | 130ms | 0x0DDA |  27.703 |   81.87 | +2.500 | 26.566 +/- 0.701 |  48 | OFF
+  48.2 | WARMING   | 1SH  |  8x | 130ms | 0x0DE8 |  27.812 |   82.06 | +2.609 | 26.591 +/- 0.716 |  49 | OFF
+  49.2 | WARMING   | 1SH  |  8x | 130ms | 0x0DF3 |  27.898 |   82.22 | +2.695 | 26.617 +/- 0.733 |  50 | OFF
+  50.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0DF8 |  27.938 |   82.29 | +2.734 | 26.643 +/- 0.749 |  51 | OFF
+  51.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E00 |  28.000 |   82.40 | +2.797 | 26.669 +/- 0.765 |  52 | OFF
+  52.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E00 |  28.000 |   82.40 | +2.797 | 26.694 +/- 0.779 |  53 | OFF
+  53.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E01 |  28.008 |   82.41 | +2.805 | 26.719 +/- 0.792 |  54 | OFF
+  54.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E12 |  28.141 |   82.65 | +2.938 | 26.744 +/- 0.808 |  55 | OFF
+  55.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E19 |  28.195 |   82.75 | +2.992 | 26.770 +/- 0.824 |  56 | OFF
+  56.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E1F |  28.242 |   82.84 | +3.039 | 26.796 +/- 0.839 |  57 | OFF
+  57.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E22 |  28.266 |   82.88 | +3.062 | 26.822 +/- 0.854 |  58 | OFF
+  58.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E27 |  28.305 |   82.95 | +3.102 | 26.847 +/- 0.868 |  59 | OFF
+  59.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E2A |  28.328 |   82.99 | +3.125 | 26.871 +/- 0.882 |  60 | OFF
+  60.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E2E |  28.359 |   83.05 | +3.156 | 26.896 +/- 0.895 |  61 | OFF
+  61.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E30 |  28.375 |   83.07 | +3.172 | 26.920 +/- 0.907 |  62 | OFF
+  62.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E33 |  28.398 |   83.12 | +3.195 | 26.943 +/- 0.919 |  63 | OFF
+  63.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E35 |  28.414 |   83.15 | +3.211 | 26.966 +/- 0.930 |  64 | OFF
+  64.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E36 |  28.422 |   83.16 | +3.219 | 26.988 +/- 0.940 |  65 | OFF
+  65.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E38 |  28.438 |   83.19 | +3.234 | 27.010 +/- 0.950 |  66 | OFF
+  66.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E2E |  28.359 |   83.05 | +3.156 | 27.031 +/- 0.957 |  67 | OFF
+  67.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0E26 |  28.297 |   82.93 | +3.094 | 27.049 +/- 0.962 |  68 | OFF
+  68.2 | COOLING   | 1SH  |  8x | 130ms | 0x0E0E |  28.109 |   82.60 | +2.906 | 27.065 +/- 0.964 |  69 | OFF
+  69.2 | COOLING   | 1SH  |  8x | 130ms | 0x0E00 |  28.000 |   82.40 | +2.797 | 27.078 +/- 0.963 |  70 | OFF
+  70.2 | COOLING   | 1SH  |  8x | 130ms | 0x0DF3 |  27.898 |   82.22 | +2.695 | 27.089 +/- 0.961 |  71 | OFF
+  71.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0DEF |  27.867 |   82.16 | +2.664 | 27.100 +/- 0.959 |  72 | OFF
+  72.2 | COOLING   | 1SH  |  8x | 130ms | 0x0DDF |  27.742 |   81.94 | +2.539 | 27.109 +/- 0.955 |  73 | OFF
+  73.2 | COOLING   | 1SH  |  8x | 130ms | 0x0DD4 |  27.656 |   81.78 | +2.453 | 27.116 +/- 0.951 |  74 | OFF
+  74.2 | COOLING   | 1SH  |  8x | 130ms | 0x0DCB |  27.586 |   81.65 | +2.383 | 27.123 +/- 0.946 |  75 | OFF
+  75.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0DC2 |  27.516 |   81.53 | +2.312 | 27.128 +/- 0.940 |  76 | OFF
+  76.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0DBA |  27.453 |   81.42 | +2.250 | 27.132 +/- 0.935 |  77 | OFF
+  77.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0DB2 |  27.391 |   81.30 | +2.188 | 27.135 +/- 0.929 |  78 | OFF
+  78.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0DA9 |  27.320 |   81.18 | +2.117 | 27.138 +/- 0.924 |  79 | OFF
+  79.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0DA3 |  27.273 |   81.09 | +2.070 | 27.139 +/- 0.918 |  80 | OFF
+  80.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D9C |  27.219 |   80.99 | +2.016 | 27.140 +/- 0.912 |  81 | OFF
+  81.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D95 |  27.164 |   80.90 | +1.961 | 27.141 +/- 0.906 |  82 | OFF
+  82.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D8F |  27.117 |   80.81 | +1.914 | 27.140 +/- 0.901 |  83 | OFF
+  83.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D89 |  27.070 |   80.73 | +1.867 | 27.140 +/- 0.895 |  84 | OFF
+  84.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D83 |  27.023 |   80.64 | +1.820 | 27.138 +/- 0.890 |  85 | OFF
+  85.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D7D |  26.977 |   80.56 | +1.773 | 27.136 +/- 0.885 |  86 | OFF
+  86.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D77 |  26.930 |   80.47 | +1.727 | 27.134 +/- 0.880 |  87 | OFF
+  87.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D73 |  26.898 |   80.42 | +1.695 | 27.131 +/- 0.876 |  88 | OFF
+  88.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D6F |  26.867 |   80.36 | +1.664 | 27.128 +/- 0.871 |  89 | OFF
+  89.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D69 |  26.820 |   80.28 | +1.617 | 27.125 +/- 0.867 |  90 | OFF
+  90.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D66 |  26.797 |   80.23 | +1.594 | 27.121 +/- 0.863 |  91 | OFF
+  91.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D61 |  26.758 |   80.16 | +1.555 | 27.117 +/- 0.859 |  92 | OFF
+  92.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D5D |  26.727 |   80.11 | +1.523 | 27.113 +/- 0.855 |  93 | OFF
+  93.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D58 |  26.688 |   80.04 | +1.484 | 27.109 +/- 0.851 |  94 | OFF
+  94.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D55 |  26.664 |   80.00 | +1.461 | 27.104 +/- 0.848 |  95 | OFF
+  95.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D50 |  26.625 |   79.93 | +1.422 | 27.099 +/- 0.845 |  96 | OFF
+  96.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D4D |  26.602 |   79.88 | +1.398 | 27.094 +/- 0.842 |  97 | OFF
+  97.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D4A |  26.578 |   79.84 | +1.375 | 27.089 +/- 0.839 |  98 | OFF
+  98.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D46 |  26.547 |   79.78 | +1.344 | 27.083 +/- 0.837 |  99 | OFF
+  99.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D43 |  26.523 |   79.74 | +1.320 | 27.077 +/- 0.835 | 100 | OFF
+ 100.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D3F |  26.492 |   79.69 | +1.289 | 27.072 +/- 0.832 | 101 | OFF
+ 101.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D3C |  26.469 |   79.64 | +1.266 | 27.066 +/- 0.830 | 102 | OFF
+ 102.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D38 |  26.438 |   79.59 | +1.234 | 27.060 +/- 0.829 | 103 | OFF
+ 103.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D35 |  26.414 |   79.55 | +1.211 | 27.053 +/- 0.827 | 104 | OFF
+ 104.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D33 |  26.398 |   79.52 | +1.195 | 27.047 +/- 0.826 | 105 | OFF
+ 105.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D30 |  26.375 |   79.47 | +1.172 | 27.041 +/- 0.824 | 106 | OFF
+ 106.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D2E |  26.359 |   79.45 | +1.156 | 27.035 +/- 0.823 | 107 | OFF
+ 107.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D2B |  26.336 |   79.40 | +1.133 | 27.028 +/- 0.822 | 108 | OFF
+ 108.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D28 |  26.312 |   79.36 | +1.109 | 27.022 +/- 0.821 | 109 | OFF
+ 109.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D25 |  26.289 |   79.32 | +1.086 | 27.015 +/- 0.820 | 110 | OFF
+ 110.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D23 |  26.273 |   79.29 | +1.070 | 27.008 +/- 0.819 | 111 | OFF
+ 111.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D21 |  26.258 |   79.26 | +1.055 | 27.001 +/- 0.819 | 112 | OFF
+ 112.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D1F |  26.242 |   79.24 | +1.039 | 26.995 +/- 0.818 | 113 | OFF
+ 113.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D1D |  26.227 |   79.21 | +1.023 | 26.988 +/- 0.818 | 114 | OFF
+ 114.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D1B |  26.211 |   79.18 | +1.008 | 26.981 +/- 0.817 | 115 | OFF
+ 115.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D18 |  26.188 |   79.14 | +0.984 | 26.974 +/- 0.817 | 116 | OFF
+ 116.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D16 |  26.172 |   79.11 | +0.969 | 26.968 +/- 0.817 | 117 | OFF
+ 117.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D15 |  26.164 |   79.10 | +0.961 | 26.961 +/- 0.817 | 118 | OFF
+ 118.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D13 |  26.148 |   79.07 | +0.945 | 26.954 +/- 0.817 | 119 | OFF
+ 119.2 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D12 |  26.141 |   79.05 | +0.938 | 26.947 +/- 0.817 | 120 | OFF
+ 120.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D11 |  26.133 |   79.04 | +0.930 | 26.940 +/- 0.817 | 121 | OFF
+ 121.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D0E |  26.109 |   79.00 | +0.906 | 26.934 +/- 0.817 | 122 | OFF
+ 122.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D0D |  26.102 |   78.98 | +0.898 | 26.927 +/- 0.817 | 123 | OFF
+ 123.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D0B |  26.086 |   78.95 | +0.883 | 26.920 +/- 0.817 | 124 | OFF
+ 124.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D09 |  26.070 |   78.93 | +0.867 | 26.913 +/- 0.817 | 125 | OFF
+ 125.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D08 |  26.062 |   78.91 | +0.859 | 26.906 +/- 0.818 | 126 | OFF
+ 126.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D07 |  26.055 |   78.90 | +0.852 | 26.900 +/- 0.818 | 127 | OFF
+ 127.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D05 |  26.039 |   78.87 | +0.836 | 26.893 +/- 0.818 | 128 | OFF
+ 128.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D04 |  26.031 |   78.86 | +0.828 | 26.886 +/- 0.818 | 129 | OFF
+ 129.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D03 |  26.023 |   78.84 | +0.820 | 26.880 +/- 0.819 | 130 | OFF
+ 130.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D02 |  26.016 |   78.83 | +0.812 | 26.873 +/- 0.819 | 131 | OFF
+ 131.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D00 |  26.000 |   78.80 | +0.797 | 26.867 +/- 0.820 | 132 | OFF
+ 132.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0D00 |  26.000 |   78.80 | +0.797 | 26.860 +/- 0.820 | 133 | OFF
+ 133.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CFE |  25.984 |   78.77 | +0.781 | 26.853 +/- 0.820 | 134 | OFF
+ 134.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CFD |  25.977 |   78.76 | +0.773 | 26.847 +/- 0.821 | 135 | OFF
+ 135.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CFC |  25.969 |   78.74 | +0.766 | 26.841 +/- 0.821 | 136 | OFF
+ 136.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CFB |  25.961 |   78.73 | +0.758 | 26.834 +/- 0.822 | 137 | OFF
+ 137.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CFA |  25.953 |   78.72 | +0.750 | 26.828 +/- 0.822 | 138 | OFF
+ 138.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CF9 |  25.945 |   78.70 | +0.742 | 26.821 +/- 0.822 | 139 | OFF
+ 139.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CF8 |  25.938 |   78.69 | +0.734 | 26.815 +/- 0.823 | 140 | OFF
+ 140.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CF6 |  25.922 |   78.66 | +0.719 | 26.809 +/- 0.823 | 141 | OFF
+ 141.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CF6 |  25.922 |   78.66 | +0.719 | 26.802 +/- 0.824 | 142 | OFF
+ 142.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CF5 |  25.914 |   78.65 | +0.711 | 26.796 +/- 0.824 | 143 | OFF
+ 143.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CF5 |  25.914 |   78.65 | +0.711 | 26.790 +/- 0.825 | 144 | OFF
+ 144.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CF3 |  25.898 |   78.62 | +0.695 | 26.784 +/- 0.825 | 145 | OFF
+ 145.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CF2 |  25.891 |   78.60 | +0.688 | 26.778 +/- 0.826 | 146 | OFF
+ 146.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CF1 |  25.883 |   78.59 | +0.680 | 26.772 +/- 0.826 | 147 | OFF
+ 147.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CF1 |  25.883 |   78.59 | +0.680 | 26.766 +/- 0.826 | 148 | OFF
+ 148.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CEF |  25.867 |   78.56 | +0.664 | 26.760 +/- 0.827 | 149 | OFF
+ 149.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CEF |  25.867 |   78.56 | +0.664 | 26.754 +/- 0.827 | 150 | OFF
+ 150.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CEE |  25.859 |   78.55 | +0.656 | 26.748 +/- 0.828 | 151 | OFF
+ 151.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CED |  25.852 |   78.53 | +0.648 | 26.742 +/- 0.828 | 152 | OFF
+ 152.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CED |  25.852 |   78.53 | +0.648 | 26.736 +/- 0.829 | 153 | OFF
+ 153.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CEC |  25.844 |   78.52 | +0.641 | 26.730 +/- 0.829 | 154 | OFF
+ 154.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CEB |  25.836 |   78.50 | +0.633 | 26.725 +/- 0.829 | 155 | OFF
+ 155.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CEA |  25.828 |   78.49 | +0.625 | 26.719 +/- 0.830 | 156 | OFF
+ 156.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CEA |  25.828 |   78.49 | +0.625 | 26.713 +/- 0.830 | 157 | OFF
+ 157.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE9 |  25.820 |   78.48 | +0.617 | 26.708 +/- 0.831 | 158 | OFF
+ 158.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE8 |  25.812 |   78.46 | +0.609 | 26.702 +/- 0.831 | 159 | OFF
+ 159.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE8 |  25.812 |   78.46 | +0.609 | 26.696 +/- 0.831 | 160 | OFF
+ 160.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE7 |  25.805 |   78.45 | +0.602 | 26.691 +/- 0.832 | 161 | OFF
+ 161.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE6 |  25.797 |   78.43 | +0.594 | 26.685 +/- 0.832 | 162 | OFF
+ 162.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE6 |  25.797 |   78.43 | +0.594 | 26.680 +/- 0.833 | 163 | OFF
+ 163.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE5 |  25.789 |   78.42 | +0.586 | 26.674 +/- 0.833 | 164 | OFF
+ 164.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE6 |  25.797 |   78.43 | +0.594 | 26.669 +/- 0.833 | 165 | OFF
+ 165.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE5 |  25.789 |   78.42 | +0.586 | 26.664 +/- 0.833 | 166 | OFF
+ 166.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE4 |  25.781 |   78.41 | +0.578 | 26.658 +/- 0.834 | 167 | OFF
+ 167.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE3 |  25.773 |   78.39 | +0.570 | 26.653 +/- 0.834 | 168 | OFF
+ 168.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE2 |  25.766 |   78.38 | +0.562 | 26.648 +/- 0.834 | 169 | OFF
+ 169.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE1 |  25.758 |   78.36 | +0.555 | 26.643 +/- 0.835 | 170 | OFF
+ 170.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE1 |  25.758 |   78.36 | +0.555 | 26.638 +/- 0.835 | 171 | OFF
+ 171.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE0 |  25.750 |   78.35 | +0.547 | 26.632 +/- 0.835 | 172 | OFF
+ 172.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CE0 |  25.750 |   78.35 | +0.547 | 26.627 +/- 0.836 | 173 | OFF
+ 173.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CDF |  25.742 |   78.34 | +0.539 | 26.622 +/- 0.836 | 174 | OFF
+ 174.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CDE |  25.734 |   78.32 | +0.531 | 26.617 +/- 0.836 | 175 | OFF
+ 175.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CDE |  25.734 |   78.32 | +0.531 | 26.612 +/- 0.836 | 176 | OFF
+ 176.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CDD |  25.727 |   78.31 | +0.523 | 26.607 +/- 0.837 | 177 | OFF
+ 177.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CDC |  25.719 |   78.29 | +0.516 | 26.602 +/- 0.837 | 178 | OFF
+ 178.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CDC |  25.719 |   78.29 | +0.516 | 26.597 +/- 0.837 | 179 | OFF
+ 179.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CDB |  25.711 |   78.28 | +0.508 | 26.592 +/- 0.837 | 180 | OFF
+ 180.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CDB |  25.711 |   78.28 | +0.508 | 26.587 +/- 0.838 | 181 | OFF
+ 181.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD9 |  25.695 |   78.25 | +0.492 | 26.583 +/- 0.838 | 182 | OFF
+ 182.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD9 |  25.695 |   78.25 | +0.492 | 26.578 +/- 0.838 | 183 | OFF
+ 183.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD9 |  25.695 |   78.25 | +0.492 | 26.573 +/- 0.838 | 184 | OFF
+ 184.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD8 |  25.688 |   78.24 | +0.484 | 26.568 +/- 0.839 | 185 | OFF
+ 185.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD8 |  25.688 |   78.24 | +0.484 | 26.563 +/- 0.839 | 186 | OFF
+ 186.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD7 |  25.680 |   78.22 | +0.477 | 26.559 +/- 0.839 | 187 | OFF
+ 187.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD7 |  25.680 |   78.22 | +0.477 | 26.554 +/- 0.839 | 188 | OFF
+ 188.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD7 |  25.680 |   78.22 | +0.477 | 26.549 +/- 0.840 | 189 | OFF
+ 189.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD6 |  25.672 |   78.21 | +0.469 | 26.545 +/- 0.840 | 190 | OFF
+ 190.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD6 |  25.672 |   78.21 | +0.469 | 26.540 +/- 0.840 | 191 | OFF
+ 191.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD6 |  25.672 |   78.21 | +0.469 | 26.536 +/- 0.840 | 192 | OFF
+ 192.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD5 |  25.664 |   78.20 | +0.461 | 26.531 +/- 0.840 | 193 | OFF
+ 193.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD5 |  25.664 |   78.20 | +0.461 | 26.527 +/- 0.840 | 194 | OFF
+ 194.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD5 |  25.664 |   78.20 | +0.461 | 26.522 +/- 0.840 | 195 | OFF
+ 195.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD3 |  25.648 |   78.17 | +0.445 | 26.518 +/- 0.841 | 196 | OFF
+ 196.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD5 |  25.664 |   78.20 | +0.461 | 26.513 +/- 0.841 | 197 | OFF
+ 197.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD4 |  25.656 |   78.18 | +0.453 | 26.509 +/- 0.841 | 198 | OFF
+ 198.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD3 |  25.648 |   78.17 | +0.445 | 26.505 +/- 0.841 | 199 | OFF
+ 199.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD3 |  25.648 |   78.17 | +0.445 | 26.500 +/- 0.841 | 200 | OFF
+ 200.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD3 |  25.648 |   78.17 | +0.445 | 26.496 +/- 0.841 | 201 | OFF
+ 201.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD2 |  25.641 |   78.15 | +0.438 | 26.492 +/- 0.841 | 202 | OFF
+ 202.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD2 |  25.641 |   78.15 | +0.438 | 26.488 +/- 0.841 | 203 | OFF
+ 203.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD2 |  25.641 |   78.15 | +0.438 | 26.484 +/- 0.841 | 204 | OFF
+ 204.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD1 |  25.633 |   78.14 | +0.430 | 26.479 +/- 0.841 | 205 | OFF
+ 205.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD1 |  25.633 |   78.14 | +0.430 | 26.475 +/- 0.841 | 206 | OFF
+ 206.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD1 |  25.633 |   78.14 | +0.430 | 26.471 +/- 0.841 | 207 | OFF
+ 207.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD1 |  25.633 |   78.14 | +0.430 | 26.467 +/- 0.841 | 208 | OFF
+ 208.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD0 |  25.625 |   78.12 | +0.422 | 26.463 +/- 0.841 | 209 | OFF
+ 209.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCF |  25.617 |   78.11 | +0.414 | 26.459 +/- 0.841 | 210 | OFF
+ 210.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD0 |  25.625 |   78.12 | +0.422 | 26.455 +/- 0.841 | 211 | OFF
+ 211.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CD0 |  25.625 |   78.12 | +0.422 | 26.451 +/- 0.841 | 212 | OFF
+ 212.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCF |  25.617 |   78.11 | +0.414 | 26.447 +/- 0.841 | 213 | OFF
+ 213.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCF |  25.617 |   78.11 | +0.414 | 26.444 +/- 0.841 | 214 | OFF
+ 214.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCE |  25.609 |   78.10 | +0.406 | 26.440 +/- 0.841 | 215 | OFF
+ 215.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCE |  25.609 |   78.10 | +0.406 | 26.436 +/- 0.841 | 216 | OFF
+ 216.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCE |  25.609 |   78.10 | +0.406 | 26.432 +/- 0.841 | 217 | OFF
+ 217.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCE |  25.609 |   78.10 | +0.406 | 26.428 +/- 0.841 | 218 | OFF
+ 218.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCD |  25.602 |   78.08 | +0.398 | 26.424 +/- 0.841 | 219 | OFF
+ 219.3 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCD |  25.602 |   78.08 | +0.398 | 26.421 +/- 0.840 | 220 | OFF
+ 220.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCD |  25.602 |   78.08 | +0.398 | 26.417 +/- 0.840 | 221 | OFF
+ 221.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCC |  25.594 |   78.07 | +0.391 | 26.413 +/- 0.840 | 222 | OFF
+ 222.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCB |  25.586 |   78.05 | +0.383 | 26.410 +/- 0.840 | 223 | OFF
+ 223.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCB |  25.586 |   78.05 | +0.383 | 26.406 +/- 0.840 | 224 | OFF
+ 224.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCB |  25.586 |   78.05 | +0.383 | 26.402 +/- 0.840 | 225 | OFF
+ 225.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCB |  25.586 |   78.05 | +0.383 | 26.399 +/- 0.840 | 226 | OFF
+ 226.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCA |  25.578 |   78.04 | +0.375 | 26.395 +/- 0.840 | 227 | OFF
+ 227.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCA |  25.578 |   78.04 | +0.375 | 26.391 +/- 0.840 | 228 | OFF
+ 228.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CCA |  25.578 |   78.04 | +0.375 | 26.388 +/- 0.840 | 229 | OFF
+ 229.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC9 |  25.570 |   78.03 | +0.367 | 26.384 +/- 0.839 | 230 | OFF
+ 230.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC9 |  25.570 |   78.03 | +0.367 | 26.381 +/- 0.839 | 231 | OFF
+ 231.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC9 |  25.570 |   78.03 | +0.367 | 26.377 +/- 0.839 | 232 | OFF
+ 232.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC8 |  25.562 |   78.01 | +0.359 | 26.374 +/- 0.839 | 233 | OFF
+ 233.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC8 |  25.562 |   78.01 | +0.359 | 26.370 +/- 0.839 | 234 | OFF
+ 234.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC8 |  25.562 |   78.01 | +0.359 | 26.367 +/- 0.839 | 235 | OFF
+ 235.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC7 |  25.555 |   78.00 | +0.352 | 26.364 +/- 0.839 | 236 | OFF
+ 236.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC7 |  25.555 |   78.00 | +0.352 | 26.360 +/- 0.839 | 237 | OFF
+ 237.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC7 |  25.555 |   78.00 | +0.352 | 26.357 +/- 0.838 | 238 | OFF
+ 238.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC7 |  25.555 |   78.00 | +0.352 | 26.353 +/- 0.838 | 239 | OFF
+ 239.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC6 |  25.547 |   77.98 | +0.344 | 26.350 +/- 0.838 | 240 | OFF
+ 240.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC5 |  25.539 |   77.97 | +0.336 | 26.347 +/- 0.838 | 241 | OFF
+ 241.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC5 |  25.539 |   77.97 | +0.336 | 26.343 +/- 0.838 | 242 | OFF
+ 242.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC4 |  25.531 |   77.96 | +0.328 | 26.340 +/- 0.838 | 243 | OFF
+ 243.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC4 |  25.531 |   77.96 | +0.328 | 26.337 +/- 0.838 | 244 | OFF
+ 244.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC4 |  25.531 |   77.96 | +0.328 | 26.333 +/- 0.838 | 245 | OFF
+ 245.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC3 |  25.523 |   77.94 | +0.320 | 26.330 +/- 0.837 | 246 | OFF
+ 246.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC2 |  25.516 |   77.93 | +0.312 | 26.327 +/- 0.837 | 247 | OFF
+ 247.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC2 |  25.516 |   77.93 | +0.312 | 26.323 +/- 0.837 | 248 | OFF
+ 248.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC3 |  25.523 |   77.94 | +0.320 | 26.320 +/- 0.837 | 249 | OFF
+ 249.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC3 |  25.523 |   77.94 | +0.320 | 26.317 +/- 0.837 | 250 | OFF
+ 250.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC2 |  25.516 |   77.93 | +0.312 | 26.314 +/- 0.837 | 251 | OFF
+ 251.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC2 |  25.516 |   77.93 | +0.312 | 26.311 +/- 0.837 | 252 | OFF
+ 252.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC2 |  25.516 |   77.93 | +0.312 | 26.308 +/- 0.836 | 253 | OFF
+ 253.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC2 |  25.516 |   77.93 | +0.312 | 26.304 +/- 0.836 | 254 | OFF
+ 254.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.301 +/- 0.836 | 255 | OFF
+ 255.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.298 +/- 0.836 | 256 | OFF
+ 256.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.295 +/- 0.836 | 257 | OFF
+ 257.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.292 +/- 0.836 | 258 | OFF
+ 258.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.289 +/- 0.835 | 259 | OFF
+ 259.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.286 +/- 0.835 | 260 | OFF
+ 260.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC2 |  25.516 |   77.93 | +0.312 | 26.283 +/- 0.835 | 261 | OFF
+ 261.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.280 +/- 0.835 | 262 | OFF
+ 262.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.277 +/- 0.834 | 263 | OFF
+ 263.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.274 +/- 0.834 | 264 | OFF
+ 264.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.271 +/- 0.834 | 265 | OFF
+ 265.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC2 |  25.516 |   77.93 | +0.312 | 26.269 +/- 0.834 | 266 | OFF
+ 266.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC2 |  25.516 |   77.93 | +0.312 | 26.266 +/- 0.833 | 267 | OFF
+ 267.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.263 +/- 0.833 | 268 | OFF
+ 268.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.260 +/- 0.833 | 269 | OFF
+ 269.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.257 +/- 0.833 | 270 | OFF
+ 270.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.255 +/- 0.832 | 271 | OFF
+ 271.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.252 +/- 0.832 | 272 | OFF
+ 272.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC0 |  25.500 |   77.90 | +0.297 | 26.249 +/- 0.832 | 273 | OFF
+ 273.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC1 |  25.508 |   77.91 | +0.305 | 26.246 +/- 0.831 | 274 | OFF
+ 274.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC0 |  25.500 |   77.90 | +0.297 | 26.244 +/- 0.831 | 275 | OFF
+ 275.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC0 |  25.500 |   77.90 | +0.297 | 26.241 +/- 0.831 | 276 | OFF
+ 276.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC0 |  25.500 |   77.90 | +0.297 | 26.238 +/- 0.830 | 277 | OFF
+ 277.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC0 |  25.500 |   77.90 | +0.297 | 26.236 +/- 0.830 | 278 | OFF
+ 278.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC0 |  25.500 |   77.90 | +0.297 | 26.233 +/- 0.830 | 279 | OFF
+ 279.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC0 |  25.500 |   77.90 | +0.297 | 26.230 +/- 0.829 | 280 | OFF
+ 280.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC0 |  25.500 |   77.90 | +0.297 | 26.228 +/- 0.829 | 281 | OFF
+ 281.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC0 |  25.500 |   77.90 | +0.297 | 26.225 +/- 0.829 | 282 | OFF
+ 282.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC0 |  25.500 |   77.90 | +0.297 | 26.223 +/- 0.828 | 283 | OFF
+ 283.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC0 |  25.500 |   77.90 | +0.297 | 26.220 +/- 0.828 | 284 | OFF
+ 284.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CC0 |  25.500 |   77.90 | +0.297 | 26.218 +/- 0.828 | 285 | OFF
+ 285.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBF |  25.492 |   77.89 | +0.289 | 26.215 +/- 0.827 | 286 | OFF
+ 286.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBF |  25.492 |   77.89 | +0.289 | 26.213 +/- 0.827 | 287 | OFF
+ 287.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBE |  25.484 |   77.87 | +0.281 | 26.210 +/- 0.827 | 288 | OFF
+ 288.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBE |  25.484 |   77.87 | +0.281 | 26.207 +/- 0.826 | 289 | OFF
+ 289.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBE |  25.484 |   77.87 | +0.281 | 26.205 +/- 0.826 | 290 | OFF
+ 290.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBE |  25.484 |   77.87 | +0.281 | 26.203 +/- 0.826 | 291 | OFF
+ 291.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBD |  25.477 |   77.86 | +0.273 | 26.200 +/- 0.825 | 292 | OFF
+ 292.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBE |  25.484 |   77.87 | +0.281 | 26.198 +/- 0.825 | 293 | OFF
+ 293.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBD |  25.477 |   77.86 | +0.273 | 26.195 +/- 0.825 | 294 | OFF
+ 294.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBD |  25.477 |   77.86 | +0.273 | 26.193 +/- 0.824 | 295 | OFF
+ 295.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBC |  25.469 |   77.84 | +0.266 | 26.190 +/- 0.824 | 296 | OFF
+ 296.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBC |  25.469 |   77.84 | +0.266 | 26.188 +/- 0.824 | 297 | OFF
+ 297.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBC |  25.469 |   77.84 | +0.266 | 26.185 +/- 0.823 | 298 | OFF
+ 298.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBC |  25.469 |   77.84 | +0.266 | 26.183 +/- 0.823 | 299 | OFF
+ 299.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBB |  25.461 |   77.83 | +0.258 | 26.181 +/- 0.823 | 300 | OFF
+ 300.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBB |  25.461 |   77.83 | +0.258 | 26.178 +/- 0.822 | 301 | OFF
+ 301.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBB |  25.461 |   77.83 | +0.258 | 26.176 +/- 0.822 | 302 | OFF
+ 302.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBB |  25.461 |   77.83 | +0.258 | 26.173 +/- 0.822 | 303 | OFF
+ 303.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBA |  25.453 |   77.82 | +0.250 | 26.171 +/- 0.821 | 304 | OFF
+ 304.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBB |  25.461 |   77.83 | +0.258 | 26.169 +/- 0.821 | 305 | OFF
+ 305.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBA |  25.453 |   77.82 | +0.250 | 26.166 +/- 0.821 | 306 | OFF
+ 306.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB9 |  25.445 |   77.80 | +0.242 | 26.164 +/- 0.820 | 307 | OFF
+ 307.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBB |  25.461 |   77.83 | +0.258 | 26.162 +/- 0.820 | 308 | OFF
+ 308.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBA |  25.453 |   77.82 | +0.250 | 26.160 +/- 0.820 | 309 | OFF
+ 309.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBA |  25.453 |   77.82 | +0.250 | 26.157 +/- 0.819 | 310 | OFF
+ 310.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBA |  25.453 |   77.82 | +0.250 | 26.155 +/- 0.819 | 311 | OFF
+ 311.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB9 |  25.445 |   77.80 | +0.242 | 26.153 +/- 0.819 | 312 | OFF
+ 312.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBA |  25.453 |   77.82 | +0.250 | 26.150 +/- 0.818 | 313 | OFF
+ 313.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBA |  25.453 |   77.82 | +0.250 | 26.148 +/- 0.818 | 314 | OFF
+ 314.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB9 |  25.445 |   77.80 | +0.242 | 26.146 +/- 0.818 | 315 | OFF
+ 315.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CBB |  25.461 |   77.83 | +0.258 | 26.144 +/- 0.817 | 316 | OFF
+ 316.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB8 |  25.438 |   77.79 | +0.234 | 26.142 +/- 0.817 | 317 | OFF
+ 317.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB9 |  25.445 |   77.80 | +0.242 | 26.139 +/- 0.817 | 318 | OFF
+ 318.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB9 |  25.445 |   77.80 | +0.242 | 26.137 +/- 0.816 | 319 | OFF
+ 319.4 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB8 |  25.438 |   77.79 | +0.234 | 26.135 +/- 0.816 | 320 | OFF
+ 320.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB9 |  25.445 |   77.80 | +0.242 | 26.133 +/- 0.815 | 321 | OFF
+ 321.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB8 |  25.438 |   77.79 | +0.234 | 26.131 +/- 0.815 | 322 | OFF
+ 322.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB9 |  25.445 |   77.80 | +0.242 | 26.129 +/- 0.815 | 323 | OFF
+ 323.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB8 |  25.438 |   77.79 | +0.234 | 26.126 +/- 0.814 | 324 | OFF
+ 324.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB8 |  25.438 |   77.79 | +0.234 | 26.124 +/- 0.814 | 325 | OFF
+ 325.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB8 |  25.438 |   77.79 | +0.234 | 26.122 +/- 0.814 | 326 | OFF
+ 326.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB7 |  25.430 |   77.77 | +0.227 | 26.120 +/- 0.813 | 327 | OFF
+ 327.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB7 |  25.430 |   77.77 | +0.227 | 26.118 +/- 0.813 | 328 | OFF
+ 328.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB7 |  25.430 |   77.77 | +0.227 | 26.116 +/- 0.813 | 329 | OFF
+ 329.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB6 |  25.422 |   77.76 | +0.219 | 26.114 +/- 0.812 | 330 | OFF
+ 330.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB6 |  25.422 |   77.76 | +0.219 | 26.112 +/- 0.812 | 331 | OFF
+ 331.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB7 |  25.430 |   77.77 | +0.227 | 26.110 +/- 0.812 | 332 | OFF
+ 332.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB6 |  25.422 |   77.76 | +0.219 | 26.108 +/- 0.811 | 333 | OFF
+ 333.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB6 |  25.422 |   77.76 | +0.219 | 26.106 +/- 0.811 | 334 | OFF
+ 334.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB6 |  25.422 |   77.76 | +0.219 | 26.104 +/- 0.811 | 335 | OFF
+ 335.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB6 |  25.422 |   77.76 | +0.219 | 26.102 +/- 0.810 | 336 | OFF
+ 336.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB6 |  25.422 |   77.76 | +0.219 | 26.099 +/- 0.810 | 337 | OFF
+ 337.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB5 |  25.414 |   77.75 | +0.211 | 26.097 +/- 0.809 | 338 | OFF
+ 338.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB5 |  25.414 |   77.75 | +0.211 | 26.095 +/- 0.809 | 339 | OFF
+ 339.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB5 |  25.414 |   77.75 | +0.211 | 26.093 +/- 0.809 | 340 | OFF
+ 340.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB5 |  25.414 |   77.75 | +0.211 | 26.091 +/- 0.808 | 341 | OFF
+ 341.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB5 |  25.414 |   77.75 | +0.211 | 26.089 +/- 0.808 | 342 | OFF
+ 342.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB4 |  25.406 |   77.73 | +0.203 | 26.087 +/- 0.808 | 343 | OFF
+ 343.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB4 |  25.406 |   77.73 | +0.203 | 26.086 +/- 0.807 | 344 | OFF
+ 344.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB5 |  25.414 |   77.75 | +0.211 | 26.084 +/- 0.807 | 345 | OFF
+ 345.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB3 |  25.398 |   77.72 | +0.195 | 26.082 +/- 0.807 | 346 | OFF
+ 346.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB4 |  25.406 |   77.73 | +0.203 | 26.080 +/- 0.806 | 347 | OFF
+ 347.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB3 |  25.398 |   77.72 | +0.195 | 26.078 +/- 0.806 | 348 | OFF
+ 348.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB3 |  25.398 |   77.72 | +0.195 | 26.076 +/- 0.806 | 349 | OFF
+ 349.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB2 |  25.391 |   77.70 | +0.188 | 26.074 +/- 0.805 | 350 | OFF
+ 350.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB2 |  25.391 |   77.70 | +0.188 | 26.072 +/- 0.805 | 351 | OFF
+ 351.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB1 |  25.383 |   77.69 | +0.180 | 26.070 +/- 0.805 | 352 | OFF
+ 352.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB1 |  25.383 |   77.69 | +0.180 | 26.068 +/- 0.804 | 353 | OFF
+ 353.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB1 |  25.383 |   77.69 | +0.180 | 26.066 +/- 0.804 | 354 | OFF
+ 354.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB1 |  25.383 |   77.69 | +0.180 | 26.064 +/- 0.804 | 355 | OFF
+ 355.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB1 |  25.383 |   77.69 | +0.180 | 26.062 +/- 0.803 | 356 | OFF
+ 356.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB0 |  25.375 |   77.68 | +0.172 | 26.060 +/- 0.803 | 357 | OFF
+ 357.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB0 |  25.375 |   77.68 | +0.172 | 26.058 +/- 0.803 | 358 | OFF
+ 358.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAF |  25.367 |   77.66 | +0.164 | 26.056 +/- 0.803 | 359 | OFF
+ 359.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CB0 |  25.375 |   77.68 | +0.172 | 26.054 +/- 0.802 | 360 | OFF
+ 360.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAF |  25.367 |   77.66 | +0.164 | 26.053 +/- 0.802 | 361 | OFF
+ 361.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAF |  25.367 |   77.66 | +0.164 | 26.051 +/- 0.802 | 362 | OFF
+ 362.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAE |  25.359 |   77.65 | +0.156 | 26.049 +/- 0.801 | 363 | OFF
+ 363.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAD |  25.352 |   77.63 | +0.148 | 26.047 +/- 0.801 | 364 | OFF
+ 364.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAD |  25.352 |   77.63 | +0.148 | 26.045 +/- 0.801 | 365 | OFF
+ 365.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAD |  25.352 |   77.63 | +0.148 | 26.043 +/- 0.801 | 366 | OFF
+ 366.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAD |  25.352 |   77.63 | +0.148 | 26.041 +/- 0.800 | 367 | OFF
+ 367.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAC |  25.344 |   77.62 | +0.141 | 26.039 +/- 0.800 | 368 | OFF
+ 368.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAC |  25.344 |   77.62 | +0.141 | 26.037 +/- 0.800 | 369 | OFF
+ 369.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAB |  25.336 |   77.60 | +0.133 | 26.036 +/- 0.799 | 370 | OFF
+ 370.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAB |  25.336 |   77.60 | +0.133 | 26.034 +/- 0.799 | 371 | OFF
+ 371.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CAA |  25.328 |   77.59 | +0.125 | 26.032 +/- 0.799 | 372 | OFF
+ 372.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA9 |  25.320 |   77.58 | +0.117 | 26.030 +/- 0.799 | 373 | OFF
+ 373.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA9 |  25.320 |   77.58 | +0.117 | 26.028 +/- 0.798 | 374 | OFF
+ 374.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA8 |  25.312 |   77.56 | +0.109 | 26.026 +/- 0.798 | 375 | OFF
+ 375.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA8 |  25.312 |   77.56 | +0.109 | 26.024 +/- 0.798 | 376 | OFF
+ 376.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA7 |  25.305 |   77.55 | +0.102 | 26.022 +/- 0.798 | 377 | OFF
+ 377.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA7 |  25.305 |   77.55 | +0.102 | 26.020 +/- 0.798 | 378 | OFF
+ 378.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA6 |  25.297 |   77.53 | +0.094 | 26.018 +/- 0.797 | 379 | OFF
+ 379.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA6 |  25.297 |   77.53 | +0.094 | 26.017 +/- 0.797 | 380 | OFF
+ 380.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA6 |  25.297 |   77.53 | +0.094 | 26.015 +/- 0.797 | 381 | OFF
+ 381.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA5 |  25.289 |   77.52 | +0.086 | 26.013 +/- 0.797 | 382 | OFF
+ 382.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA5 |  25.289 |   77.52 | +0.086 | 26.011 +/- 0.797 | 383 | OFF
+ 383.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA5 |  25.289 |   77.52 | +0.086 | 26.009 +/- 0.797 | 384 | OFF
+ 384.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA5 |  25.289 |   77.52 | +0.086 | 26.007 +/- 0.796 | 385 | OFF
+ 385.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA4 |  25.281 |   77.51 | +0.078 | 26.005 +/- 0.796 | 386 | OFF
+ 386.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA4 |  25.281 |   77.51 | +0.078 | 26.003 +/- 0.796 | 387 | OFF
+ 387.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA4 |  25.281 |   77.51 | +0.078 | 26.001 +/- 0.796 | 388 | OFF
+ 388.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA4 |  25.281 |   77.51 | +0.078 | 26.000 +/- 0.796 | 389 | OFF
+ 389.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA4 |  25.281 |   77.51 | +0.078 | 25.998 +/- 0.795 | 390 | OFF
+ 390.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA3 |  25.273 |   77.49 | +0.070 | 25.996 +/- 0.795 | 391 | OFF
+ 391.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA3 |  25.273 |   77.49 | +0.070 | 25.994 +/- 0.795 | 392 | OFF
+ 392.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA3 |  25.273 |   77.49 | +0.070 | 25.992 +/- 0.795 | 393 | OFF
+ 393.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA2 |  25.266 |   77.48 | +0.062 | 25.990 +/- 0.795 | 394 | OFF
+ 394.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA2 |  25.266 |   77.48 | +0.062 | 25.989 +/- 0.795 | 395 | OFF
+ 395.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA1 |  25.258 |   77.46 | +0.055 | 25.987 +/- 0.794 | 396 | OFF
+ 396.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA1 |  25.258 |   77.46 | +0.055 | 25.985 +/- 0.794 | 397 | OFF
+ 397.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA1 |  25.258 |   77.46 | +0.055 | 25.983 +/- 0.794 | 398 | OFF
+ 398.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA1 |  25.258 |   77.46 | +0.055 | 25.981 +/- 0.794 | 399 | OFF
+ 399.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA0 |  25.250 |   77.45 | +0.047 | 25.979 +/- 0.794 | 400 | OFF
+ 400.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA0 |  25.250 |   77.45 | +0.047 | 25.978 +/- 0.794 | 401 | OFF
+ 401.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA0 |  25.250 |   77.45 | +0.047 | 25.976 +/- 0.793 | 402 | OFF
+ 402.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9F |  25.242 |   77.44 | +0.039 | 25.974 +/- 0.793 | 403 | OFF
+ 403.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9F |  25.242 |   77.44 | +0.039 | 25.972 +/- 0.793 | 404 | OFF
+ 404.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9E |  25.234 |   77.42 | +0.031 | 25.970 +/- 0.793 | 405 | OFF
+ 405.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9E |  25.234 |   77.42 | +0.031 | 25.969 +/- 0.793 | 406 | OFF
+ 406.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9D |  25.227 |   77.41 | +0.023 | 25.967 +/- 0.793 | 407 | OFF
+ 407.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9E |  25.234 |   77.42 | +0.031 | 25.965 +/- 0.793 | 408 | OFF
+ 408.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9D |  25.227 |   77.41 | +0.023 | 25.963 +/- 0.792 | 409 | OFF
+ 409.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9D |  25.227 |   77.41 | +0.023 | 25.961 +/- 0.792 | 410 | OFF
+ 410.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9D |  25.227 |   77.41 | +0.023 | 25.960 +/- 0.792 | 411 | OFF
+ 411.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9B |  25.211 |   77.38 | +0.008 | 25.958 +/- 0.792 | 412 | OFF
+ 412.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9C |  25.219 |   77.39 | +0.016 | 25.956 +/- 0.792 | 413 | OFF
+ 413.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9B |  25.211 |   77.38 | +0.008 | 25.954 +/- 0.792 | 414 | OFF
+ 414.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9B |  25.211 |   77.38 | +0.008 | 25.952 +/- 0.792 | 415 | OFF
+ 415.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9C |  25.219 |   77.39 | +0.016 | 25.951 +/- 0.792 | 416 | OFF
+ 416.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9C |  25.219 |   77.39 | +0.016 | 25.949 +/- 0.791 | 417 | OFF
+ 417.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9B |  25.211 |   77.38 | +0.008 | 25.947 +/- 0.791 | 418 | OFF
+ 418.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9C |  25.219 |   77.39 | +0.016 | 25.945 +/- 0.791 | 419 | OFF
+ 419.5 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9D |  25.227 |   77.41 | +0.023 | 25.944 +/- 0.791 | 420 | OFF
+ 420.6 | AMBIENT   | 1SH  |  8x | 130ms | 0x0CA0 |  25.250 |   77.45 | +0.047 | 25.942 +/- 0.791 | 421 | OFF
+ 421.6 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9F |  25.242 |   77.44 | +0.039 | 25.940 +/- 0.791 | 422 | OFF
+ 422.6 | AMBIENT   | 1SH  |  8x | 130ms | 0x0C9F |  25.242 |   77.44 | +0.039 | 25.939 +/- 0.790 | 423 | OFF
+[0;32mI (521) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (567) cpu_start: Pro cpu start user code[0m
+[0;32mI (567) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (567) app_init: Application information:[0m
+[0;32mI (568) app_init: Project name:     kxwatch_firmware[0m
+[0;32mI (568) app_init: App version:      357b9d6-dirty[0m
+[0;32mI (568) app_init: Compile time:     Dec 16 2026 22:21:24[0m
+[0;32mI (568) app_init: ELF file SHA256:  cb36f58b3...[0m
+[0;32mI (568) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (568) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (569) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (569) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (569) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (569) heap_init: At 3FC9D538 len 0004C1D8 (304 KiB): RAM[0m
+[0;32mI (569) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (569) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (570) heap_init: At 600FE058 len 00001F90 (7 KiB): RTCRAM[0m
+[0;32mI (570) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (571) spi_flash: detected chip: gd[0m
+[0;32mI (571) spi_flash: flash io: qio[0m
+[0;32mI (572) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (572) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (573) main_task: Started on CPU0[0m
+[0;32mI (574) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (575) main_task: Calling app_main()[0m

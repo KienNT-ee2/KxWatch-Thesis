@@ -571,6 +571,46 @@ static void test_dsp_bimodal_psr_rejection(void) {
            v.spec_psr, (int)v.hr_valid, (unsigned)v.sqi);
 }
 
+static void test_dsp_sub52_startup_guard_and_escape(void) {
+    kx_dsp_epoch_ctx_t dsp;
+    kx_dsp_live_vitals_t v;
+    kx_dsp_epoch_init(&dsp);
+
+    /* Part A: 3.5s startup transient at 42 BPM (e.g. post-AGC 0.6 Hz HPF ringing) must NOT fast-lock */
+    for (int i = 0; i < 175; i++) {
+        double t = (double)i / 50.0;
+        if ((i % 2) == 0) kx_dsp_feed_acc(&dsp, 0.0f, 0.0f, 1.0f, false);
+        double w = 60.0 * sin(2.0 * M_PI * (42.0 / 60.0) * t);
+        kx_dsp_feed_ppg(&dsp, (uint32_t)(158000.0 + 0.9 * w), (uint32_t)(158000.0 + w), false);
+    }
+    kx_dsp_get_live_vitals(&dsp, &v);
+    assert(v.wearing && !v.hr_valid); /* Sub-52 BPM startup ringing must NOT lock in 3.5s */
+
+    /* Part B: Real steady 46 BPM bradycardia/sleep pulse for 8.5s MUST eventually lock */
+    kx_dsp_epoch_init(&dsp);
+    for (int i = 0; i < 425; i++) {
+        double t = (double)i / 50.0;
+        if ((i % 2) == 0) kx_dsp_feed_acc(&dsp, 0.0f, 0.0f, 1.0f, false);
+        double pulse = pow(0.5 * (1.0 + sin(2.0 * M_PI * (46.0 / 60.0) * t)), 2.5) - 0.35;
+        kx_dsp_feed_ppg(&dsp, (uint32_t)(158000.0 + 90.0 * pulse), (uint32_t)(158000.0 + 140.0 * pulse), false);
+    }
+    kx_dsp_get_live_vitals(&dsp, &v);
+    assert(v.hr_valid && v.hr_bpm >= 43.0f && v.hr_bpm <= 49.0f);
+
+    /* Part C: Transition to normal 72 BPM pulse -> low_trap_escape must climb cleanly within 6.5s */
+    for (int i = 0; i < 325; i++) {
+        double t = (double)i / 50.0;
+        if ((i % 2) == 0) kx_dsp_feed_acc(&dsp, 0.0f, 0.0f, 1.0f, false);
+        double pulse = pow(0.5 * (1.0 + sin(2.0 * M_PI * (72.0 / 60.0) * t)), 2.5) - 0.35;
+        kx_dsp_feed_ppg(&dsp, (uint32_t)(158000.0 + 90.0 * pulse), (uint32_t)(158000.0 + 140.0 * pulse), false);
+    }
+    kx_dsp_get_live_vitals(&dsp, &v);
+    assert(v.hr_valid && v.hr_bpm >= 67.0f && v.hr_bpm <= 76.0f);
+
+    printf("[PASS] test_dsp_sub52_startup_guard_and_escape (42 bpm transient blocked; 46 bpm sleep locked -> escaped to %.1f bpm)\n",
+           v.hr_bpm);
+}
+
 int main(void) {
     test_protocol_and_crc();
     test_dsp_and_sleep_algo();
@@ -583,6 +623,7 @@ int main(void) {
     test_dsp_post_exercise_no_halving();
     test_dsp_light_leak_no_hr_drop();
     test_dsp_bimodal_psr_rejection();
+    test_dsp_sub52_startup_guard_and_escape();
     printf("ALL TIER-3 PURE-C HOST TESTS PASSED!\n");
     return 0;
 }

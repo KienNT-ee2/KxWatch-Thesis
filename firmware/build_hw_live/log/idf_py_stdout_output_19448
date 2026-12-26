@@ -1,0 +1,927 @@
+[0;32mI (258) esp_image: segment 3: paddr=001847ac vaddr=3fca2510 sizeESP-ROM:esp32s3-20210327[0m
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200c403
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+[0;32mI (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 22 2026 00:09:13[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (27) boot: chip revision: v0.2[0m
+[0;32mI (27) boot: efuse block revision: v1.4[0m
+[0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (27) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (28) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (28) boot: Enabling RNG early entropy source...[0m
+[0;32mI (28) boot: Partition Table:[0m
+[0;32mI (28) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (29) boot:  2 factory          factory app      00 00 00010000 00400000[0m
+[0;32mI (30) boot:  3 littlefs         Unknown data     01 82 00410000 00800000[0m
+[0;32mI (30) boot: End of partition table[0m
+[0;32mI (30) esp_image: segment 0: paddr=00010020 vaddr=3c120020 size=5dae0h (383712) map[0m
+[0;32mI (88) esp_image: segment 1: paddr=0006db08 vaddr=3fca0000 size=02510h (  9488) load[0m
+[0;32mI (90) esp_image: segment 2: paddr=00070020 vaddr=42000020 size=114784h (1132420) map[0m
+[0;32mI (258) esp_image: segment 3: paddr=001847ac vaddr=3fca2510 size=02f80h ( 12160) load[0m
+[0;32mI (261) esp_image: segment 4: paddr=00187734 vaddr=40374000 size=1bf64h (114532) load[0m
+[0;32mI (283) esp_image: segment 5: paddr=001a36a0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (283) esp_image: segment 6: paddr=001a36d0 vaddr=600fe000 size=0006ch (   108) load[0m
+[0;32mI (294) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (294) boot: Disabling RNG early entropy source...[0m
+[0;32mI (295) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (295) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (296) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (296) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (296) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (296) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (297) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (297) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (297) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (297) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (297) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (298) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (298) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (299) esp_psram: Speed: 80MHz[0m
+[0;32mI (299) cpu_start: Multicore app[0m
+[0;32mI (725) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (771) cpu_start: Pro cpu start user code[0m
+[0;32mI (771) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (772) app_init: Application information:[0m
+[0;32mI (772) app_init: Project name:     kxwatch_firmware[0m
+[0;32mI (772) app_init: App version:      877f0cc-dirty[0m
+[0;32mI (772) app_init: Compile time:     Dec 22 2026 00:10:31[0m
+[0;32mI (772) app_init: ELF file SHA256:  7e4f369cc...[0m
+[0;32mI (772) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (773) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (773) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (773) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (773) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (773) heap_init: At 3FCAC270 len 0003D4A0 (245 KiB): RAM[0m
+[0;32mI (774) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (774) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (774) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM[0m
+[0;32mI (774) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (775) spi_flash: detected chip: gd[0m
+[0;32mI (775) spi_flash: flash io: qio[0m
+[0;32mI (776) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (776) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (777) main_task: Started on CPU0[0m
+[0;32mI (778) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (779) main_task: Calling app_main()[0m
+[0;32mI (1779) kx_main: ============================================================[0m
+[0;32mI (1779) kx_main:    KxWatch Dual-Plane Firmware v1.0 (ESP32-S3-WROOM-1-N16R8)[0m
+[0;32mI (1779) kx_main:    Wakeup Cause : COLD_BOOT / RESET[0m
+[0;32mI (1779) kx_main:    Bring-up Mode: OFF | Mock Mode: OFF | Light Sleep: OFF[0m
+[0;32mI (1779) kx_main: ============================================================[0m
+[0;32mI (1780) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1780) gpio: GPIO[38]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1780) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1781) gpio: GPIO[48]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1781) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;33mW (1842) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs[0m
+[0;32mI (1843) kx_board: Hardware buses initialized (I2C0=GPIO4/5, I2C1=GPIO17/18, SPI2=GPIO11/12)[0m
+[0;32mI (1843) kx_board: ============================================================[0m
+[0;32mI (1844) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (1844) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (1844) kx_board:  Internal SRAM Free: 279 KB | Octal PSRAM: 8.00 / 8.00 MB[0m
+[0;32mI (1845) kx_board: ============================================================[0m
+[0;32mI (1845) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: DISABLED[0m
+[0;32mI (1886) kx_time: RTC slow-clock RC recalibrated (#1, cal=7356646)[0m
+[0;32mI (1886) kx_time: kx_time ready | wall=40 | synced=NO (offline fallback)[0m
+[0;32mI (1887) gpio: GPIO[39]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (1887) gpio: GPIO[39]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1888) kx_buz_key: Hotkey initialized on GPIO39 (PCB BTN_HOTKEY) | idle_level=1 (expected 1)[0m
+[0;32mI (1909) kx_portal: Net config ready | SSID='Ly Hung' | Backend='http://192.168.1.100:8000/api/v1/sessions/binary' | MQTT='mqtt://192.168.1.100:1883'[0m
+[0;32mI (1924) kx_storage: LittleFS mounted at /littlefs | Used: 12 KB / 8192 KB[0m
+[0;32mI (2566) kx_storage: Boot Crash Recovery: all .kxb files clean[0m
+[0;32mI (2567) kx_sys_fsm: sys_fsm_task running on Core 0 (Prio 6)[0m
+[0;32mI (2567) kx_storage: storage_sync_task running on Core 0 (Prio 4) | Buffer=8 epochs (256B) | WiFiSync=REAL_HTTP_MQTT[0m
+[0;32mI (2568) kx_ui: ui_task running on Core 1 (Prio 3) | Single-Owner SPI2 + I2C1 (LVGL v9)[0m
+[0;32mI (2568) kx_acq: sensor_acq_task running on Core 0 (Prio 7) | Mode=I2C_NUM_0_HW[0m
+[0;32mI (2568) kx_dsp_task: dsp_epoch_task running on Core 0 (Prio 5) | Epoch=30s | A3_ML=ON[0m
+[1;31mE (2569) kx_lis2dw12: LIS2DW12 not found at 7-bit 0x19 (8-bit 0x32/0x33) or 0x18 (8-bit 0x30/0x31) @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[0;32mI (2568) gpio: GPIO[9]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (2568) kx_main: All 5 Dual-Plane FreeRTOS tasks launched cleanly.[0m
+[1;31mE (2570) kx_max30102: MAX30102 not found at 7-bit 0x57 @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[0;32mI (2570) gpio: GPIO[14]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (2571) main_task: Returned from app_main()[0m
+[1;31mE (2571) kx_tmp117: TMP117 not found at 7-bit 0x48 @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[0;32mI (2571) kx_acq: I2C0 sensors init: LIS2DW12=ABSENT (bypassed) | MAX30102=ABSENT (bypassed) | TMP117=ABSENT (bypassed)[0m
+[0;33mW (2571) kx_acq: LIS2DW12 not detected -> running in PPG+TEMP degraded mode (ACC=0, EXT1 Deep Sleep disabled)[0m
+[1;31mE (2572) gpio: gpio_install_isr_service(504): GPIO isr service already installed[0m
+[0;32mI (3023) kx_st7789: ST7789V2 initialized (240x280, y_off=20 @ 20 MHz)[0m
+[0;32mI (3139) kx_cst816t: CST816T ChipID = 0xB5[0m
+[0;32mI (3139) gpio: GPIO[8]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[1;31mE (3139) gpio: gpio_install_isr_service(504): GPIO isr service already installed[0m
+[0;32mI (3143) kx_ui_port: LVGL v9.6.1 port initialized (240x280, partial buf 18 KB x 2)[0m
+
+--- KxWatch Interactive Console (HW_LIVE_MODE) ---
+  s : Toggle SLEEP_MONITORING (TIB_START / TIB_END -> SYNC_BATCH)
+  y : Force SYNC_BATCH now (upload pending .kxb + MQTT status/cmd)
+  p : Peek 5s (when in SLEEP_MONITORING)
+  a : Trigger ALERT_SOS (24B binary packet over MQTT QoS 1)
+  l : List & verify saved .kxb files on LittleFS
+  w : Toggle Wi-Fi Setup Portal (SoftAP KxWatch-Setup @ 192.168.4.1)
+  t : Print FSM state, Battery, RTC Time, Sensors, Thresholds
+  u : Sync wall-clock to sample UTC (1795820400) [offline test]
+  h : Show this help menu
+---------------------------------------------
+[0;32mI (10816) kx_ui_scr: UI SYNC NOW tapped[0m
+[0;32mI (10817) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SYNC_BATCH[0m
+[0;32mI (10851) kx_storage: SYNC_BATCH | Found 16 pending .kxb file(s) on LittleFS[0m
+[0;32mI (10854) pp: pp rom version: e7ae62f[0m
+[0;32mI (10854) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (10856) wifi:wifi driver task: 3fcd6910, prio:23, stack:6656, core=0[0m
+[0;32mI (10868) wifi:wifi firmware version: e8ce6e2[0m
+[0;32mI (10868) wifi:wifi certification version: v7.0[0m
+[0;32mI (10869) wifi:config NVS flash: enabled[0m
+[0;32mI (10869) wifi:config nano formatting: disabled[0m
+[0;32mI (10869) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (10870) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (10870) wifi:Init management short buffer num: 32[0m
+[0;32mI (10870) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (10870) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (10871) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (10871) wifi:Init static rx buffer num: 10[0m
+[0;32mI (10871) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (10872) wifi_init: rx ba win: 6[0m
+[0;32mI (10873) wifi_init: accept mbox: 6[0m
+[0;32mI (10873) wifi_init: tcpip mbox: 32[0m
+[0;32mI (10873) wifi_init: udp mbox: 6[0m
+[0;32mI (10873) wifi_init: tcp mbox: 6[0m
+[0;32mI (10873) wifi_init: tcp tx win: 5760[0m
+[0;32mI (10873) wifi_init: tcp rx win: 5760[0m
+[0;32mI (10873) wifi_init: tcp mss: 1440[0m
+[0;32mI (10873) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (10874) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (10874) kx_storage: Wi-Fi connecting to 'Ly Hung'...[0m
+[0;33mW (10874) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (10888) phy_init: phy_version 701,f4f1da3a,Mar  3 2025,15:50:10[0m
+[0;32mI (10923) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (10923) wifi:enable tsf[0m
+[0;32mI (10934) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (10934) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (10944) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (10973) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (11009) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (11010) wifi:security: WPA2-PSK, phy: bgn, rssi: -61[0m
+[0;32mI (11013) wifi:pm start, type: 1[0m
+
+[0;32mI (11013) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (11014) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (11022) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (11050) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (12076) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;33mW (12087) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820400.kxb[0m
+[0;33mW (12102) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820401.kxb[0m
+[0;33mW (12117) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820402.kxb[0m
+[0;33mW (12135) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820403.kxb[0m
+[0;33mW (12151) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820404.kxb[0m
+[0;33mW (12169) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820405.kxb[0m
+[0;33mW (12187) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820406.kxb[0m
+[0;33mW (12205) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820407.kxb[0m
+[0;33mW (12224) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820408.kxb[0m
+[0;33mW (12242) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820409.kxb[0m
+[0;33mW (12260) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820410.kxb[0m
+[0;33mW (12520) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820411.kxb[0m
+[0;33mW (12527) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820412.kxb[0m
+[0;33mW (12535) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820413.kxb[0m
+[0;33mW (12543) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820414.kxb[0m
+[0;33mW (12551) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820415.kxb[0m
+[0;32mI (12566) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;33mW (16557) kx_storage: MQTT broker unreachable at mqtt://192.168.1.100:1883 (continuing)[0m
+[1;31mE (16558) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (16558) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (16558) mqtt_client: Error transport connect[0m
+[0;32mI (21559) wifi:state: run -> init (0x0)[0m
+[0;32mI (21561) wifi:pm stop, total sleep time: 9057847 us / 10548268 us[0m
+
+[0;32mI (21562) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (21562) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (21562) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (21593) wifi:flush txq[0m
+[0;32mI (21593) wifi:stop sw txq[0m
+[0;32mI (21593) wifi:lmac stop hw txq[0m
+[0;32mI (21594) kx_sys_fsm: SYNC_DONE (ok=1, session=0, epochs=0, server_utc=0)[0m
+[0;32mI (21594) kx_sys_fsm: FSM Transition: SYNC_BATCH -> ACTIVE_UI[0m
+[0;32mI (52624) kx_ui_scr: UI WIFI SETUP tapped[0m
+[0;32mI (52631) wifi:mode : sta (14:c1:9f:cd:85:3c) + softAP (14:c1:9f:cd:85:3d)[0m
+[0;32mI (52632) wifi:enable tsf[0m
+[0;32mI (52635) wifi:Total power save buffer number: 16[0m
+[0;32mI (52636) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (52636) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (52638) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (52647) kx_portal: ============================================================[0m
+[0;32mI (52647) kx_portal:  Wi-Fi Setup Portal ACTIVE![0m
+[0;32mI (52647) kx_portal:   1. Join Wi-Fi : KxWatch-Setup (Pass: 12345678)[0m
+[0;32mI (52648) kx_portal:   2. Open URL   : http://192.168.4.1[0m
+[0;32mI (52648) kx_portal: ============================================================[0m
+[0;32mI (67697) kx_ui_scr: UI WIFI SETUP EXIT tapped[0m
+[0;32mI (67800) wifi:flush txq[0m
+[0;32mI (67801) wifi:stop sw txq[0m
+[0;32mI (67801) wifi:lmac stop hw txq[0m
+[0;32mI (67802) kx_portal: Wi-Fi Setup Portal stopped (saved=0)[0m
+[0;32mI (69208) kx_ui_scr: UI RING BUZZER tapped[0m
+[0;32mI (69208) kx_sys_fsm: Remote locator beep (ring_buzzer)[0m
+[0;32mI (69970) kx_ui_scr: UI WIFI SETUP tapped[0m
+[0;32mI (69976) wifi:mode : sta (14:c1:9f:cd:85:3c) + softAP (14:c1:9f:cd:85:3d)[0m
+[0;32mI (69977) wifi:enable tsf[0m
+[0;32mI (69980) wifi:Total power save buffer number: 16[0m
+[0;32mI (69981) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (69981) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (69983) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (69987) kx_portal: ============================================================[0m
+[0;32mI (69987) kx_portal:  Wi-Fi Setup Portal ACTIVE![0m
+[0;32mI (69988) kx_portal:   1. Join Wi-Fi : KxWatch-Setup (Pass: 12345678)[0m
+[0;32mI (69988) kx_portal:   2. Open URL   : http://192.168.4.1[0m
+[0;32mI (69988) kx_portal: ============================================================[0m
+[0;32mI (71324) kx_ui_scr: UI WIFI SETUP EXIT tapped[0m
+[0;32mI (71427) wifi:flush txq[0m
+[0;32mI (71428) wifi:stop sw txq[0m
+[0;32mI (71428) wifi:lmac stop hw txq[0m
+[0;32mI (71429) kx_portal: Wi-Fi Setup Portal stopped (saved=0)[0m
+[0;32mI (72961) kx_ui_scr: UI WIFI SETUP tapped[0m
+[0;32mI (72967) wifi:mode : sta (14:c1:9f:cd:85:3c) + softAP (14:c1:9f:cd:85:3d)[0m
+[0;32mI (72968) wifi:enable tsf[0m
+[0;32mI (72972) wifi:Total power save buffer number: 16[0m
+[0;32mI (72972) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72972) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (72974) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (72975) kx_portal: ============================================================[0m
+[0;32mI (72976) kx_portal:  Wi-Fi Setup Portal ACTIVE![0m
+[0;32mI (72976) kx_portal:   1. Join Wi-Fi : KxWatch-Setup (Pass: 12345678)[0m
+[0;32mI (72976) kx_portal:   2. Open URL   : http://192.168.4.1[0m
+[0;32mI (72976) kx_portal: ============================================================[0m
+[0;32mI (73711) kx_ui_scr: UI WIFI SETUP EXIT tapped[0m
+[0;32mI (73715) wifi:flush txq[0m
+[0;32mI (73715) wifi:stop sw txq[0m
+[0;32mI (73715) wifi:lmac stop hw txq[0m
+[0;32mI (73716) kx_portal: Wi-Fi Setup Portal stopped (saved=0)[0m
+[0;32mI (74592) kx_ui_scr: UI SYNC NOW tapped[0m
+[0;32mI (74592) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SYNC_BATCH[0m
+[0;32mI (74603) kx_storage: SYNC_BATCH | Found 8 pending .kxb file(s) on LittleFS[0m
+[0;32mI (74604) kx_storage: Wi-Fi Fast-Reconnect 'Ly Hung' using cached BSSID ch=11[0m
+[0;33mW (74607) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (74620) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (74621) wifi:enable tsf[0m
+[0;32mI (74633) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (74634) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (74646) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (74697) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (74740) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (74741) wifi:security: WPA2-PSK, phy: bgn, rssi: -54[0m
+[0;32mI (74743) wifi:pm start, type: 1[0m
+
+[0;32mI (74743) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (74744) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (74756) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (75863) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;33mW (75869) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820416.kxb[0m
+[0;33mW (75878) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820417.kxb[0m
+[0;33mW (75887) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820418.kxb[0m
+[0;33mW (75897) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820419.kxb[0m
+[0;33mW (75908) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820420.kxb[0m
+[0;33mW (75918) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820421.kxb[0m
+[0;33mW (75929) kx_storage: Removing empty 0-epoch file /littlefs/sess_1795820423.kxb[0m
+[0;32mI (75941) kx_storage: Session Summary (/littlefs/sess_87.kxb): TIB=8.0m | TST=5.5m | SOL=2.5m | WASO=0.0m | SE=68.8%[0m
+[0;32mI (75957) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[1;31mE (85956) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (85956) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (85957) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (85957) kx_storage: HTTP POST /littlefs/sess_87.kxb failed: err=ESP_ERR_HTTP_CONNECT status=0 resp=[0m
+[0;33mW (89962) kx_storage: MQTT broker unreachable at mqtt://192.168.1.100:1883 (continuing)[0m
+[1;31mE (89963) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (89964) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (89964) mqtt_client: Error transport connect[0m
+[0;32mI (94964) wifi:state: run -> init (0x0)[0m
+[0;32mI (94967) wifi:pm stop, total sleep time: 17509043 us / 20223739 us[0m
+
+[0;32mI (94967) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (94967) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (94968) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (94989) wifi:flush txq[0m
+[0;32mI (94989) wifi:stop sw txq[0m
+[0;32mI (94989) wifi:lmac stop hw txq[0m
+[0;32mI (94990) kx_sys_fsm: SYNC_DONE (ok=0, session=0, epochs=0, server_utc=0)[0m
+[0;32mI (94990) kx_sys_fsm: FSM Transition: SYNC_BATCH -> ACTIVE_UI[0m
+[0;32mI (190414) kx_sys_fsm: STATUS | State=ACTIVE_UI | Bat=4115mV(93%) | UTC=228(UNSYNCED) | ACC=BYPASSED | HOTKEY(GPIO39)=1 | TH[HR 42..130, SpO2<88%, T>38.0C][0m
+[0;32mI (190415) kx_board: ============================================================[0m
+[0;32mI (190415) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (190416) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (190416) kx_board:  Internal SRAM Free: 139 KB | Octal PSRAM: 7.96 / 8.00 MB[0m
+[0;32mI (190416) kx_board: ============================================================[0m
+[0;32mI (208125) kx_sys_fsm: STATUS | State=ACTIVE_UI | Bat=4115mV(93%) | UTC=246(UNSYNCED) | ACC=BYPASSED | HOTKEY(GPIO39)=1 | TH[HR 42..130, SpO2<88%, T>38.0C][0m
+[0;32mI (208126) kx_board: ============================================================[0m
+[0;32mI (208126) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (208127) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (208127) kx_board:  Internal SRAM Free: 139 KB | Octal PSRAM: 7.96 / 8.00 MB[0m
+[0;32mI (208127) kx_board: ============================================================[0m
+[0;32mI (343355) kx_ui_scr: UI WIFI SETUP tapped[0m
+[0;32mI (343363) wifi:mode : sta (14:c1:9f:cd:85:3c) + softAP (14:c1:9f:cd:85:3d)[0m
+[0;32mI (343364) wifi:enable tsf[0m
+[0;32mI (343367) wifi:Total power save buffer number: 16[0m
+[0;32mI (343367) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (343367) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (343369) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (343370) kx_portal: ============================================================[0m
+[0;32mI (343371) kx_portal:  Wi-Fi Setup Portal ACTIVE![0m
+[0;32mI (343371) kx_portal:   1. Join Wi-Fi : KxWatch-Setup (Pass: 12345678)[0m
+[0;32mI (343371) kx_portal:   2. Open URL   : http://192.168.4.1[0m
+[0;32mI (343371) kx_portal: ============================================================[0m
+[0;32mI (347079) kx_sys_fsm: STATUS | State=ACTIVE_UI | Bat=4127mV(94%) | UTC=385(UNSYNCED) | ACC=BYPASSED | HOTKEY(GPIO39)=1 | TH[HR 42..130, SpO2<88%, T>38.0C][0m
+[0;32mI (347080) kx_board: ============================================================[0m
+[0;32mI (347080) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (347080) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (347081) kx_board:  Internal SRAM Free: 121 KB | Octal PSRAM: 7.96 / 8.00 MB[0m
+[0;32mI (347081) kx_board: ============================================================[0m
+
+--- KxWatch Interactive Console (HW_LIVE_MODE) ---
+  s : Toggle SLEEP_MONITORING (TIB_START / TIB_END -> SYNC_BATCH)
+  y : Force SYNC_BATCH now (upload pending .kxb + MQTT status/cmd)
+  p : Peek 5s (when in SLEEP_MONITORING)
+  a : Trigger ALERT_SOS (24B binary packet over MQTT QoS 1)
+  l : List & verify saved .kxb files on LittleFS
+  w : Toggle Wi-Fi Setup Portal (SoftAP KxWatch-Setup @ 192.168.4.1)
+  t : Print FSM state, Battery, RTC Time, Sensors, Thresholds
+  u : Sync wall-clock to sample UTC (1795820400) [offline test]
+  h : Show this help menu
+---------------------------------------------
+[0;32mI (356686) kx_sys_fsm: STATUS | State=ACTIVE_UI | Bat=4127mV(94%) | UTC=394(UNSYNCED) | ACC=BYPASSED | HOTKEY(GPIO39)=1 | TH[HR 42..130, SpO2<88%, T>38.0C][0m
+[0;32mI (356687) kx_board: ============================================================[0m
+[0;32mI (356688) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (356689) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (356689) kx_board:  Internal SRAM Free: 121 KB | Octal PSRAM: 7.96 / 8.00 MB[0m
+[0;32mI (356689) kx_board: ============================================================[0m
+[0;32mI (363889) kx_sys_fsm: STATUS | State=ACTIVE_UI | Bat=4127mV(94%) | UTC=402(UNSYNCED) | ACC=BYPASSED | HOTKEY(GPIO39)=1 | TH[HR 42..130, SpO2<88%, T>38.0C][0m
+[0;32mI (363890) kx_board: ============================================================[0m
+[0;32mI (363890) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (363891) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (363891) kx_board:  Internal SRAM Free: 121 KB | Octal PSRAM: 7.96 / 8.00 MB[0m
+[0;32mI (363891) kx_board: ============================================================[0m
+[0;32mI (365492) kx_sys_fsm: STATUS | State=ACTIVE_UI | Bat=4127mV(94%) | UTC=403(UNSYNCED) | ACC=BYPASSED | HOTKEY(GPIO39)=1 | TH[HR 42..130, SpO2<88%, T>38.0C][0m
+[0;32mI (365493) kx_board: ============================================================[0m
+[0;32mI (365493) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (365494) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (365494) kx_board:  Internal SRAM Free: 121 KB | Octal PSRAM: 7.96 / 8.00 MB[0m
+[0;32mI (365494) kx_board: ============================================================[0m
+[0;32mI (366394) kx_sys_fsm: STATUS | State=ACTIVE_UI | Bat=4127mV(94%) | UTC=404(UNSYNCED) | ACC=BYPASSED | HOTKEY(GPIO39)=1 | TH[HR 42..130, SpO2<88%, T>38.0C][0m
+[0;32mI (366395) kx_board: ============================================================[0m
+[0;32mI (366395) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (366396) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (366396) kx_board:  Internal SRAM Free: 121 KB | Octal PSRAM: 7.96 / 8.00 MB[0m
+[0;32mI (366396) kx_board: ============================================================[0m
+[0;32mI (366996) kx_sys_fsm: STATUS | State=ACTIVE_UI | Bat=4127mV(94%) | UTC=405(UNSYNCED) | ACC=BYPASSED | HOTKEY(GPIO39)=1 | TH[HR 42..130, SpO2<88%, T>38.0C][0m
+[0;32mI (366997) kx_board: ============================================================[0m
+[0;32mI (366997) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (366997) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (366997) kx_board:  Internal SRAM Free: 121 KB | Octal PSRAM: 7.96 / 8.00 MB[0m
+[0;32mI (366998) kx_board: ============================================================[0m
+[0;32mI (422769) kx_ui_scr: UI WIFI SETUP EXIT tapped[0m
+[0;32mI (422872) wifi:flush txq[0m
+[0;32mI (422873) wifi:stop sw txq[0m
+[0;32mI (422873) wifi:lmac stop hw txq[0m
+[0;32mI (422874) kx_portal: Wi-Fi Setup Portal stopped (saved=0)[0m
+[0;33mW (426468) kx_ui_scr: UI Hold 1s SOS confirmed![0m
+[0;32mI (426469) kx_sys_fsm: FSM Transition: ACTIVE_UI -> ALERT_SOS[0m
+[0;33mW (427079) kx_storage: ALERT_SOS (24B, CRC=OK) | topic=kxwatch/9FCD853C/alert | type=1 | sev=2 | HR=-1.0 | SpO2=-1.0% | T=-1.00C | Bat=95%[0m
+[0;32mI (427080) kx_storage: Wi-Fi Fast-Reconnect 'Ly Hung' using cached BSSID ch=11[0m
+[0;33mW (427082) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (427085) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (427086) wifi:enable tsf[0m
+[0;32mI (427098) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (427099) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (427115) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (427130) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (427168) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (427168) wifi:security: WPA2-PSK, phy: bgn, rssi: -56[0m
+[0;32mI (427170) wifi:pm start, type: 1[0m
+
+[0;32mI (427170) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (427177) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (427212) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (427379) kx_sys_fsm: FSM Transition: ALERT_SOS -> ACTIVE_UI[0m
+[0;32mI (428231) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (428242) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;33mW (432234) kx_storage: MQTT broker unreachable at mqtt://192.168.1.100:1883 (continuing)[0m
+[1;31mE (432235) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (432235) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (432235) mqtt_client: Error transport connect[0m
+[0;32mI (437236) wifi:state: run -> init (0x0)[0m
+[0;32mI (437238) wifi:pm stop, total sleep time: 8257390 us / 10068237 us[0m
+
+[0;32mI (437239) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (437239) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (437239) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (437270) wifi:flush txq[0m
+[0;32mI (437270) wifi:stop sw txq[0m
+[0;32mI (437270) wifi:lmac stop hw txq[0m
+[0;32mI (1161105) kx_ui_scr: UI WIFI SETUP tapped[0m
+[0;32mI (1161112) wifi:mode : sta (14:c1:9f:cd:85:3c) + softAP (14:c1:9f:cd:85:3d)[0m
+[0;32mI (1161113) wifi:enable tsf[0m
+[0;32mI (1161116) wifi:Total power save buffer number: 16[0m
+[0;32mI (1161117) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1161117) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1161118) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (1161120) kx_portal: ============================================================[0m
+[0;32mI (1161120) kx_portal:  Wi-Fi Setup Portal ACTIVE![0m
+[0;32mI (1161121) kx_portal:   1. Join Wi-Fi : KxWatch-Setup (Pass: 12345678)[0m
+[0;32mI (1161121) kx_portal:   2. Open URL   : http://192.168.4.1[0m
+[0;32mI (1161121) kx_portal: ============================================================[0m
+[0;32mI (1174788) wifi:new:<1,0>, old:<1,1>, ap:<1,0>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1174789) wifi:station: 06:ca:d9:4e:ce:f6 join, AID=1, bgn, 20[0m
+[0;32mI (1175011) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+[0;32mI (1175973) wifi:<ba-add>idx:2 (ifx:1, 06:ca:d9:4e:ce:f6), tid:0, ssn:2, winSize:64[0m
+[0;32mI (1177375) wifi:<ba-add>idx:3 (ifx:1, 06:ca:d9:4e:ce:f6), tid:1, ssn:0, winSize:64[0m
+[0;32mI (1180294) wifi:<ba-add>idx:4 (ifx:1, 06:ca:d9:4e:ce:f6), tid:5, ssn:0, winSize:64[0m
+[0;32mI (1191267) wifi:station: 06:ca:d9:4e:ce:f6 leave, AID = 1, reason = 8, bss_flags is 691299, bss:0x3fce20b8[0m
+[0;32mI (1191267) wifi:new:<1,0>, old:<1,0>, ap:<1,0>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1191268) wifi:<ba-del>idx:2, tid:0[0m
+[0;32mI (1191268) wifi:<ba-del>idx:3, tid:1[0m
+[0;32mI (1191268) wifi:<ba-del>idx:4, tid:5[0m
+[0;32mI (1191270) wifi:new:<1,1>, old:<1,0>, ap:<1,1>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1191503) wifi:new:<1,0>, old:<1,1>, ap:<1,0>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1191504) wifi:station: 06:ca:d9:4e:ce:f6 join, AID=1, bgn, 20[0m
+[0;32mI (1191617) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+[0;32mI (1191737) wifi:<ba-add>idx:2 (ifx:1, 06:ca:d9:4e:ce:f6), tid:0, ssn:2, winSize:64[0m
+[0;32mI (1191895) wifi:<ba-add>idx:3 (ifx:1, 06:ca:d9:4e:ce:f6), tid:1, ssn:0, winSize:64[0m
+[0;32mI (1192282) wifi:<ba-add>idx:4 (ifx:1, 06:ca:d9:4e:ce:f6), tid:5, ssn:0, winSize:64[0m
+[0;33mW (1211277) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;32mI (1227220) kx_portal: Saved NVS net config | SSID='Ly Hung' | Backend='http://192.168.1.100:8000' | MQTT='mqtt://192.168.100.168:1883'[0m
+[0;32mI (1228523) wifi:station: 06:ca:d9:4e:ce:f6 leave, AID = 1, reason = 2, bss_flags is 691299, bss:0x3fce20b8[0m
+[0;32mI (1228524) wifi:new:<1,0>, old:<1,0>, ap:<1,0>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1228524) wifi:<ba-del>idx:2, tid:0[0m
+[0;32mI (1228524) wifi:<ba-del>idx:3, tid:1[0m
+[0;32mI (1228524) wifi:<ba-del>idx:4, tid:5[0m
+[0;32mI (1228526) wifi:new:<1,1>, old:<1,0>, ap:<1,1>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1228588) wifi:flush txq[0m
+[0;32mI (1228588) wifi:stop sw txq[0m
+[0;32mI (1228588) wifi:lmac stop hw txq[0m
+[0;32mI (1228589) kx_portal: Wi-Fi Setup Portal stopped (saved=1)[0m
+[0;32mI (1324633) kx_ui_scr: UI WIFI SETUP tapped[0m
+[0;32mI (1324639) wifi:mode : sta (14:c1:9f:cd:85:3c) + softAP (14:c1:9f:cd:85:3d)[0m
+[0;32mI (1324640) wifi:enable tsf[0m
+[0;32mI (1324643) wifi:Total power save buffer number: 16[0m
+[0;32mI (1324644) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1324644) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1324646) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (1324648) kx_portal: ============================================================[0m
+[0;32mI (1324648) kx_portal:  Wi-Fi Setup Portal ACTIVE![0m
+[0;32mI (1324648) kx_portal:   1. Join Wi-Fi : KxWatch-Setup (Pass: 12345678)[0m
+[0;32mI (1324648) kx_portal:   2. Open URL   : http://192.168.4.1[0m
+[0;32mI (1324648) kx_portal: ============================================================[0m
+[0;32mI (1339760) wifi:new:<1,0>, old:<1,1>, ap:<1,0>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1339761) wifi:station: 06:ca:d9:4e:ce:f6 join, AID=1, bgn, 20[0m
+[0;32mI (1340089) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+[0;32mI (1341223) wifi:<ba-add>idx:2 (ifx:1, 06:ca:d9:4e:ce:f6), tid:0, ssn:2, winSize:64[0m
+[0;33mW (1371707) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;32mI (1378308) kx_portal: Saved NVS net config | SSID='Ly Hung' | Backend='http://192.168.1.100:8000/api/v1/sessions/binary' | MQTT='mqtt://192.168.100.168:1883'[0m
+[0;32mI (1379610) wifi:station: 06:ca:d9:4e:ce:f6 leave, AID = 1, reason = 2, bss_flags is 691315, bss:0x3fcdfb08[0m
+[0;32mI (1379611) wifi:new:<1,0>, old:<1,0>, ap:<1,0>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1379611) wifi:<ba-del>idx:2, tid:0[0m
+[0;32mI (1379613) wifi:new:<1,1>, old:<1,0>, ap:<1,1>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1379665) wifi:flush txq[0m
+[0;32mI (1379665) wifi:stop sw txq[0m
+[0;32mI (1379665) wifi:lmac stop hw txq[0m
+[0;32mI (1379666) kx_portal: Wi-Fi Setup Portal stopped (saved=1)[0m
+[0;32mI (1437781) kx_ui_scr: UI SYNC NOW tapped[0m
+[0;32mI (1437781) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SYNC_BATCH[0m
+[0;32mI (1437786) kx_storage: SYNC_BATCH | Found 1 pending .kxb file(s) on LittleFS[0m
+[0;32mI (1437787) kx_storage: Wi-Fi connecting to 'Ly Hung'...[0m
+[0;33mW (1437789) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1437804) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (1437804) wifi:enable tsf[0m
+[0;32mI (1437819) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1437820) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (1437830) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (1437856) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (1437895) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (1437896) wifi:security: WPA2-PSK, phy: bgn, rssi: -59[0m
+[0;32mI (1437898) wifi:pm start, type: 1[0m
+
+[0;32mI (1437899) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (1437906) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (1437920) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (1438958) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (1438965) kx_storage: Session Summary (/littlefs/sess_87.kxb): TIB=8.0m | TST=5.5m | SOL=2.5m | WASO=0.0m | SE=68.8%[0m
+[0;32mI (1438981) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[1;31mE (1448980) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (1448980) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (1448981) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (1448981) kx_storage: HTTP POST /littlefs/sess_87.kxb failed: err=ESP_ERR_HTTP_CONNECT status=0 resp=[0m
+[0;32mI (1448996) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (1448997) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (1449040) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (1450051) wifi:state: run -> init (0x0)[0m
+[0;32mI (1450052) wifi:pm stop, total sleep time: 10145028 us / 12153628 us[0m
+
+[0;32mI (1450053) wifi:<ba-del>idx:1, tid:0[0m
+[0;32mI (1450053) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (1450053) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1450074) wifi:flush txq[0m
+[0;32mI (1450074) wifi:stop sw txq[0m
+[0;32mI (1450074) wifi:lmac stop hw txq[0m
+[0;32mI (1450075) kx_sys_fsm: SYNC_DONE (ok=0, session=0, epochs=0, server_utc=0)[0m
+[0;32mI (1450075) kx_sys_fsm: FSM Transition: SYNC_BATCH -> ACTIVE_UI[0m
+
+--- KxWatch Interactive Console (HW_LIVE_MODE) ---
+  s : Toggle SLEEP_MONITORING (TIB_START / TIB_END -> SYNC_BATCH)
+  y : Force SYNC_BATCH now (upload pending .kxb + MQTT status/cmd)
+  p : Peek 5s (when in SLEEP_MONITORING)
+  a : Trigger ALERT_SOS (24B binary packet over MQTT QoS 1)
+  l : List & verify saved .kxb files on LittleFS
+  w : Toggle Wi-Fi Setup Portal (SoftAP KxWatch-Setup @ 192.168.4.1)
+  t : Print FSM state, Battery, RTC Time, Sensors, Thresholds
+  u : Sync wall-clock to sample UTC (1795820400) [offline test]
+  h : Show this help menu
+---------------------------------------------
+[0;32mI (1528094) kx_sys_fsm: STATUS | State=ACTIVE_UI | Bat=4167mV(97%) | UTC=1566(UNSYNCED) | ACC=BYPASSED | HOTKEY(GPIO39)=1 | TH[HR 42..130, SpO2<88%, T>38.0C][0m
+[0;32mI (1528095) kx_board: ============================================================[0m
+[0;32mI (1528095) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (1528096) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (1528096) kx_board:  Internal SRAM Free: 139 KB | Octal PSRAM: 7.96 / 8.00 MB[0m
+[0;32mI (1528096) kx_board: ============================================================[0m
+[0;32mI (1551244) kx_ui_scr: UI SYNC NOW tapped[0m
+[0;32mI (1551245) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SYNC_BATCH[0m
+[0;32mI (1551250) kx_storage: SYNC_BATCH | Found 1 pending .kxb file(s) on LittleFS[0m
+[0;32mI (1551250) kx_storage: Wi-Fi Fast-Reconnect 'Ly Hung' using cached BSSID ch=11[0m
+[0;33mW (1551251) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1551265) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (1551266) wifi:enable tsf[0m
+[0;32mI (1551280) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1551281) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (1551291) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (1551323) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (1551364) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (1551364) wifi:security: WPA2-PSK, phy: bgn, rssi: -54[0m
+[0;32mI (1551366) wifi:pm start, type: 1[0m
+
+[0;32mI (1551366) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (1551381) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (1551873) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (1552911) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (1552918) kx_storage: Session Summary (/littlefs/sess_87.kxb): TIB=8.0m | TST=5.5m | SOL=2.5m | WASO=0.0m | SE=68.8%[0m
+[0;32mI (1552934) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[1;31mE (1562934) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (1562934) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (1562934) HTTP_CLIENT: Connection failed, sock < 0[0m
+[0;33mW (1562935) kx_storage: HTTP POST /littlefs/sess_87.kxb failed: err=ESP_ERR_HTTP_CONNECT status=0 resp=[0m
+[0;32mI (1563067) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (1563068) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (1564440) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (1565448) wifi:state: run -> init (0x0)[0m
+[0;32mI (1565451) wifi:pm stop, total sleep time: 11753422 us / 14084277 us[0m
+
+[0;32mI (1565451) wifi:<ba-del>idx:1, tid:0[0m
+[0;32mI (1565452) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (1565452) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1565473) wifi:flush txq[0m
+[0;32mI (1565473) wifi:stop sw txq[0m
+[0;32mI (1565473) wifi:lmac stop hw txq[0m
+[0;32mI (1565474) kx_sys_fsm: SYNC_DONE (ok=0, session=0, epochs=0, server_utc=0)[0m
+[0;32mI (1565474) kx_sys_fsm: FSM Transition: SYNC_BATCH -> ACTIVE_UI[0m
+[0;32mI (1796349) wifi:mode : sta (14:c1:9f:cd:85:3c) + softAP (14:c1:9f:cd:85:3d)[0m
+[0;32mI (1796349) wifi:enable tsf[0m
+[0;32mI (1796353) wifi:Total power save buffer number: 16[0m
+[0;32mI (1796353) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1796354) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1796356) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (1796358) kx_portal: ============================================================[0m
+[0;32mI (1796358) kx_portal:  Wi-Fi Setup Portal ACTIVE![0m
+[0;32mI (1796359) kx_portal:   1. Join Wi-Fi : KxWatch-Setup (Pass: 12345678)[0m
+[0;32mI (1796359) kx_portal:   2. Open URL   : http://192.168.4.1[0m
+[0;32mI (1796359) kx_portal: ============================================================[0m
+[0;32mI (1796644) wifi:flush txq[0m
+[0;32mI (1796645) wifi:stop sw txq[0m
+[0;32mI (1796645) wifi:lmac stop hw txq[0m
+[0;32mI (1796645) kx_portal: Wi-Fi Setup Portal stopped (saved=0)[0m
+[0;32mI (1803376) kx_ui_scr: UI WIFI SETUP tapped[0m
+[0;32mI (1803383) wifi:mode : sta (14:c1:9f:cd:85:3c) + softAP (14:c1:9f:cd:85:3d)[0m
+[0;32mI (1803383) wifi:enable tsf[0m
+[0;32mI (1803387) wifi:Total power save buffer number: 16[0m
+[0;32mI (1803387) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1803387) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1803389) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (1803391) kx_portal: ============================================================[0m
+[0;32mI (1803391) kx_portal:  Wi-Fi Setup Portal ACTIVE![0m
+[0;32mI (1803391) kx_portal:   1. Join Wi-Fi : KxWatch-Setup (Pass: 12345678)[0m
+[0;32mI (1803391) kx_portal:   2. Open URL   : http://192.168.4.1[0m
+[0;32mI (1803391) kx_portal: ============================================================[0m
+[0;32mI (1810281) wifi:new:<1,0>, old:<1,1>, ap:<1,0>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1810282) wifi:station: 06:ca:d9:4e:ce:f6 join, AID=1, bgn, 20[0m
+[0;32mI (1810447) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+[0;32mI (1811580) wifi:<ba-add>idx:2 (ifx:1, 06:ca:d9:4e:ce:f6), tid:0, ssn:2, winSize:64[0m
+[0;32mI (1812080) wifi:<ba-add>idx:3 (ifx:1, 06:ca:d9:4e:ce:f6), tid:1, ssn:0, winSize:64[0m
+[0;33mW (1847217) httpd_txrx: httpd_sock_err: error in recv : 104[0m
+[0;32mI (1856547) kx_portal: Saved NVS net config | SSID='Ly Hung' | Backend='http://192.168.100.168:8000/api/v1/sessions/binary' | MQTT='mqtt://192.168.100.168:1883'[0m
+[0;32mI (1857849) wifi:station: 06:ca:d9:4e:ce:f6 leave, AID = 1, reason = 2, bss_flags is 691315, bss:0x3fcdfc6c[0m
+[0;32mI (1857850) wifi:new:<1,0>, old:<1,0>, ap:<1,0>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1857850) wifi:<ba-del>idx:2, tid:0[0m
+[0;32mI (1857850) wifi:<ba-del>idx:3, tid:1[0m
+[0;32mI (1857852) wifi:new:<1,1>, old:<1,0>, ap:<1,1>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1857904) wifi:flush txq[0m
+[0;32mI (1857904) wifi:stop sw txq[0m
+[0;32mI (1857904) wifi:lmac stop hw txq[0m
+[0;32mI (1857905) kx_portal: Wi-Fi Setup Portal stopped (saved=1)[0m
+[0;32mI (1866566) kx_ui_scr: UI SYNC NOW tapped[0m
+[0;32mI (1866566) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SYNC_BATCH[0m
+[0;32mI (1866571) kx_storage: SYNC_BATCH | Found 1 pending .kxb file(s) on LittleFS[0m
+[0;32mI (1866572) kx_storage: Wi-Fi connecting to 'Ly Hung'...[0m
+[0;33mW (1866573) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (1866588) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (1866588) wifi:enable tsf[0m
+[0;32mI (1866598) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1866599) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (1866606) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (1866639) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (1866689) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (1866689) wifi:security: WPA2-PSK, phy: bgn, rssi: -64[0m
+[0;32mI (1866692) wifi:pm start, type: 1[0m
+
+[0;32mI (1866693) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (1866779) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (1867199) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (1868238) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (1868245) kx_storage: Session Summary (/littlefs/sess_87.kxb): TIB=8.0m | TST=5.5m | SOL=2.5m | WASO=0.0m | SE=68.8%[0m
+[0;32mI (1868307) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;32mI (1868322) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (1868323) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (1868544) kx_time: Wall-clock synced to UTC=1797938676[0m
+[0;32mI (1868551) kx_storage: Synced & removed /littlefs/sess_87.kxb (16 epochs, server_utc=1797938676)[0m
+[0;32mI (1868601) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (1869605) wifi:state: run -> init (0x0)[0m
+[0;32mI (1869607) wifi:pm stop, total sleep time: 1819061 us / 2914737 us[0m
+
+[0;32mI (1869608) wifi:<ba-del>idx:1, tid:0[0m
+[0;32mI (1869608) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (1869608) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (1869630) wifi:flush txq[0m
+[0;32mI (1869630) wifi:stop sw txq[0m
+[0;32mI (1869630) wifi:lmac stop hw txq[0m
+[0;32mI (1869631) kx_sys_fsm: SYNC_DONE (ok=1, session=87, epochs=16, server_utc=1797938676)[0m
+[0;32mI (1869631) kx_time: Wall-clock synced to UTC=1797938676[0m
+[0;32mI (1869632) kx_sys_fsm: FSM Transition: SYNC_BATCH -> ACTIVE_UI[0m
+[0;32mI (2091705) kx_ui_scr: UI Hold 1s confirmed -> 3s Sleep Countdown[0m
+[0;32mI (2092876) kx_ui_scr: Sleep countdown cancelled by user tap[0m
+[0;32mI (2609319) kx_ui_scr: UI SYNC NOW tapped[0m
+[0;32mI (2609319) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SYNC_BATCH[0m
+[0;32mI (2609322) kx_storage: SYNC_BATCH | Found 0 pending .kxb file(s) on LittleFS[0m
+[0;32mI (2609323) kx_storage: Wi-Fi Fast-Reconnect 'Ly Hung' using cached BSSID ch=11[0m
+[0;33mW (2609324) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (2609338) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (2609338) wifi:enable tsf[0m
+[0;32mI (2609350) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (2609351) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (2609358) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (2609385) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (2609420) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (2609421) wifi:security: WPA2-PSK, phy: bgn, rssi: -59[0m
+[0;32mI (2609423) wifi:pm start, type: 1[0m
+
+[0;32mI (2609424) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (2609435) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (2609501) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (2610480) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (2610520) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;32mI (2610536) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (2610537) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (2610570) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (2611572) wifi:state: run -> init (0x0)[0m
+[0;32mI (2611574) wifi:pm stop, total sleep time: 1489566 us / 2150355 us[0m
+
+[0;32mI (2611575) wifi:<ba-del>idx:1, tid:0[0m
+[0;32mI (2611575) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (2611575) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (2611606) wifi:flush txq[0m
+[0;32mI (2611606) wifi:stop sw txq[0m
+[0;32mI (2611606) wifi:lmac stop hw txq[0m
+[0;32mI (2611607) kx_sys_fsm: SYNC_DONE (ok=1, session=0, epochs=0, server_utc=0)[0m
+[0;32mI (2611607) kx_sys_fsm: FSM Transition: SYNC_BATCH -> ACTIVE_UI[0m
+[0;32mI (2691521) kx_ui_scr: UI SYNC NOW tapped[0m
+[0;32mI (2691521) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SYNC_BATCH[0m
+[0;32mI (2691525) kx_storage: SYNC_BATCH | Found 0 pending .kxb file(s) on LittleFS[0m
+[0;32mI (2691525) kx_storage: Wi-Fi Fast-Reconnect 'Ly Hung' using cached BSSID ch=11[0m
+[0;33mW (2691526) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (2691528) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (2691529) wifi:enable tsf[0m
+[0;32mI (2691544) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (2691544) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (2691551) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (2691581) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (2691640) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (2691640) wifi:security: WPA2-PSK, phy: bgn, rssi: -60[0m
+[0;32mI (2691642) wifi:pm start, type: 1[0m
+
+[0;32mI (2691642) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (2691649) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (2691730) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (2692701) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (2692748) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;32mI (2692762) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (2692763) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (2692793) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (2693803) wifi:state: run -> init (0x0)[0m
+[0;32mI (2693806) wifi:pm stop, total sleep time: 1479619 us / 2163350 us[0m
+
+[0;32mI (2693806) wifi:<ba-del>idx:1, tid:0[0m
+[0;32mI (2693806) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (2693807) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (2693828) wifi:flush txq[0m
+[0;32mI (2693828) wifi:stop sw txq[0m
+[0;32mI (2693828) wifi:lmac stop hw txq[0m
+[0;32mI (2693829) kx_sys_fsm: SYNC_DONE (ok=1, session=0, epochs=0, server_utc=0)[0m
+[0;32mI (2693829) kx_sys_fsm: FSM Transition: SYNC_BATCH -> ACTIVE_UI[0m
+[0;32mI (2825252) kx_ui_scr: UI WIFI SETUP tapped[0m
+[0;32mI (2825259) wifi:mode : sta (14:c1:9f:cd:85:3c) + softAP (14:c1:9f:cd:85:3d)[0m
+[0;32mI (2825260) wifi:enable tsf[0m
+[0;32mI (2825263) wifi:Total power save buffer number: 16[0m
+[0;32mI (2825263) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (2825263) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (2825265) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (2825267) kx_portal: ============================================================[0m
+[0;32mI (2825267) kx_portal:  Wi-Fi Setup Portal ACTIVE![0m
+[0;32mI (2825267) kx_portal:   1. Join Wi-Fi : KxWatch-Setup (Pass: 12345678)[0m
+[0;32mI (2825267) kx_portal:   2. Open URL   : http://192.168.4.1[0m
+[0;32mI (2825267) kx_portal: ============================================================[0m
+[0;32mI (2827038) kx_ui_scr: UI WIFI SETUP EXIT tapped[0m
+[0;32mI (2827140) wifi:flush txq[0m
+[0;32mI (2827141) wifi:stop sw txq[0m
+[0;32mI (2827141) wifi:lmac stop hw txq[0m
+[0;32mI (2827142) kx_portal: Wi-Fi Setup Portal stopped (saved=0)[0m
+[0;32mI (2971155) kx_ui_scr: UI SYNC NOW tapped[0m
+[0;32mI (2971156) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SYNC_BATCH[0m
+[0;32mI (2971159) kx_storage: SYNC_BATCH | Found 0 pending .kxb file(s) on LittleFS[0m
+[0;32mI (2971159) kx_storage: Wi-Fi Fast-Reconnect 'Ly Hung' using cached BSSID ch=11[0m
+[0;33mW (2971161) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (2971164) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (2971164) wifi:enable tsf[0m
+[0;32mI (2971178) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (2971179) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (2971189) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (2971214) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (2971252) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (2971253) wifi:security: WPA2-PSK, phy: bgn, rssi: -69[0m
+[0;32mI (2971255) wifi:pm start, type: 1[0m
+
+[0;32mI (2971255) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (2971269) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (2971288) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (2972323) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (2972523) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;32mI (2972531) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (2972532) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (2972557) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (2973559) wifi:state: run -> init (0x0)[0m
+[0;32mI (2973561) wifi:pm stop, total sleep time: 1658364 us / 2305902 us[0m
+
+[0;32mI (2973562) wifi:<ba-del>idx:1, tid:0[0m
+[0;32mI (2973562) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (2973562) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (2973583) wifi:flush txq[0m
+[0;32mI (2973583) wifi:stop sw txq[0m
+[0;32mI (2973583) wifi:lmac stop hw txq[0m
+[0;32mI (2973584) kx_sys_fsm: SYNC_DONE (ok=1, session=0, epochs=0, server_utc=0)[0m
+[0;32mI (2973585) kx_sys_fsm: FSM Transition: SYNC_BATCH -> ACTIVE_UI[0m
+[0;32mI (3234210) kx_ui_scr: UI SYNC NOW tapped[0m
+[0;32mI (3234211) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SYNC_BATCH[0m
+[0;32mI (3234214) kx_storage: SYNC_BATCH | Found 0 pending .kxb file(s) on LittleFS[0m
+[0;32mI (3234214) kx_storage: Wi-Fi Fast-Reconnect 'Ly Hung' using cached BSSID ch=11[0m
+[0;33mW (3234215) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (3234217) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (3234218) wifi:enable tsf[0m
+[0;32mI (3234230) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3234231) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3234238) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3234271) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3234308) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (3234308) wifi:security: WPA2-PSK, phy: bgn, rssi: -60[0m
+[0;32mI (3234310) wifi:pm start, type: 1[0m
+
+[0;32mI (3234311) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (3234322) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (3234359) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (3235377) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (3235697) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;32mI (3235706) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (3235707) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (3237153) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (3238155) wifi:state: run -> init (0x0)[0m
+[0;32mI (3238157) wifi:pm stop, total sleep time: 2654226 us / 3846554 us[0m
+
+[0;32mI (3238158) wifi:<ba-del>idx:1, tid:0[0m
+[0;32mI (3238158) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (3238158) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3238179) wifi:flush txq[0m
+[0;32mI (3238179) wifi:stop sw txq[0m
+[0;32mI (3238179) wifi:lmac stop hw txq[0m
+[0;32mI (3238180) kx_sys_fsm: SYNC_DONE (ok=1, session=0, epochs=0, server_utc=0)[0m
+[0;32mI (3238181) kx_sys_fsm: FSM Transition: SYNC_BATCH -> ACTIVE_UI[0m
+[0;32mI (3587420) kx_ui_scr: UI Hold 1s confirmed -> 3s Sleep Countdown[0m
+[0;32mI (3589874) kx_ui_scr: Sleep countdown cancelled by user tap[0m
+[0;32mI (3805505) kx_ui_scr: UI RING BUZZER tapped[0m
+[0;32mI (3805505) kx_sys_fsm: Remote locator beep (ring_buzzer)[0m
+[0;32mI (3805960) kx_ui_scr: UI RING BUZZER tapped[0m
+[0;32mI (3805965) kx_sys_fsm: Remote locator beep (ring_buzzer)[0m
+[0;32mI (3806668) kx_ui_scr: UI RING BUZZER tapped[0m
+[0;32mI (3806669) kx_sys_fsm: Remote locator beep (ring_buzzer)[0m
+[0;32mI (3807246) kx_ui_scr: UI RING BUZZER tapped[0m
+[0;32mI (3807247) kx_sys_fsm: Remote locator beep (ring_buzzer)[0m
+[0;32mI (3807435) kx_ui_scr: UI RING BUZZER tapped[0m
+[0;32mI (3807632) kx_ui_scr: UI RING BUZZER tapped[0m
+[0;32mI (3807707) kx_sys_fsm: Remote locator beep (ring_buzzer)[0m
+[0;32mI (3807745) kx_ui_scr: UI RING BUZZER tapped[0m
+[0;32mI (3808055) kx_ui_scr: UI RING BUZZER tapped[0m
+[0;32mI (3808167) kx_sys_fsm: Remote locator beep (ring_buzzer)[0m
+[0;32mI (3808627) kx_sys_fsm: Remote locator beep (ring_buzzer)[0m
+[0;32mI (3809087) kx_sys_fsm: Remote locator beep (ring_buzzer)[0m
+[0;33mW (3810264) kx_ui_scr: UI Hold 1s SOS confirmed![0m
+[0;32mI (3810264) kx_sys_fsm: FSM Transition: ACTIVE_UI -> ALERT_SOS[0m
+[0;33mW (3810874) kx_storage: ALERT_SOS (24B, CRC=OK) | topic=kxwatch/9FCD853C/alert | type=1 | sev=2 | HR=-1.0 | SpO2=-1.0% | T=-1.00C | Bat=98%[0m
+[0;32mI (3810875) kx_storage: Wi-Fi Fast-Reconnect 'Ly Hung' using cached BSSID ch=11[0m
+[0;33mW (3810876) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (3810879) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (3810879) wifi:enable tsf[0m
+[0;32mI (3810894) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3810894) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3810901) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3810923) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3810956) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (3810956) wifi:security: WPA2-PSK, phy: bgn, rssi: -64[0m
+[0;32mI (3810958) wifi:pm start, type: 1[0m
+
+[0;32mI (3810959) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (3810965) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (3810985) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (3811174) kx_sys_fsm: FSM Transition: ALERT_SOS -> ACTIVE_UI[0m
+[0;32mI (3812023) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (3812220) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;32mI (3812228) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (3812229) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (3812249) kx_storage: MQTT QoS 1 ALERT publish (PUBACK OK) -> kxwatch/9FCD853C/alert[0m
+[0;32mI (3812258) wifi:state: run -> init (0x0)[0m
+[0;32mI (3812260) wifi:pm stop, total sleep time: 794700 us / 1301720 us[0m
+
+[0;32mI (3812261) wifi:<ba-del>idx:1, tid:0[0m
+[0;32mI (3812261) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (3812261) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3812292) wifi:flush txq[0m
+[0;32mI (3812292) wifi:stop sw txq[0m
+[0;32mI (3812292) wifi:lmac stop hw txq[0m
+[0;32mI (3814555) kx_ui_scr: UI SOS overlay dismissed[0m
+[0;33mW (3816362) kx_ui_scr: UI Hold 1s SOS confirmed![0m
+[0;32mI (3816363) kx_sys_fsm: FSM Transition: ACTIVE_UI -> ALERT_SOS[0m
+[0;33mW (3816973) kx_storage: ALERT_SOS (24B, CRC=OK) | topic=kxwatch/9FCD853C/alert | type=1 | sev=2 | HR=-1.0 | SpO2=-1.0% | T=-1.00C | Bat=97%[0m
+[0;32mI (3816974) kx_storage: Wi-Fi Fast-Reconnect 'Ly Hung' using cached BSSID ch=11[0m
+[0;33mW (3816975) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (3816978) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (3816978) wifi:enable tsf[0m
+[0;32mI (3816990) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3816992) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3817002) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3817047) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3817081) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (3817081) wifi:security: WPA2-PSK, phy: bgn, rssi: -65[0m
+[0;32mI (3817083) wifi:pm start, type: 1[0m
+
+[0;32mI (3817083) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (3817090) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (3817129) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (3817273) kx_sys_fsm: FSM Transition: ALERT_SOS -> ACTIVE_UI[0m
+[0;32mI (3817901) kx_ui_scr: UI SOS overlay dismissed[0m
+[0;32mI (3818147) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (3818364) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;32mI (3818371) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (3818372) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (3818395) kx_storage: MQTT QoS 1 ALERT publish (PUBACK OK) -> kxwatch/9FCD853C/alert[0m
+[0;32mI (3818409) wifi:state: run -> init (0x0)[0m
+[0;32mI (3818411) wifi:pm stop, total sleep time: 811912 us / 1328086 us[0m
+
+[0;32mI (3818412) wifi:<ba-del>idx:1, tid:0[0m
+[0;32mI (3818412) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (3818412) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3818433) wifi:flush txq[0m
+[0;32mI (3818433) wifi:stop sw txq[0m
+[0;32mI (3818433) wifi:lmac stop hw txq[0m
+[0;32mI (3820413) kx_ui_scr: UI WIFI SETUP tapped[0m
+[0;32mI (3820421) wifi:mode : sta (14:c1:9f:cd:85:3c) + softAP (14:c1:9f:cd:85:3d)[0m
+[0;32mI (3820422) wifi:enable tsf[0m
+[0;32mI (3820425) wifi:Total power save buffer number: 16[0m
+[0;32mI (3820425) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (3820425) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (3820427) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (3820428) kx_portal: ============================================================[0m
+[0;32mI (3820429) kx_portal:  Wi-Fi Setup Portal ACTIVE![0m
+[0;32mI (3820429) kx_portal:   1. Join Wi-Fi : KxWatch-Setup (Pass: 12345678)[0m
+[0;32mI (3820429) kx_portal:   2. Open URL   : http://192.168.4.1[0m
+[0;32mI (3820429) kx_portal: ============================================================[0m
+[0;32mI (3821485) kx_ui_scr: UI WIFI SETUP EXIT tapped[0m
+[0;32mI (3821588) wifi:flush txq[0m
+[0;32mI (3821588) wifi:stop sw txq[0m
+[0;32mI (3821589) wifi:lmac stop hw txq[0m
+[0;32mI (3821589) kx_portal: Wi-Fi Setup Portal stopped (saved=0)[0m

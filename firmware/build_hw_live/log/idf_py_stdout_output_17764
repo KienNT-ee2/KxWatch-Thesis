@@ -1,0 +1,486 @@
+[0;32mI (258) esp_image: segment 3: paddr=001847bc vaddr=3fca2510 sizeESP-ROM:esp32s3-20210327[0m
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200c403
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+[0;32mI (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 22 2026 00:09:13[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (27) boot: chip revision: v0.2[0m
+[0;32mI (27) boot: efuse block revision: v1.4[0m
+[0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (27) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (28) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (28) boot: Enabling RNG early entropy source...[0m
+[0;32mI (28) boot: Partition Table:[0m
+[0;32mI (28) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (29) boot:  2 factory          factory app      00 00 00010000 00400000[0m
+[0;32mI (30) boot:  3 littlefs         Unknown data     01 82 00410000 00800000[0m
+[0;32mI (30) boot: End of partition table[0m
+[0;32mI (30) esp_image: segment 0: paddr=00010020 vaddr=3c120020 size=5dae0h (383712) map[0m
+[0;32mI (88) esp_image: segment 1: paddr=0006db08 vaddr=3fca0000 size=02510h (  9488) load[0m
+[0;32mI (90) esp_image: segment 2: paddr=00070020 vaddr=42000020 size=114794h (1132436) map[0m
+[0;32mI (258) esp_image: segment 3: paddr=001847bc vaddr=3fca2510 size=02f80h ( 12160) load[0m
+[0;32mI (261) esp_image: segment 4: paddr=00187744 vaddr=40374000 size=1bf64h (114532) load[0m
+[0;32mI (283) esp_image: segment 5: paddr=001a36b0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (283) esp_image: segment 6: paddr=001a36e0 vaddr=600fe000 size=0006ch (   108) load[0m
+[0;32mI (294) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (294) boot: Disabling RNG early entropy source...[0m
+[0;32mI (295) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (295) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (296) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (296) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (296) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (296) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (297) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (297) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (297) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (297) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (298) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (298) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (299) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (299) esp_psram: Speed: 80MHz[0m
+[0;32mI (299) cpu_start: Multicore app[0m
+[0;32mI (725) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (771) cpu_start: Pro cpu start user code[0m
+[0;32mI (771) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (772) app_init: Application information:[0m
+[0;32mI (772) app_init: Project name:     kxwatch_firmware[0m
+[0;32mI (772) app_init: App version:      877f0cc-dirty[0m
+[0;32mI (772) app_init: Compile time:     Dec 22 2026 00:10:31[0m
+[0;32mI (772) app_init: ELF file SHA256:  65d83581d...[0m
+[0;32mI (773) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (773) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (773) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (773) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (773) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (774) heap_init: At 3FCAC270 len 0003D4A0 (245 KiB): RAM[0m
+[0;32mI (774) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (774) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (774) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM[0m
+[0;32mI (774) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (775) spi_flash: detected chip: gd[0m
+[0;32mI (775) spi_flash: flash io: qio[0m
+[0;32mI (776) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (777) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (777) main_task: Started on CPU0[0m
+[0;32mI (778) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (779) main_task: Calling app_main()[0m
+[0;32mI (1779) kx_main: ============================================================[0m
+[0;32mI (1779) kx_main:    KxWatch Dual-Plane Firmware v1.0 (ESP32-S3-WROOM-1-N16R8)[0m
+[0;32mI (1779) kx_main:    Wakeup Cause : COLD_BOOT / RESET[0m
+[0;32mI (1779) kx_main:    Bring-up Mode: OFF | Mock Mode: OFF | Light Sleep: OFF[0m
+[0;32mI (1779) kx_main: ============================================================[0m
+[0;32mI (1780) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1780) gpio: GPIO[38]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1780) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1781) gpio: GPIO[48]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1781) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;33mW (1842) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs[0m
+[0;32mI (1843) kx_board: Hardware buses initialized (I2C0=GPIO4/5, I2C1=GPIO17/18, SPI2=GPIO11/12)[0m
+[0;32mI (1843) kx_board: ============================================================[0m
+[0;32mI (1843) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (1844) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (1844) kx_board:  Internal SRAM Free: 279 KB | Octal PSRAM: 8.00 / 8.00 MB[0m
+[0;32mI (1845) kx_board: ============================================================[0m
+[0;32mI (1845) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: DISABLED[0m
+[0;32mI (1886) kx_time: RTC slow-clock RC recalibrated (#1, cal=7361818)[0m
+[0;32mI (1886) kx_time: kx_time ready | wall=648 | synced=NO (offline fallback)[0m
+[0;32mI (1887) gpio: GPIO[39]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (1887) gpio: GPIO[39]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1888) kx_buz_key: Hotkey initialized on GPIO39 (PCB BTN_HOTKEY) | idle_level=1 (expected 1)[0m
+[0;32mI (1901) kx_portal: Net config ready | SSID='KxWatch_Lab' | Backend='http://192.168.1.100:8000/api/v1/sessions/binary' | MQTT='mqtt://192.168.1.100:1883'[0m
+[0;32mI (1928) kx_storage: LittleFS mounted at /littlefs | Used: 12 KB / 8192 KB[0m
+[0;33mW (2622) kx_storage: CRASH RECOVERY: repaired sess_87.kxb -> 16 epochs rescued (flags=0x03)[0m
+[0;32mI (2623) kx_sys_fsm: sys_fsm_task running on Core 0 (Prio 6)[0m
+[0;32mI (2623) kx_storage: storage_sync_task running on Core 0 (Prio 4) | Buffer=8 epochs (256B) | WiFiSync=REAL_HTTP_MQTT[0m
+[0;32mI (2623) kx_ui: ui_task running on Core 1 (Prio 3) | Single-Owner SPI2 + I2C1 (LVGL v9)[0m
+[0;32mI (2624) kx_acq: sensor_acq_task running on Core 0 (Prio 7) | Mode=I2C_NUM_0_HW[0m
+[0;32mI (2624) kx_dsp_task: dsp_epoch_task running on Core 0 (Prio 5) | Epoch=30s | A3_ML=ON[0m
+[0;32mI (2624) kx_lis2dw12: Detected LIS2DW12 at 7-bit 0x19 (8-bit W=0x32/R=0x33) @ 400000 Hz | WHO_AM_I=0x44[0m
+[0;32mI (2624) gpio: GPIO[9]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (2624) kx_main: All 5 Dual-Plane FreeRTOS tasks launched cleanly.[0m
+[0;32mI (2625) kx_max30102: Detected MAX30102 at 7-bit 0x57 @ 400000 Hz | PART_ID=0x15[0m
+[0;32mI (2625) gpio: GPIO[14]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (2626) main_task: Returned from app_main()[0m
+[0;32mI (2636) kx_tmp117: Detected TMP117 at 7-bit 0x48 @ 400000 Hz | DEV_ID=0x0117 (Rev 0)[0m
+[0;32mI (2637) kx_acq: I2C0 sensors init: LIS2DW12=OK | MAX30102=OK | TMP117=OK[0m
+[1;31mE (2641) gpio: gpio_install_isr_service(504): GPIO isr service already installed[0m
+[0;32mI (2641) gpio: GPIO[6]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (2642) gpio: GPIO[15]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (2642) gpio: GPIO[7]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 1| Intr:1 [0m
+[0;32mI (3078) kx_st7789: ST7789V2 initialized (240x280, y_off=20 @ 20 MHz)[0m
+[0;33mW (3194) kx_cst816t: CST816T probe returned ESP_ERR_INVALID_STATE (normal if untouched/asleep)[0m
+[0;32mI (3194) gpio: GPIO[8]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[1;31mE (3194) gpio: gpio_install_isr_service(504): GPIO isr service already installed[0m
+[0;32mI (3198) kx_ui_port: LVGL v9.6.1 port initialized (240x280, partial buf 18 KB x 2)[0m
+
+--- KxWatch Interactive Console (HW_LIVE_MODE) ---
+  s : Toggle SLEEP_MONITORING (TIB_START / TIB_END -> SYNC_BATCH)
+  y : Force SYNC_BATCH now (upload pending .kxb + MQTT status/cmd)
+  p : Peek 5s (when in SLEEP_MONITORING)
+  a : Trigger ALERT_SOS (24B binary packet over MQTT QoS 1)
+  l : List & verify saved .kxb files on LittleFS
+  w : Toggle Wi-Fi Setup Portal (SoftAP KxWatch-Setup @ 192.168.4.1)
+  t : Print FSM state, Battery, RTC Time, Sensors, Thresholds
+  u : Sync wall-clock to sample UTC (1795820400) [offline test]
+  h : Show this help menu
+---------------------------------------------
+[0;33mW (4142) kx_acq: PPG_INT (GPIO6) silent >1.5s -> draining MAX30102 FIFO via 500ms timer fallback[0m
+[0;32mI (4647) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=117950 | [ACQUIRING][0m
+[0;32mI (6648) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=117947 | [ACQUIRING][0m
+[0;32mI (8649) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=117945 | [ACQUIRING][0m
+[0;32mI (10654) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.22, COH=1.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=117948 | [ACQUIRING][0m
+[0;32mI (12654) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.36, COH=1.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=117950 | [ACQUIRING][0m
+[0;32mI (14659) kx_dsp_task: LIVE | HR=96.2 bpm (IBI=420ms, n=1, CONF=0.13, COH=0.46) | SpO2=-- | PI=0.17% | SQI=80 | IR=116844 | [LOCKED][0m
+[0;32mI (16659) kx_dsp_task: LIVE | HR=-- (IBI=1600ms, n=3, CONF=0.24, COH=0.42) | SpO2=-- | PI=0.09% | SQI=60 | IR=116627 | [ACQUIRING][0m
+[0;32mI (18660) kx_dsp_task: LIVE | HR=-- (IBI=1180ms, n=4, CONF=0.35, COH=0.98) | SpO2=-- | PI=0.04% | SQI=52 | IR=116616 | [ACQUIRING][0m
+[0;32mI (20654) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=11222 | [NO-FINGER][0m
+[0;32mI (22654) kx_dsp_task: LIVE | HR=-- (IBI=1040ms, n=1, CONF=0.00, COH=0.00) | SpO2=-- | PI=1.28% | SQI=60 | IR=42957 | [ACQUIRING][0m
+[0;32mI (24661) kx_dsp_task: LIVE | HR=-- (IBI=460ms, n=2, CONF=0.25, COH=1.00) | SpO2=79.5% | PI=0.51% | SQI=60 | IR=43416 | [ACQUIRING][0m
+[0;32mI (26665) kx_dsp_task: LIVE | HR=-- (IBI=1220ms, n=4, CONF=0.36, COH=1.00) | SpO2=80.0% | PI=0.43% | SQI=60 | IR=42901 | [ACQUIRING][0m
+[0;32mI (28656) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=3.57% | SQI=60 | IR=28026 | [ACQUIRING][0m
+[0;32mI (30657) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=1.10% | SQI=50 | IR=111866 | [ACQUIRING][0m
+[0;32mI (32658) kx_dsp_task: LIVE | HR=-- (IBI=820ms, n=1, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.54% | SQI=60 | IR=121036 | [ACQUIRING][0m
+[0;32mI (34664) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.27, COH=0.49) | SpO2=73.9% | PI=1.05% | SQI=60 | IR=118977 | [ACQUIRING][0m
+[0;32mI (36666) kx_dsp_task: LIVE | HR=-- (IBI=1360ms, n=1, CONF=0.25, COH=0.86) | SpO2=-- | PI=0.48% | SQI=60 | IR=122741 | [ACQUIRING][0m
+[0;32mI (38667) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.39, COH=1.00) | SpO2=-- | PI=0.41% | SQI=82 | IR=123291 | [ACQUIRING][0m
+[0;32mI (40668) kx_dsp_task: LIVE | HR=-- (IBI=1300ms, n=1, CONF=0.14, COH=0.00) | SpO2=-- | PI=0.11% | SQI=60 | IR=123896 | [ACQUIRING][0m
+[0;32mI (42676) kx_dsp_task: LIVE | HR=-- (IBI=620ms, n=2, CONF=0.22, COH=0.99) | SpO2=81.5% | PI=1.54% | SQI=60 | IR=117494 | [ACQUIRING][0m
+[0;32mI (44677) kx_dsp_task: LIVE | HR=-- (IBI=1440ms, n=3, CONF=0.33, COH=0.86) | SpO2=-- | PI=0.56% | SQI=60 | IR=117458 | [ACQUIRING][0m
+[0;33mW (46648) kx_acq: PPG_INT (GPIO6) silent >1.5s -> draining MAX30102 FIFO via 500ms timer fallback[0m
+[0;32mI (47160) kx_dsp_task: LIVE | HR=-- (IBI=1420ms, n=4, CONF=0.29, COH=0.99) | SpO2=-- | PI=0.77% | SQI=60 | IR=118868 | [ACQUIRING][0m
+[0;32mI (49161) kx_dsp_task: LIVE | HR=-- (IBI=740ms, n=6, CONF=0.17, COH=0.00) | SpO2=-- | PI=0.80% | SQI=60 | IR=123033 | [ACQUIRING][0m
+[0;32mI (51161) kx_dsp_task: LIVE | HR=-- (IBI=1280ms, n=7, CONF=0.12, COH=0.00) | SpO2=-- | PI=0.22% | SQI=60 | IR=123978 | [ACQUIRING][0m
+[0;32mI (53155) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=20936 | [NO-FINGER][0m
+[0;32mI (55157) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.07% | SQI=52 | IR=24348 | [ACQUIRING][0m
+[0;32mI (57157) kx_dsp_task: LIVE | HR=-- (IBI=440ms, n=1, CONF=0.00, COH=0.00) | SpO2=-- | PI=2.04% | SQI=60 | IR=23496 | [ACQUIRING][0m
+[0;32mI (59158) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.75% | SQI=60 | IR=45763 | [ACQUIRING][0m
+[0;32mI (61159) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=31480 | [ACQUIRING][0m
+[0;32mI (63160) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=2.38% | SQI=60 | IR=34882 | [ACQUIRING][0m
+[0;32mI (65160) kx_dsp_task: LIVE | HR=-- (IBI=380ms, n=2, CONF=0.00, COH=0.00) | SpO2=-- | PI=1.70% | SQI=60 | IR=39821 | [ACQUIRING][0m
+[0;32mI (67167) kx_dsp_task: LIVE | HR=-- (IBI=1460ms, n=4, CONF=0.44, COH=1.00) | SpO2=81.4% | PI=3.18% | SQI=82 | IR=44747 | [ACQUIRING][0m
+[0;32mI (69169) kx_dsp_task: LIVE | HR=45.8 bpm (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=60 | IR=38407 | [LOCKED][0m
+[0;32mI (71163) kx_dsp_task: LIVE | HR=45.8 bpm (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=1.54% | SQI=80 | IR=56514 | [LOCKED][0m
+[0;32mI (73164) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=14255 | [NO-FINGER][0m
+[0;32mI (75165) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.87% | SQI=60 | IR=108183 | [ACQUIRING][0m
+[0;32mI (77169) kx_dsp_task: LIVE | HR=-- (IBI=1480ms, n=2, CONF=0.37, COH=0.99) | SpO2=-- | PI=0.34% | SQI=60 | IR=110964 | [ACQUIRING][0m
+[0;32mI (79173) kx_dsp_task: LIVE | HR=51.8 bpm (IBI=820ms, n=3, CONF=0.53, COH=0.98) | SpO2=-- | PI=0.10% | SQI=92 | IR=111539 | [LOCKED][0m
+[0;32mI (81174) kx_dsp_task: LIVE | HR=52.8 bpm (IBI=0ms, n=0, CONF=0.31, COH=0.86) | SpO2=-- | PI=0.02% | SQI=72 | IR=111547 | [LOCKED][0m
+[0;32mI (83175) kx_dsp_task: LIVE | HR=44.0 bpm (IBI=0ms, n=0, CONF=0.44, COH=0.81) | SpO2=-- | PI=0.00% | SQI=62 | IR=111538 | [LOCKED][0m
+[0;32mI (85176) kx_dsp_task: LIVE | HR=44.0 bpm (IBI=0ms, n=0, CONF=0.27, COH=1.00) | SpO2=-- | PI=0.00% | SQI=60 | IR=111527 | [LOCKED][0m
+[0;32mI (87173) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=111516 | [ACQUIRING][0m
+
+--- KxWatch Interactive Console (HW_LIVE_MODE) ---
+  s : Toggle SLEEP_MONITORING (TIB_START / TIB_END -> SYNC_BATCH)
+  y : Force SYNC_BATCH now (upload pending .kxb + MQTT status/cmd)
+  p : Peek 5s (when in SLEEP_MONITORING)
+  a : Trigger ALERT_SOS (24B binary packet over MQTT QoS 1)
+  l : List & verify saved .kxb files on LittleFS
+  w : Toggle Wi-Fi Setup Portal (SoftAP KxWatch-Setup @ 192.168.4.1)
+  t : Print FSM state, Battery, RTC Time, Sensors, Thresholds
+  u : Sync wall-clock to sample UTC (1795820400) [offline test]
+  h : Show this help menu
+---------------------------------------------
+[0;32mI (89174) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=111503 | [ACQUIRING][0m
+[0;32mI (91174) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=111494 | [ACQUIRING][0m
+[0;32mI (93179) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.25, COH=1.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=111481 | [ACQUIRING][0m
+[0;32mI (95180) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.36, COH=1.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=111468 | [ACQUIRING][0m
+[0;32mI (97180) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.41, COH=1.00) | SpO2=-- | PI=0.00% | SQI=62 | IR=111456 | [ACQUIRING][0m
+[0;32mI (99181) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.23, COH=1.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=111445 | [ACQUIRING][0m
+[0;32mI (101182) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.21, COH=1.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=111443 | [ACQUIRING][0m
+[0;32mI (103183) kx_dsp_task: LIVE | HR=70.3 bpm (IBI=0ms, n=0, CONF=0.37, COH=1.00) | SpO2=-- | PI=0.00% | SQI=60 | IR=111429 | [LOCKED][0m
+[0;32mI (105184) kx_dsp_task: LIVE | HR=70.3 bpm (IBI=0ms, n=0, CONF=0.33, COH=1.00) | SpO2=-- | PI=0.00% | SQI=60 | IR=111422 | [LOCKED][0m
+[0;32mI (106333) pp: pp rom version: e7ae62f[0m
+[0;32mI (106334) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (106336) wifi:wifi driver task: 3fcd66c8, prio:23, stack:6656, core=0[0m
+[0;32mI (106344) wifi:wifi firmware version: e8ce6e2[0m
+[0;32mI (106344) wifi:wifi certification version: v7.0[0m
+[0;32mI (106345) wifi:config NVS flash: enabled[0m
+[0;32mI (106345) wifi:config nano formatting: disabled[0m
+[0;32mI (106345) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (106346) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (106346) wifi:Init management short buffer num: 32[0m
+[0;32mI (106346) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (106347) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (106347) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (106347) wifi:Init static rx buffer num: 10[0m
+[0;32mI (106348) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (106349) wifi_init: rx ba win: 6[0m
+[0;32mI (106349) wifi_init: accept mbox: 6[0m
+[0;32mI (106349) wifi_init: tcpip mbox: 32[0m
+[0;32mI (106349) wifi_init: udp mbox: 6[0m
+[0;32mI (106349) wifi_init: tcp mbox: 6[0m
+[0;32mI (106350) wifi_init: tcp tx win: 5760[0m
+[0;32mI (106350) wifi_init: tcp rx win: 5760[0m
+[0;32mI (106350) wifi_init: tcp mss: 1440[0m
+[0;32mI (106350) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (106350) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (106452) phy_init: phy_version 701,f4f1da3a,Mar  3 2025,15:50:10[0m
+[0;32mI (106486) wifi:mode : sta (14:c1:9f:cd:85:3c) + softAP (14:c1:9f:cd:85:3d)[0m
+[0;32mI (106486) wifi:enable tsf[0m
+[0;32mI (106489) wifi:Total power save buffer number: 16[0m
+[0;32mI (106489) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (106490) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (106491) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (106493) kx_portal: ============================================================[0m
+[0;32mI (106494) kx_portal:  Wi-Fi Setup Portal ACTIVE![0m
+[0;32mI (106494) kx_portal:   1. Join Wi-Fi : KxWatch-Setup (Pass: 12345678)[0m
+[0;32mI (106494) kx_portal:   2. Open URL   : http://192.168.4.1[0m
+[0;32mI (106495) kx_portal: ============================================================[0m
+[0;32mI (107183) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.27, COH=1.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=111415 | [ACQUIRING][0m
+[0;32mI (109180) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=111412 | [ACQUIRING][0m
+[0;32mI (111187) kx_dsp_task: LIVE | HR=-- (IBI=1080ms, n=1, CONF=0.23, COH=1.00) | SpO2=-- | PI=0.13% | SQI=60 | IR=111681 | [ACQUIRING][0m
+[0;32mI (113675) kx_dsp_task: LIVE | HR=43.5 bpm (IBI=1100ms, n=3, CONF=0.48, COH=1.00) | SpO2=-- | PI=0.06% | SQI=84 | IR=112485 | [LOCKED][0m
+[0;32mI (116168) kx_dsp_task: LIVE | HR=43.0 bpm (IBI=0ms, n=0, CONF=0.38, COH=1.00) | SpO2=-- | PI=0.01% | SQI=62 | IR=112521 | [LOCKED][0m
+[0;32mI (118661) kx_dsp_task: LIVE | HR=42.0 bpm (IBI=0ms, n=0, CONF=0.06, COH=0.18) | SpO2=-- | PI=0.00% | SQI=60 | IR=112516 | [LOCKED][0m
+[0;32mI (121148) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=112512 | [ACQUIRING][0m
+[0;32mI (123641) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=112512 | [ACQUIRING][0m
+[0;32mI (126141) kx_dsp_task: LIVE | HR=-- (IBI=1040ms, n=1, CONF=0.32, COH=1.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=112544 | [ACQUIRING][0m
+[0;32mI (128634) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.22, COH=1.00) | SpO2=-- | PI=0.18% | SQI=60 | IR=113068 | [ACQUIRING][0m
+[0;32mI (131127) kx_dsp_task: LIVE | HR=-- (IBI=960ms, n=1, CONF=0.21, COH=0.60) | SpO2=-- | PI=0.05% | SQI=52 | IR=113277 | [ACQUIRING][0m
+[0;32mI (133620) kx_dsp_task: LIVE | HR=-- (IBI=960ms, n=1, CONF=0.20, COH=0.71) | SpO2=-- | PI=0.03% | SQI=52 | IR=113214 | [ACQUIRING][0m
+[0;32mI (136114) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.11, COH=0.00) | SpO2=-- | PI=0.01% | SQI=40 | IR=113171 | [ACQUIRING][0m
+[0;32mI (138607) kx_dsp_task: LIVE | HR=-- (IBI=760ms, n=2, CONF=0.17, COH=0.82) | SpO2=-- | PI=0.62% | SQI=60 | IR=111912 | [ACQUIRING][0m
+[0;32mI (141100) kx_dsp_task: LIVE | HR=-- (IBI=760ms, n=2, CONF=0.27, COH=1.00) | SpO2=-- | PI=0.11% | SQI=60 | IR=112090 | [ACQUIRING][0m
+[0;32mI (143593) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.47, COH=0.96) | SpO2=-- | PI=0.02% | SQI=72 | IR=112087 | [ACQUIRING][0m
+[0;32mI (146084) kx_dsp_task: LIVE | HR=42.0 bpm (IBI=0ms, n=0, CONF=0.35, COH=1.00) | SpO2=-- | PI=0.00% | SQI=60 | IR=112085 | [LOCKED][0m
+[0;32mI (148580) kx_dsp_task: LIVE | HR=-- (IBI=1560ms, n=1, CONF=0.16, COH=1.00) | SpO2=86.4% | PI=0.10% | SQI=60 | IR=112661 | [ACQUIRING][0m
+[0;32mI (151073) kx_dsp_task: LIVE | HR=-- (IBI=640ms, n=2, CONF=0.27, COH=0.66) | SpO2=-- | PI=0.08% | SQI=52 | IR=113686 | [ACQUIRING][0m
+[0;32mI (153566) kx_dsp_task: LIVE | HR=-- (IBI=780ms, n=4, CONF=0.23, COH=0.51) | SpO2=-- | PI=0.04% | SQI=52 | IR=113297 | [ACQUIRING][0m
+[0;32mI (156059) kx_dsp_task: LIVE | HR=-- (IBI=1180ms, n=6, CONF=0.32, COH=0.68) | SpO2=-- | PI=0.14% | SQI=60 | IR=113542 | [ACQUIRING][0m
+[0;32mI (158553) kx_dsp_task: LIVE | HR=51.0 bpm (IBI=1180ms, n=8, CONF=0.30, COH=0.99) | SpO2=87.9% | PI=0.10% | SQI=80 | IR=112452 | [LOCKED][0m
+[0;32mI (161046) kx_dsp_task: LIVE | HR=-- (IBI=1480ms, n=8, CONF=0.38, COH=0.98) | SpO2=-- | PI=0.04% | SQI=52 | IR=112102 | [ACQUIRING][0m
+[0;32mI (163540) kx_dsp_task: LIVE | HR=54.2 bpm (IBI=720ms, n=2, CONF=0.63, COH=1.00) | SpO2=72.6% | PI=0.04% | SQI=92 | IR=112938 | [LOCKED][0m
+[0;32mI (166033) kx_dsp_task: LIVE | HR=58.2 bpm (IBI=1040ms, n=4, CONF=0.42, COH=1.00) | SpO2=73.2% | PI=0.07% | SQI=74 | IR=112229 | [LOCKED][0m
+[0;32mI (166988) wifi:new:<1,0>, old:<1,1>, ap:<1,0>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (166989) wifi:station: 06:ca:d9:4e:ce:f6 join, AID=1, bgn, 20[0m
+[0;32mI (168388) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+[0;32mI (168526) kx_dsp_task: LIVE | HR=62.2 bpm (IBI=940ms, n=6, CONF=0.41, COH=0.99) | SpO2=-- | PI=0.09% | SQI=84 | IR=112860 | [LOCKED][0m
+[0;32mI (170493) wifi:<ba-add>idx:2 (ifx:1, 06:ca:d9:4e:ce:f6), tid:0, ssn:2, winSize:64[0m
+[0;32mI (171020) kx_dsp_task: LIVE | HR=62.3 bpm (IBI=640ms, n=7, CONF=0.23, COH=0.96) | SpO2=-- | PI=0.06% | SQI=72 | IR=112512 | [LOCKED][0m
+[0;32mI (171598) wifi:<ba-add>idx:3 (ifx:1, 06:ca:d9:4e:ce:f6), tid:1, ssn:0, winSize:64[0m
+[0;32mI (173513) kx_dsp_task: LIVE | HR=-- (IBI=840ms, n=8, CONF=0.31, COH=0.97) | SpO2=76.4% | PI=0.45% | SQI=60 | IR=112436 | [ACQUIRING][0m
+[0;32mI (176006) kx_dsp_task: LIVE | HR=-- (IBI=1400ms, n=8, CONF=0.31, COH=0.97) | SpO2=-- | PI=1.48% | SQI=50 | IR=112011 | [ACQUIRING][0m
+[0;32mI (178499) kx_dsp_task: LIVE | HR=47.0 bpm (IBI=1400ms, n=8, CONF=0.26, COH=0.75) | SpO2=-- | PI=0.34% | SQI=80 | IR=113471 | [LOCKED][0m
+[0;32mI (180992) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.35, COH=0.63) | SpO2=-- | PI=0.05% | SQI=52 | IR=113510 | [ACQUIRING][0m
+[0;33mW (181675) httpd_uri: httpd_uri: URI '/favicon.ico' not found[0m
+[0;33mW (181675) httpd_txrx: httpd_resp_send_err: 404 Not Found - Nothing matches the given URI[0m
+[0;32mI (183485) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.28, COH=0.56) | SpO2=-- | PI=0.01% | SQI=40 | IR=113526 | [ACQUIRING][0m
+[0;32mI (185979) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.38, COH=1.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=113536 | [ACQUIRING][0m
+[0;32mI (188475) kx_dsp_task: LIVE | HR=46.6 bpm (IBI=0ms, n=0, CONF=0.35, COH=1.00) | SpO2=-- | PI=0.00% | SQI=60 | IR=113549 | [LOCKED][0m
+[0;32mI (190965) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.09, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=113559 | [ACQUIRING][0m
+[0;32mI (193459) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.30, COH=0.89) | SpO2=-- | PI=0.00% | SQI=40 | IR=113562 | [ACQUIRING][0m
+[0;32mI (195952) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.14, COH=0.22) | SpO2=-- | PI=0.00% | SQI=40 | IR=113554 | [ACQUIRING][0m
+[0;32mI (198446) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.24, COH=0.33) | SpO2=-- | PI=0.00% | SQI=40 | IR=113555 | [ACQUIRING][0m
+[0;32mI (200939) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.16, COH=0.20) | SpO2=-- | PI=0.00% | SQI=40 | IR=113555 | [ACQUIRING][0m
+[0;32mI (202899) kx_portal: Saved NVS net config | SSID='Ly Hung' | Backend='http://192.168.1.100:8000/api/v1/sessions/binary' | MQTT='mqtt://192.168.1.100:1883'[0m
+[0;32mI (203426) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=113557 | [ACQUIRING][0m
+[0;32mI (204201) wifi:station: 06:ca:d9:4e:ce:f6 leave, AID = 1, reason = 2, bss_flags is 691299, bss:0x3fce1b3c[0m
+[0;32mI (204202) wifi:new:<1,0>, old:<1,0>, ap:<1,0>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (204202) wifi:<ba-del>idx:2, tid:0[0m
+[0;32mI (204202) wifi:<ba-del>idx:3, tid:1[0m
+[0;32mI (204204) wifi:new:<1,1>, old:<1,0>, ap:<1,1>, sta:<0,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (204266) wifi:flush txq[0m
+[0;32mI (204266) wifi:stop sw txq[0m
+[0;32mI (204266) wifi:lmac stop hw txq[0m
+[0;32mI (204267) kx_portal: Wi-Fi Setup Portal stopped (saved=1)[0m
+[0;32mI (205926) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.10, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=113553 | [ACQUIRING][0m
+[0;32mI (208420) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.15, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=113544 | [ACQUIRING][0m
+[0;32mI (210913) kx_dsp_task: LIVE | HR=-- (IBI=360ms, n=2, CONF=0.10, COH=0.00) | SpO2=-- | PI=0.37% | SQI=60 | IR=111604 | [ACQUIRING][0m
+[0;32mI (213406) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.13, COH=0.00) | SpO2=-- | PI=0.06% | SQI=52 | IR=111430 | [ACQUIRING][0m
+[0;32mI (215900) kx_dsp_task: LIVE | HR=42.0 bpm (IBI=0ms, n=0, CONF=0.45, COH=0.96) | SpO2=82.8% | PI=0.01% | SQI=72 | IR=111434 | [LOCKED][0m
+[0;32mI (218390) kx_dsp_task: LIVE | HR=42.0 bpm (IBI=0ms, n=0, CONF=0.35, COH=1.00) | SpO2=-- | PI=0.00% | SQI=60 | IR=111431 | [LOCKED][0m
+[0;32mI (220883) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.27, COH=1.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=111429 | [ACQUIRING][0m
+[0;32mI (223379) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.29, COH=0.96) | SpO2=-- | PI=0.00% | SQI=40 | IR=111431 | [ACQUIRING][0m
+[0;32mI (225873) kx_dsp_task: LIVE | HR=-- (IBI=1100ms, n=1, CONF=0.42, COH=1.00) | SpO2=-- | PI=0.00% | SQI=62 | IR=111483 | [ACQUIRING][0m
+[0;32mI (228366) kx_dsp_task: LIVE | HR=59.8 bpm (IBI=960ms, n=2, CONF=0.25, COH=0.76) | SpO2=98.4% | PI=0.00% | SQI=60 | IR=111473 | [LOCKED][0m
+[0;32mI (230859) kx_dsp_task: LIVE | HR=-- (IBI=820ms, n=1, CONF=0.13, COH=0.00) | SpO2=-- | PI=0.01% | SQI=40 | IR=111354 | [ACQUIRING][0m
+[0;32mI (233352) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.10, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=111347 | [ACQUIRING][0m
+[0;32mI (235845) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.17, COH=0.84) | SpO2=-- | PI=0.00% | SQI=40 | IR=111346 | [ACQUIRING][0m
+[0;32mI (238336) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.22, COH=1.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=111344 | [ACQUIRING][0m
+[0;32mI (240825) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=16430 | [NO-FINGER][0m
+[0;32mI (243318) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.32% | SQI=60 | IR=27139 | [ACQUIRING][0m
+[0;32mI (245812) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=20411 | [ACQUIRING][0m
+[0;32mI (248305) kx_dsp_task: LIVE | HR=-- (IBI=780ms, n=1, CONF=0.00, COH=0.00) | SpO2=-- | PI=1.93% | SQI=60 | IR=31416 | [ACQUIRING][0m
+[0;33mW (249800) kx_acq: PPG_INT (GPIO6) silent >1.5s -> draining MAX30102 FIFO via 500ms timer fallback[0m
+[0;32mI (250306) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=21206 | [NO-FINGER][0m
+[0;32mI (252307) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.27% | SQI=50 | IR=90162 | [ACQUIRING][0m
+[0;32mI (254308) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.15% | SQI=60 | IR=121078 | [ACQUIRING][0m
+[0;32mI (256309) kx_dsp_task: LIVE | HR=-- (IBI=920ms, n=2, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.91% | SQI=60 | IR=121377 | [ACQUIRING][0m
+[0;32mI (258310) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.40% | SQI=60 | IR=112610 | [ACQUIRING][0m
+[0;32mI (260311) kx_dsp_task: LIVE | HR=-- (IBI=640ms, n=3, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.70% | SQI=60 | IR=113150 | [ACQUIRING][0m
+[0;32mI (262318) kx_dsp_task: LIVE | HR=-- (IBI=640ms, n=3, CONF=0.34, COH=0.99) | SpO2=-- | PI=0.15% | SQI=60 | IR=113012 | [ACQUIRING][0m
+[0;32mI (264320) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.32, COH=0.93) | SpO2=-- | PI=0.03% | SQI=52 | IR=113013 | [ACQUIRING][0m
+[0;32mI (266314) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=16059 | [NO-FINGER][0m
+[0;32mI (268315) kx_dsp_task: LIVE | HR=-- (IBI=580ms, n=1, CONF=0.00, COH=0.00) | SpO2=-- | PI=3.00% | SQI=60 | IR=36696 | [ACQUIRING][0m
+[0;32mI (270320) kx_dsp_task: LIVE | HR=-- (IBI=680ms, n=2, CONF=0.24, COH=1.00) | SpO2=81.5% | PI=1.40% | SQI=60 | IR=34255 | [ACQUIRING][0m
+[0;32mI (272324) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.32, COH=1.00) | SpO2=82.1% | PI=0.36% | SQI=60 | IR=33839 | [ACQUIRING][0m
+[0;33mW (272825) kx_dsp_task: CRITICAL SpO2 detected (72.8% < 88.0%) -> triggering ALERT_SOS[0m
+[0;32mI (272825) kx_sys_fsm: FSM Transition: ACTIVE_UI -> ALERT_SOS[0m
+[0;33mW (273435) kx_storage: ALERT_SOS (24B, CRC=OK) | topic=kxwatch/9FCD853C/alert | type=4 | sev=2 | HR=96.9 | SpO2=72.8% | T=23.49C | Bat=92%[0m
+[0;32mI (273436) kx_storage: Wi-Fi connecting to 'Ly Hung'...[0m
+[0;33mW (273438) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (273468) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (273468) wifi:enable tsf[0m
+[0;32mI (273735) kx_sys_fsm: FSM Transition: ALERT_SOS -> ACTIVE_UI[0m
+[0;32mI (274317) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.30, COH=0.99) | SpO2=-- | PI=0.25% | SQI=40 | IR=33807 | [ACQUIRING][0m
+[0;32mI (274773) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (274773) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (274780) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (274817) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (274871) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (274872) wifi:security: WPA2-PSK, phy: bgn, rssi: -48[0m
+[0;32mI (274880) wifi:pm start, type: 1[0m
+
+[0;32mI (274880) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (274881) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (274956) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (276324) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.43, COH=1.00) | SpO2=80.3% | PI=0.13% | SQI=62 | IR=33695 | [ACQUIRING][0m
+[0;32mI (277932) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (277934) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (278324) kx_dsp_task: LIVE | HR=61.9 bpm (IBI=1040ms, n=2, CONF=0.37, COH=0.99) | SpO2=93.1% | PI=0.11% | SQI=60 | IR=33597 | [LOCKED][0m
+[0;32mI (278971) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (280325) kx_dsp_task: LIVE | HR=61.9 bpm (IBI=840ms, n=4, CONF=0.24, COH=1.00) | SpO2=84.3% | PI=0.27% | SQI=60 | IR=33180 | [LOCKED][0m
+[0;32mI (282325) kx_dsp_task: LIVE | HR=-- (IBI=520ms, n=7, CONF=0.33, COH=1.00) | SpO2=-- | PI=0.43% | SQI=40 | IR=32889 | [ACQUIRING][0m
+[0;33mW (282973) kx_storage: MQTT broker unreachable at mqtt://192.168.1.100:1883 (continuing)[0m
+[1;31mE (282975) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (282975) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (282975) mqtt_client: Error transport connect[0m
+[0;32mI (284325) kx_dsp_task: LIVE | HR=70.6 bpm (IBI=1460ms, n=8, CONF=0.39, COH=1.00) | SpO2=84.3% | PI=0.26% | SQI=64 | IR=32042 | [LOCKED][0m
+[0;32mI (286327) kx_dsp_task: LIVE | HR=-- (IBI=780ms, n=8, CONF=0.34, COH=0.99) | SpO2=-- | PI=0.20% | SQI=40 | IR=31929 | [ACQUIRING][0m
+[0;32mI (287976) wifi:state: run -> init (0x0)[0m
+[0;32mI (287978) wifi:pm stop, total sleep time: 10994138 us / 13098224 us[0m
+
+[0;32mI (287979) wifi:<ba-del>idx:0, tid:0[0m
+[0;32mI (287979) wifi:<ba-del>idx:1, tid:7[0m
+[0;32mI (287979) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (288000) wifi:flush txq[0m
+[0;32mI (288000) wifi:stop sw txq[0m
+[0;32mI (288000) wifi:lmac stop hw txq[0m
+[0;32mI (288326) kx_dsp_task: LIVE | HR=-- (IBI=1160ms, n=8, CONF=0.36, COH=0.99) | SpO2=-- | PI=0.81% | SQI=40 | IR=30704 | [ACQUIRING][0m
+[0;32mI (290320) kx_dsp_task: LIVE | HR=-- (IBI=620ms, n=1, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.79% | SQI=40 | IR=47106 | [ACQUIRING][0m
+[0;32mI (292321) kx_dsp_task: LIVE | HR=-- (IBI=800ms, n=1, CONF=0.00, COH=0.00) | SpO2=-- | PI=1.69% | SQI=40 | IR=115876 | [ACQUIRING][0m
+[0;32mI (294326) kx_dsp_task: LIVE | HR=-- (IBI=1080ms, n=3, CONF=0.35, COH=1.00) | SpO2=-- | PI=1.25% | SQI=40 | IR=120062 | [ACQUIRING][0m
+[0;32mI (296330) kx_dsp_task: LIVE | HR=-- (IBI=1080ms, n=3, CONF=0.28, COH=0.99) | SpO2=-- | PI=0.29% | SQI=40 | IR=120506 | [ACQUIRING][0m
+[0;32mI (298331) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.29, COH=0.31) | SpO2=-- | PI=0.06% | SQI=32 | IR=120496 | [ACQUIRING][0m
+[0;32mI (300332) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.26, COH=0.21) | SpO2=-- | PI=0.01% | SQI=20 | IR=120480 | [ACQUIRING][0m
+[0;32mI (302330) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.47, COH=1.00) | SpO2=-- | PI=0.00% | SQI=52 | IR=120468 | [ACQUIRING][0m
+[0;33mW (302831) kx_dsp_task: CRITICAL SpO2 detected (79.4% < 88.0%) -> triggering ALERT_SOS[0m
+[0;32mI (302832) kx_sys_fsm: FSM Transition: ACTIVE_UI -> ALERT_SOS[0m
+[0;33mW (303442) kx_storage: ALERT_SOS (24B, CRC=OK) | topic=kxwatch/9FCD853C/alert | type=4 | sev=2 | HR=76.8 | SpO2=79.4% | T=23.60C | Bat=91%[0m
+[0;32mI (303443) kx_storage: Wi-Fi Fast-Reconnect 'Ly Hung' using cached BSSID ch=11[0m
+[0;33mW (303444) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (303460) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (303461) wifi:enable tsf[0m
+[0;32mI (303473) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (303474) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (303485) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (303522) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (303563) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (303564) wifi:security: WPA2-PSK, phy: bgn, rssi: -59[0m
+[0;32mI (303565) wifi:pm start, type: 1[0m
+
+[0;32mI (303566) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (303629) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (303742) kx_sys_fsm: FSM Transition: ALERT_SOS -> ACTIVE_UI[0m
+[0;32mI (304072) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (304326) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.48, COH=1.00) | SpO2=-- | PI=0.00% | SQI=52 | IR=120464 | [ACQUIRING][0m
+[0;32mI (305106) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (305112) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;32mI (306334) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.24, COH=1.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=120446 | [ACQUIRING][0m
+[0;32mI (308334) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.17, COH=0.00) | SpO2=-- | PI=0.00% | SQI=20 | IR=120446 | [ACQUIRING][0m
+[0;33mW (309108) kx_storage: MQTT broker unreachable at mqtt://192.168.1.100:1883 (continuing)[0m
+[1;31mE (309110) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (309110) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (309110) mqtt_client: Error transport connect[0m
+[0;32mI (310333) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.37, COH=0.85) | SpO2=-- | PI=0.00% | SQI=20 | IR=120439 | [ACQUIRING][0m
+[0;32mI (312331) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.34, COH=1.00) | SpO2=-- | PI=0.00% | SQI=20 | IR=120423 | [ACQUIRING][0m
+[0;32mI (314111) wifi:state: run -> init (0x0)[0m
+[0;32mI (314113) wifi:pm stop, total sleep time: 9056039 us / 10547646 us[0m
+
+[0;32mI (314114) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (314114) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (314114) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (314135) wifi:flush txq[0m
+[0;32mI (314135) wifi:stop sw txq[0m
+[0;32mI (314135) wifi:lmac stop hw txq[0m
+[0;32mI (314332) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.47, COH=1.00) | SpO2=-- | PI=0.00% | SQI=52 | IR=120420 | [ACQUIRING][0m
+[0;32mI (316336) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.14, COH=0.00) | SpO2=-- | PI=0.00% | SQI=40 | IR=120420 | [ACQUIRING][0m
+[0;32mI (318337) kx_dsp_task: LIVE | HR=-- (IBI=720ms, n=1, CONF=0.08, COH=0.00) | SpO2=-- | PI=0.63% | SQI=40 | IR=113391 | [ACQUIRING][0m
+[0;32mI (320338) kx_dsp_task: LIVE | HR=-- (IBI=800ms, n=3, CONF=0.30, COH=0.76) | SpO2=-- | PI=2.65% | SQI=40 | IR=107163 | [ACQUIRING][0m
+[0;32mI (322339) kx_dsp_task: LIVE | HR=-- (IBI=960ms, n=5, CONF=0.25, COH=0.55) | SpO2=-- | PI=1.57% | SQI=40 | IR=104369 | [ACQUIRING][0m
+[0;32mI (324340) kx_dsp_task: LIVE | HR=-- (IBI=540ms, n=7, CONF=0.34, COH=0.81) | SpO2=-- | PI=1.49% | SQI=40 | IR=110113 | [ACQUIRING][0m
+[0;32mI (326340) kx_dsp_task: LIVE | HR=-- (IBI=1420ms, n=8, CONF=0.17, COH=0.50) | SpO2=-- | PI=0.88% | SQI=40 | IR=107608 | [ACQUIRING][0m
+[0;32mI (328350) kx_dsp_task: LIVE | HR=53.0 bpm (IBI=760ms, n=8, CONF=0.48, COH=1.00) | SpO2=77.2% | PI=1.98% | SQI=72 | IR=118285 | [LOCKED][0m
+[0;32mI (330352) kx_dsp_task: LIVE | HR=54.0 bpm (IBI=1020ms, n=8, CONF=0.37, COH=0.98) | SpO2=-- | PI=2.46% | SQI=60 | IR=108733 | [LOCKED][0m
+[0;32mI (332352) kx_dsp_task: LIVE | HR=53.1 bpm (IBI=1220ms, n=8, CONF=0.36, COH=0.96) | SpO2=-- | PI=1.31% | SQI=60 | IR=123474 | [LOCKED][0m
+[0;33mW (332781) kx_dsp_task: CRITICAL SpO2 detected (71.0% < 88.0%) -> triggering ALERT_SOS[0m
+[0;32mI (332781) kx_sys_fsm: FSM Transition: ACTIVE_UI -> ALERT_SOS[0m
+[0;33mW (333392) kx_storage: ALERT_SOS (24B, CRC=OK) | topic=kxwatch/9FCD853C/alert | type=4 | sev=2 | HR=73.1 | SpO2=71.0% | T=23.71C | Bat=91%[0m
+[0;32mI (333393) kx_storage: Wi-Fi Fast-Reconnect 'Ly Hung' using cached BSSID ch=11[0m
+[0;33mW (333394) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (333397) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (333397) wifi:enable tsf[0m
+[0;32mI (333410) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (333411) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (333418) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (333458) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (333508) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (333509) wifi:security: WPA2-PSK, phy: bgn, rssi: -50[0m
+[0;32mI (333511) wifi:pm start, type: 1[0m
+
+[0;32mI (333511) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (333530) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (333692) kx_sys_fsm: FSM Transition: ALERT_SOS -> ACTIVE_UI[0m
+[0;32mI (334017) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (334345) kx_dsp_task: LIVE | HR=53.1 bpm (IBI=1220ms, n=8, CONF=0.36, COH=0.96) | SpO2=-- | PI=1.31% | SQI=60 | IR=123474 | [LOCKED][0m
+[0;32mI (335151) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (335157) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;32mI (336352) kx_dsp_task: LIVE | HR=53.1 bpm (IBI=960ms, n=8, CONF=0.30, COH=0.72) | SpO2=-- | PI=0.86% | SQI=60 | IR=119757 | [LOCKED][0m
+[0;32mI (338352) kx_dsp_task: LIVE | HR=-- (IBI=1160ms, n=8, CONF=0.23, COH=0.99) | SpO2=-- | PI=0.33% | SQI=40 | IR=117605 | [ACQUIRING][0m
+[0;33mW (339153) kx_storage: MQTT broker unreachable at mqtt://192.168.1.100:1883 (continuing)[0m
+[1;31mE (339155) esp-tls: [sock=54] select() timeout[0m
+[1;31mE (339155) transport_base: Failed to open a new connection: 32774[0m
+[1;31mE (339155) mqtt_client: Error transport connect[0m
+[0;32mI (340345) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.50% | SQI=40 | IR=109849 | [ACQUIRING][0m
+[0;32mI (342346) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=18839 | [NO-FINGER][0m
+[0;32mI (344156) wifi:state: run -> init (0x0)[0m
+[0;32mI (344158) wifi:pm stop, total sleep time: 9055817 us / 10647297 us[0m
+
+[0;32mI (344159) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (344159) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (344159) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (344190) wifi:flush txq[0m
+[0;32mI (344190) wifi:stop sw txq[0m
+[0;32mI (344190) wifi:lmac stop hw txq[0m
+[0;32mI (344347) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=17537 | [NO-FINGER][0m
+[0;32mI (346348) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=18088 | [NO-FINGER][0m
+[0;32mI (348349) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=18325 | [NO-FINGER][0m
+[0;32mI (350350) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=18577 | [NO-FINGER][0m
+[0;32mI (352351) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=17796 | [NO-FINGER][0m
+[0;32mI (354352) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=13051 | [NO-FINGER][0m
+[0;32mI (356353) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=8852 | [NO-FINGER][0m
+[0;32mI (358353) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=12321 | [NO-FINGER][0m
+[0;32mI (360896) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=14921 | [NO-FINGER][0m
+[0;33mW (362391) kx_acq: PPG_INT (GPIO6) silent >1.5s -> draining MAX30102 FIFO via 500ms timer fallback[0m
+[0;32mI (362896) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=14922 | [NO-FINGER][0m
+[0;32mI (364897) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=13356 | [NO-FINGER][0m
+[0;32mI (366900) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=13143 | [NO-FINGER][0m
+[0;32mI (368901) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=12800 | [NO-FINGER][0m
+[0;32mI (371166) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=11750 | [NO-FINGER][0m
+[0;33mW (372660) kx_acq: PPG_INT (GPIO6) silent >1.5s -> draining MAX30102 FIFO via 500ms timer fallback[0m
+[0;32mI (373166) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=14507 | [NO-FINGER][0m
+[0;32mI (375167) kx_dsp_task: LIVE | HR=-- (IBI=0ms, n=0, CONF=0.00, COH=0.00) | SpO2=-- | PI=0.00% | SQI=0 | IR=8812 | [NO-FINGER][0m
+E BOD: Brownout detector was triggered
+
+

@@ -1,0 +1,355 @@
+[0;32mI (261) esp_image: segment 3: paddr=001853c4 vaddr=3fca2184 sizeESP-ROM:esp32s3-20210327[0m
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x28 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200c43b
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16d0
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe24
+load:0x403cb700,len:0x316c
+entry 0x403c893c
+[0;32mI (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Dec 22 2026 00:09:13[0m
+[0;32mI (27) boot: Multicore bootloader[0m
+[0;32mI (27) boot: chip revision: v0.2[0m
+[0;32mI (27) boot: efuse block revision: v1.4[0m
+[0;32mI (27) qio_mode: Enabling default flash chip QIO[0m
+[0;32mI (28) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : QIO[0m
+[0;32mI (28) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (28) boot: Enabling RNG early entropy source...[0m
+[0;32mI (28) boot: Partition Table:[0m
+[0;32mI (28) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (29) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (29) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (30) boot:  2 factory          factory app      00 00 00010000 00400000[0m
+[0;32mI (30) boot:  3 littlefs         Unknown data     01 82 00410000 00800000[0m
+[0;32mI (30) boot: End of partition table[0m
+[0;32mI (31) esp_image: segment 0: paddr=00010020 vaddr=3c120020 size=5de6ch (384620) map[0m
+[0;32mI (88) esp_image: segment 1: paddr=0006de94 vaddr=3fca0000 size=02184h (  8580) load[0m
+[0;32mI (90) esp_image: segment 2: paddr=00070020 vaddr=42000020 size=11539ch (1135516) map[0m
+[0;32mI (259) esp_image: segment 3: paddr=001853c4 vaddr=3fca2184 size=0330ch ( 13068) load[0m
+[0;32mI (262) esp_image: segment 4: paddr=001886d8 vaddr=40374000 size=1bf88h (114568) load[0m
+[0;32mI (284) esp_image: segment 5: paddr=001a4668 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (284) esp_image: segment 6: paddr=001a4698 vaddr=600fe000 size=0006ch (   108) load[0m
+[0;32mI (295) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (296) boot: Disabling RNG early entropy source...[0m
+[0;32mI (297) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (297) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (297) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (297) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (297) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (298) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (298) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (298) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (298) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (298) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (299) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (300) MSPI Timing: PSRAM timing tuning index: 4[0m
+[0;32mI (300) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (300) esp_psram: Speed: 80MHz[0m
+[0;32mI (300) cpu_start: Multicore app[0m
+[0;32mI (726) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (773) cpu_start: Pro cpu start user code[0m
+[0;32mI (773) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (773) app_init: Application information:[0m
+[0;32mI (773) app_init: Project name:     kxwatch_firmware[0m
+[0;32mI (773) app_init: App version:      877f0cc-dirty[0m
+[0;32mI (773) app_init: Compile time:     Dec 22 2026 22:23:03[0m
+[0;32mI (774) app_init: ELF file SHA256:  28c1fd9b8...[0m
+[0;32mI (774) app_init: ESP-IDF:          HEAD-HASH-NOTFOUND[0m
+[0;32mI (774) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (774) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (774) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (774) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (775) heap_init: At 3FCAC2B8 len 0003D458 (245 KiB): RAM[0m
+[0;32mI (775) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (775) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (775) heap_init: At 600FE06C len 00001F7C (7 KiB): RTCRAM[0m
+[0;32mI (776) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (776) spi_flash: detected chip: gd[0m
+[0;32mI (777) spi_flash: flash io: qio[0m
+[0;32mI (777) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (778) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (779) main_task: Started on CPU0[0m
+[0;32mI (780) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (781) main_task: Calling app_main()[0m
+[0;32mI (1781) kx_main: ============================================================[0m
+[0;32mI (1781) kx_main:    KxWatch Dual-Plane Firmware v1.0 (ESP32-S3-WROOM-1-N16R8)[0m
+[0;32mI (1781) kx_main:    Wakeup Cause : COLD_BOOT / RESET[0m
+[0;32mI (1781) kx_main:    Bring-up Mode: OFF | Mock Mode: OFF | Light Sleep: OFF[0m
+[0;32mI (1781) kx_main: ============================================================[0m
+[0;32mI (1782) gpio: GPIO[2]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1782) gpio: GPIO[38]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1782) gpio: GPIO[47]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1783) gpio: GPIO[48]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1783) gpio: GPIO[16]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;33mW (1844) i2c.master: Please check pull-up resistances whether be connected properly. Otherwise unexpected behavior would happen. For more detailed information, please read docs[0m
+[0;32mI (1845) kx_board: Hardware buses initialized (I2C0=GPIO4/5, I2C1=GPIO17/18, SPI2=GPIO11/12)[0m
+[0;32mI (1845) kx_board: ============================================================[0m
+[0;32mI (1845) kx_board:  KxWatch ESP32-S3-N16R8 | DevID: 0x9FCD853C | IDF: HEAD-HASH-NOTFOUND[0m
+[0;32mI (1846) kx_board:  Cores: 2 | Rev: v0.2 | Flash: 16 MB[0m
+[0;32mI (1846) kx_board:  Internal SRAM Free: 279 KB | Octal PSRAM: 8.00 / 8.00 MB[0m
+[0;32mI (1847) kx_board: ============================================================[0m
+[0;32mI (1847) pm: Frequency switching config: CPU_MAX: 240, APB_MAX: 80, APB_MIN: 40, Light sleep: DISABLED[0m
+[0;32mI (1888) kx_time: RTC slow-clock RC recalibrated (#1, cal=7349600)[0m
+[0;32mI (1888) kx_time: kx_time ready | wall=820 | synced=NO (offline fallback)[0m
+[0;32mI (1889) gpio: GPIO[39]| InputEn: 0| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 [0m
+[0;32mI (1889) gpio: GPIO[39]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[0;32mI (1890) kx_buz_key: Hotkey initialized on GPIO39 (PCB BTN_HOTKEY) | idle_level=1 (expected 1)[0m
+[0;32mI (1910) kx_portal: Net config ready | SSID='Ly Hung' | Backend='http://192.168.100.168:8000/api/v1/sessions/binary' | MQTT='mqtt://192.168.100.168:1883'[0m
+[0;32mI (1911) kx_storage: LittleFS mounted at /littlefs | Used: 8 KB / 8192 KB[0m
+[0;32mI (1912) kx_storage: Boot Crash Recovery: all .kxb files clean[0m
+[0;32mI (1912) kx_sys_fsm: sys_fsm_task running on Core 0 (Prio 6)[0m
+[0;32mI (1913) kx_storage: storage_sync_task running on Core 0 (Prio 4) | Buffer=8 epochs (256B) | WiFiSync=REAL_HTTP_MQTT | SleepMQTT=MAX_MODEM_ALIVE[0m
+[0;32mI (1913) kx_ui: ui_task running on Core 1 (Prio 3) | Single-Owner SPI2 + I2C1 (LVGL v9)[0m
+[0;32mI (1913) kx_acq: sensor_acq_task running on Core 0 (Prio 7) | Mode=I2C_NUM_0_HW[0m
+[0;32mI (1913) kx_dsp_task: dsp_epoch_task running on Core 0 (Prio 5) | Epoch=30s | A3_ML=ON[0m
+[1;31mE (1914) kx_lis2dw12: LIS2DW12 not found at 7-bit 0x19 (8-bit 0x32/0x33) or 0x18 (8-bit 0x30/0x31) @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[0;32mI (1913) gpio: GPIO[9]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1913) kx_main: All 5 Dual-Plane FreeRTOS tasks launched cleanly.[0m
+[1;31mE (1915) kx_max30102: MAX30102 not found at 7-bit 0x57 @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[0;32mI (1915) gpio: GPIO[14]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 [0m
+[0;32mI (1916) main_task: Returned from app_main()[0m
+[1;31mE (1916) kx_tmp117: TMP117 not found at 7-bit 0x48 @ 400k/100k (ESP_ERR_INVALID_STATE)[0m
+[0;32mI (1917) kx_acq: I2C0 sensors init: LIS2DW12=ABSENT (bypassed) | MAX30102=ABSENT (bypassed) | TMP117=ABSENT (bypassed)[0m
+[0;33mW (1917) kx_acq: LIS2DW12 not detected -> running in PPG+TEMP degraded mode (ACC=0, EXT1 Deep Sleep disabled)[0m
+[1;31mE (1917) gpio: gpio_install_isr_service(504): GPIO isr service already installed[0m
+[0;32mI (2368) kx_st7789: ST7789V2 initialized (240x280, y_off=20 @ 20 MHz)[0m
+[0;32mI (2484) kx_cst816t: CST816T ChipID = 0xB5[0m
+[0;32mI (2484) gpio: GPIO[8]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:2 [0m
+[1;31mE (2484) gpio: gpio_install_isr_service(504): GPIO isr service already installed[0m
+[0;32mI (2488) kx_ui_port: LVGL v9.6.1 port initialized (240x280, partial buf 18 KB x 2)[0m
+
+--- KxWatch Interactive Console (HW_LIVE_MODE) ---
+  s : Toggle SLEEP_MONITORING (TIB_START / TIB_END -> SYNC_BATCH)
+  y : Force SYNC_BATCH now (upload pending .kxb + MQTT status/cmd)
+  p : Peek 5s (when in SLEEP_MONITORING)
+  a : Trigger ALERT_SOS (24B binary packet over MQTT QoS 1)
+  l : List & verify saved .kxb files on LittleFS
+  w : Toggle Wi-Fi Setup Portal (SoftAP KxWatch-Setup @ 192.168.4.1)
+  t : Print FSM state, Battery, RTC Time, Sensors, Thresholds
+  u : Sync wall-clock to sample UTC (1795820400) [offline test]
+  h : Show this help menu
+---------------------------------------------
+[0;32mI (3414) pp: pp rom version: e7ae62f[0m
+[0;32mI (3415) net80211: net80211 rom version: e7ae62f[0m
+[0;32mI (3416) wifi:wifi driver task: 3fcd677c, prio:23, stack:6656, core=0[0m
+[0;32mI (3427) wifi:wifi firmware version: e8ce6e2[0m
+[0;32mI (3427) wifi:wifi certification version: v7.0[0m
+[0;32mI (3427) wifi:config NVS flash: enabled[0m
+[0;32mI (3427) wifi:config nano formatting: disabled[0m
+[0;32mI (3427) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (3428) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (3428) wifi:Init management short buffer num: 32[0m
+[0;32mI (3428) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (3428) wifi:Init static tx FG buffer num: 2[0m
+[0;32mI (3428) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (3429) wifi:Init static rx buffer num: 10[0m
+[0;32mI (3429) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (3429) wifi_init: rx ba win: 6[0m
+[0;32mI (3430) wifi_init: accept mbox: 6[0m
+[0;32mI (3430) wifi_init: tcpip mbox: 32[0m
+[0;32mI (3430) wifi_init: udp mbox: 6[0m
+[0;32mI (3430) wifi_init: tcp mbox: 6[0m
+[0;32mI (3430) wifi_init: tcp tx win: 5760[0m
+[0;32mI (3430) wifi_init: tcp rx win: 5760[0m
+[0;32mI (3430) wifi_init: tcp mss: 1440[0m
+[0;32mI (3430) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (3430) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (3430) kx_storage: Wi-Fi connecting to 'Ly Hung'...[0m
+[0;33mW (3431) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (3432) phy_init: phy_version 701,f4f1da3a,Mar  3 2025,15:50:10[0m
+[0;32mI (3464) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (3465) wifi:enable tsf[0m
+[0;32mI (3477) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (3478) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (3493) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (3536) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (3598) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (3599) wifi:security: WPA2-PSK, phy: bgn, rssi: -61[0m
+[0;32mI (3601) wifi:pm start, type: 1[0m
+
+[0;32mI (3601) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (3601) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (3681) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (4108) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (5142) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (5143) wifi:Set ps type: 1, coexist: 0[0m
+
+[0;32mI (5326) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;32mI (5336) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (5337) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (5350) kx_storage: Live MQTT connected (persistent kxwatch_9FCD853C) -> subscribed kxwatch/9FCD853C/cmd[0m
+[0;32mI (5366) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (13368) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (18410) kx_ui_scr: UI Hold 1s confirmed -> 3s Sleep Countdown[0m
+[0;32mI (21365) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (21418) kx_ui_scr: 3s Sleep Countdown finished -> TIB_START (KX_TRIG_TOUCHSCREEN)[0m
+[0;33mW (21519) kx_sys_fsm: Wall-clock unsynced (840 < 1700000000) -> flagging KX_HDR_FLAG_TIME_UNSYNCED[0m
+[0;32mI (21529) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SLEEP_MONITORING[0m
+[0;32mI (21530) kx_sys_fsm: SLEEP_MONITORING active | session_id=840 | bat=97% | light_sleep=DISABLED (debug mode)[0m
+[0;32mI (21536) kx_storage: Opened /littlefs/sess_840.kxb (32B header, flags=0x01)[0m
+[0;32mI (21537) wifi:Set ps type: 2, coexist: 0[0m
+
+[0;32mI (21537) kx_storage: SLEEP_MONITORING live MQTT kept alive (WIFI_PS_MAX_MODEM, 30s status)[0m
+[0;32mI (21558) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (25978) kx_buz_key: Hotkey GPIO39 pressed[0m
+[0;32mI (26603) kx_buz_key: Hotkey SHORT_PRESS (clicks=1)[0m
+[0;32mI (29388) kx_ui_scr: UI Peek Hold 1s WAKE UP -> TIB_END (KX_TRIG_TOUCHSCREEN)[0m
+[0;32mI (29519) kx_sys_fsm: FSM Transition: SLEEP_MONITORING -> SYNC_BATCH[0m
+[0;32mI (29524) kx_storage: Closed /littlefs/sess_840.kxb | epochs=0 | bat=97%->97% | crc=0xE416[0m
+[0;32mI (29526) kx_storage: SYNC_BATCH | Found 1 pending .kxb file(s) on LittleFS[0m
+[0;32mI (29527) wifi:Set ps type: 1, coexist: 0[0m
+
+[0;33mW (29530) kx_storage: Removing empty 0-epoch file /littlefs/sess_840.kxb[0m
+[0;32mI (29545) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (29546) kx_sys_fsm: SYNC_DONE (ok=1, session=840, epochs=0, server_utc=0)[0m
+[0;32mI (29546) kx_sys_fsm: FSM Transition: SYNC_BATCH -> ACTIVE_UI[0m
+[0;32mI (29546) wifi:Set ps type: 1, coexist: 0[0m
+
+[0;32mI (29562) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (37557) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (44963) kx_ui_scr: UI SYNC NOW tapped[0m
+[0;32mI (44963) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SYNC_BATCH[0m
+[0;32mI (44964) kx_storage: SYNC_BATCH | Found 0 pending .kxb file(s) on LittleFS[0m
+[0;32mI (44965) wifi:Set ps type: 1, coexist: 0[0m
+
+[0;32mI (44977) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (44978) kx_sys_fsm: SYNC_DONE (ok=1, session=840, epochs=0, server_utc=0)[0m
+[0;32mI (44978) kx_sys_fsm: FSM Transition: SYNC_BATCH -> ACTIVE_UI[0m
+[0;32mI (44979) wifi:Set ps type: 1, coexist: 0[0m
+
+[0;32mI (45000) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (52990) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (60989) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (68992) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (76993) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (84997) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (92991) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (97410) kx_ui: ACTIVE_UI idle 30s -> display OFF (tap screen or press Hotkey to wake)[0m
+[0;32mI (99707) kx_ui: ACTIVE_UI display woken by Touch[0m
+[0;32mI (100992) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (108990) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (109198) kx_buz_key: Hotkey GPIO39 pressed[0m
+[0;32mI (109523) kx_buz_key: Hotkey GPIO39 pressed[0m
+[0;32mI (109773) kx_buz_key: Hotkey GPIO39 pressed[0m
+[0;32mI (109898) kx_buz_key: Hotkey TRIPLE_CLICK -> SOS[0m
+[0;32mI (109898) kx_sys_fsm: FSM Transition: ACTIVE_UI -> ALERT_SOS[0m
+[0;33mW (110509) kx_storage: ALERT_SOS (24B, CRC=OK) | topic=kxwatch/9FCD853C/alert | type=1 | sev=2 | HR=-1.0 | SpO2=-1.0% | T=-1.00C | Bat=98%[0m
+[0;32mI (110521) kx_storage: MQTT QoS 1 ALERT publish [LIVE] (PUBACK OK) -> kxwatch/9FCD853C/alert[0m
+[0;32mI (110809) kx_sys_fsm: FSM Transition: ALERT_SOS -> ACTIVE_UI[0m
+[0;32mI (110810) wifi:Set ps type: 1, coexist: 0[0m
+
+[0;32mI (110833) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (114793) kx_ui_scr: UI SOS overlay dismissed[0m
+[0;32mI (118067) kx_buz_key: Hotkey GPIO39 pressed[0m
+[0;32mI (118317) kx_buz_key: Hotkey GPIO39 pressed[0m
+[0;32mI (118825) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (118942) kx_buz_key: Hotkey SHORT_PRESS (clicks=2)[0m
+[0;32mI (118947) kx_ui: ACTIVE_UI display OFF by Hotkey (tap screen or press Hotkey to wake)[0m
+[0;32mI (125969) kx_ui: ACTIVE_UI display woken by Touch[0m
+[0;32mI (126823) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (134820) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (142821) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (150822) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (158014) kx_ui: ACTIVE_UI idle 30s -> display OFF (tap screen or press Hotkey to wake)[0m
+[0;32mI (158829) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (166822) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (174822) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (182821) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (190820) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (195287) kx_storage: MQTT cmd received: set_time[0m
+[0;32mI (195287) kx_time: Wall-clock synced to UTC=1797956155[0m
+[0;32mI (195391) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (198820) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (203502) kx_ui: ACTIVE_UI display woken by Touch[0m
+[0;32mI (206823) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (214820) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (222827) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (230821) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (238824) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (242866) kx_ui_scr: UI RING BUZZER tapped[0m
+[0;32mI (242866) kx_sys_fsm: Remote locator beep (ring_buzzer)[0m
+[0;32mI (243222) kx_ui_scr: UI RING BUZZER tapped[0m
+[0;32mI (243326) kx_sys_fsm: Remote locator beep (ring_buzzer)[0m
+[0;32mI (243635) kx_ui_scr: UI RING BUZZER tapped[0m
+[0;32mI (243786) kx_sys_fsm: Remote locator beep (ring_buzzer)[0m
+[0;32mI (246906) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (254820) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (262821) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (270821) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (273650) kx_ui: ACTIVE_UI idle 30s -> display OFF (tap screen or press Hotkey to wake)[0m
+[0;32mI (278827) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (286821) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (294821) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (302824) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (310824) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (317665) kx_ui: ACTIVE_UI display woken by Touch[0m
+[0;32mI (318821) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (326821) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (334821) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (340295) kx_ui_scr: UI WIFI SETUP tapped[0m
+[0;32mI (340304) wifi:state: run -> init (0x0)[0m
+[0;32mI (340306) wifi:pm stop, total sleep time: 297247747 us / 336705564 us[0m
+
+[0;32mI (340307) wifi:<ba-del>idx:1, tid:0[0m
+[0;32mI (340307) wifi:<ba-del>idx:0, tid:7[0m
+[0;32mI (340307) wifi:new:<11,0>, old:<11,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (340370) wifi:flush txq[0m
+[0;32mI (340370) wifi:stop sw txq[0m
+[0;32mI (340371) wifi:lmac stop hw txq[0m
+[0;32mI (340371) kx_storage: ACTIVE_UI live Wi-Fi/MQTT stopped cleanly (0 mA radio)[0m
+[0;32mI (340377) wifi:mode : sta (14:c1:9f:cd:85:3c) + softAP (14:c1:9f:cd:85:3d)[0m
+[0;32mI (340377) wifi:enable tsf[0m
+[0;32mI (340380) wifi:Total power save buffer number: 16[0m
+[0;32mI (340380) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (340380) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (340382) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (340384) kx_portal: ============================================================[0m
+[0;32mI (340385) kx_portal:  Wi-Fi Setup Portal ACTIVE![0m
+[0;32mI (340385) kx_portal:   1. Join Wi-Fi : KxWatch-Setup (Pass: 12345678)[0m
+[0;32mI (340385) kx_portal:   2. Open URL   : http://192.168.4.1[0m
+[0;32mI (340385) kx_portal: ============================================================[0m
+[0;32mI (342050) kx_ui_scr: UI WIFI SETUP EXIT tapped[0m
+[0;32mI (342153) wifi:flush txq[0m
+[0;32mI (342154) wifi:stop sw txq[0m
+[0;32mI (342154) wifi:lmac stop hw txq[0m
+[0;32mI (342155) kx_portal: Wi-Fi Setup Portal stopped (saved=0)[0m
+[0;32mI (372075) kx_ui: ACTIVE_UI idle 30s -> display OFF (tap screen or press Hotkey to wake)[0m
+[0;32mI (396608) kx_ui: ACTIVE_UI display woken by Touch[0m
+[0;32mI (435502) kx_ui_scr: UI Hold 1s confirmed -> 3s Sleep Countdown[0m
+[0;32mI (438504) kx_ui_scr: 3s Sleep Countdown finished -> TIB_START (KX_TRIG_TOUCHSCREEN)[0m
+[0;32mI (438615) kx_sys_fsm: FSM Transition: ACTIVE_UI -> SLEEP_MONITORING[0m
+[0;32mI (438616) kx_sys_fsm: SLEEP_MONITORING active | session_id=1797956398 | bat=98% | light_sleep=DISABLED (debug mode)[0m
+[0;32mI (438622) kx_storage: Opened /littlefs/sess_1797956398.kxb (32B header, flags=0x00)[0m
+[0;32mI (438622) kx_storage: Wi-Fi Fast-Reconnect 'Ly Hung' using cached BSSID ch=11[0m
+[0;33mW (438624) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (438639) wifi:mode : sta (14:c1:9f:cd:85:3c)[0m
+[0;32mI (438639) wifi:enable tsf[0m
+[0;32mI (438650) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (438651) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (438658) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (438722) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (438770) wifi:connected with Ly Hung, aid = 2, channel 11, BW20, bssid = 5c:18:dd:03:6a:a1[0m
+[0;32mI (438771) wifi:security: WPA2-PSK, phy: bgn, rssi: -52[0m
+[0;32mI (438772) wifi:pm start, type: 1[0m
+
+[0;32mI (438773) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000[0m
+[0;32mI (438779) wifi:<ba-add>idx:0 (ifx:0, 5c:18:dd:03:6a:a1), tid:7, ssn:0, winSize:64[0m
+[0;32mI (438787) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (439899) esp_netif_handlers: sta ip: 192.168.100.28, mask: 255.255.255.0, gw: 192.168.100.1[0m
+[0;32mI (439899) wifi:Set ps type: 2, coexist: 0[0m
+
+[0;32mI (439952) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:6, ssn:2, winSize:64[0m
+[0;32mI (439960) wifi:<ba-del>idx:1, tid:6[0m
+[0;32mI (439961) wifi:<ba-add>idx:1 (ifx:0, 5c:18:dd:03:6a:a1), tid:0, ssn:0, winSize:64[0m
+[0;32mI (439976) kx_storage: Live MQTT connected (persistent kxwatch_9FCD853C) -> subscribed kxwatch/9FCD853C/cmd[0m
+[0;32mI (439977) kx_storage: SLEEP_MONITORING live MQTT kept alive (WIFI_PS_MAX_MODEM, 30s status)[0m
+[0;32mI (439994) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (469988) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (499992) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (529988) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (559998) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m
+[0;32mI (589988) kx_storage: MQTT QoS 1 status published -> kxwatch/9FCD853C/status[0m

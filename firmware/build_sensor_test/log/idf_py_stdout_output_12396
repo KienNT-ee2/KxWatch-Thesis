@@ -1,0 +1,45 @@
+[1/28] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Asus ROG\Desktop\DATN_KienNT\Code\KxWatch-Thesis\firmware\build_sensor_test\bootloader\esp-idf\esptool_py" && C:\ESP_IDF\Env\python_env\idf5.4_py3.11_env\Scripts\python.exe C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 "C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_sensor_test/bootloader/bootloader.bin""
+Bootloader binary size 0x56c0 bytes. 0x2940 bytes (32%) free.
+[2/28] No install step for 'bootloader'
+[3/28] Completed 'bootloader'
+[4/28] Building C object esp-idf/kx_drivers/CMakeFiles/__idf_kx_drivers.dir/src/kx_lis2dw12.c.obj
+[5/28] Building C object esp-idf/kx_drivers/CMakeFiles/__idf_kx_drivers.dir/src/kx_tmp117.c.obj
+[6/28] Building C object esp-idf/kx_drivers/CMakeFiles/__idf_kx_drivers.dir/src/kx_max30102.c.obj
+[7/28] Building C object esp-idf/kx_drivers/CMakeFiles/__idf_kx_drivers.dir/src/kx_cst816t.c.obj
+[8/28] Building C object esp-idf/kx_drivers/CMakeFiles/__idf_kx_drivers.dir/src/kx_buzzer_hotkey.c.obj
+[9/28] Building C object esp-idf/kx_drivers/CMakeFiles/__idf_kx_drivers.dir/src/kx_st7789.c.obj
+[10/28] Building C object esp-idf/kx_board/CMakeFiles/__idf_kx_board.dir/kx_board.c.obj
+[11/28] Building C object esp-idf/kx_ui/CMakeFiles/__idf_kx_ui.dir/src/kx_ui.c.obj
+[12/28] Building C object esp-idf/kx_pipeline/CMakeFiles/__idf_kx_pipeline.dir/src/kx_sensor_acq_task.c.obj
+[13/28] Building C object esp-idf/main/CMakeFiles/__idf_main.dir/main.c.obj
+[14/28] Linking C static library esp-idf\kx_board\libkx_board.a
+[15/28] Building C object esp-idf/kx_sys_fsm/CMakeFiles/__idf_kx_sys_fsm.dir/src/kx_sys_fsm.c.obj
+[16/28] Building C object esp-idf/kx_bringup/CMakeFiles/__idf_kx_bringup.dir/src/kx_bringup.c.obj
+[17/28] Linking C static library esp-idf\kx_drivers\libkx_drivers.a
+[18/28] Linking C static library esp-idf\kx_sys_fsm\libkx_sys_fsm.a
+[19/28] Linking C static library esp-idf\kx_bringup\libkx_bringup.a
+[20/28] Linking C static library esp-idf\kx_pipeline\libkx_pipeline.a
+[21/28] Linking C static library esp-idf\kx_ui\libkx_ui.a
+[22/28] Building C object esp-idf/kx_storage_sync/CMakeFiles/__idf_kx_storage_sync.dir/src/kx_storage_sync.c.obj
+C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/components/kx_storage_sync/src/kx_storage_sync.c:42:30: warning: 's_wifi_cached_channel' defined but not used [-Wunused-variable]
+   42 | static RTC_DATA_ATTR uint8_t s_wifi_cached_channel = 0;
+      |                              ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/components/kx_storage_sync/src/kx_storage_sync.c:41:30: warning: 's_wifi_cached_bssid' defined but not used [-Wunused-variable]
+   41 | static RTC_DATA_ATTR uint8_t s_wifi_cached_bssid[6] = {0};
+      |                              ^~~~~~~~~~~~~~~~~~~
+C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/components/kx_storage_sync/src/kx_storage_sync.c:40:30: warning: 's_wifi_cache_valid' defined but not used [-Wunused-variable]
+   40 | static RTC_DATA_ATTR bool    s_wifi_cache_valid = false;
+      |                              ^~~~~~~~~~~~~~~~~~
+[23/28] Linking C static library esp-idf\kx_storage_sync\libkx_storage_sync.a
+[24/28] Linking C static library esp-idf\main\libmain.a
+[25/28] Generating ld/sections.ld
+[26/28] Linking CXX executable kxwatch_firmware.elf
+[27/28] Generating binary image from built executable
+esptool.py v4.10.0
+Creating esp32s3 image...
+Merged 3 ELF sections
+Successfully created esp32s3 image.
+Generated C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_sensor_test/kxwatch_firmware.bin
+[28/28] C:\WINDOWS\system32\cmd.exe /C "cd /D "C:\Users\Asus ROG\Desktop\DATN_KienNT\Code\KxWatch-Thesis\firmware\build_sensor_test\esp-idf\esptool_py" && C:\ESP_IDF\Env\python_env\idf5.4_py3.11_env\Scripts\python.exe C:/ESP_IDF/Env/frameworks/esp-idf-v5.4.3/components/partition_table/check_sizes.py --offset 0x8000 partition --type app "C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_sensor_test/partition_table/partition-table.bin" "C:/Users/Asus ROG/Desktop/DATN_KienNT/Code/KxWatch-Thesis/firmware/build_sensor_test/kxwatch_firmware.bin""
+kxwatch_firmware.bin binary size 0x4c910 bytes. Smallest app partition is 0x400000 bytes. 0x3b36f0 bytes (93%) free.

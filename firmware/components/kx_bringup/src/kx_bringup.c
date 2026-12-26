@@ -769,9 +769,9 @@ static void run_live_hr_monitor(void) {
                 uint8_t nr = led_red_pa, ni = led_ir_pa;
                 if (last_ppg.red >= 245000UL) {
                     nr = (uint8_t)((nr * 55U) / 100U);
-                } else if (v_agc.red_dc < 115000.0f || v_agc.red_dc > 215000.0f) {
+                } else if (v_agc.red_dc < 130000.0f || v_agc.red_dc > 215000.0f) {
                     float dc = (v_agc.red_dc < 5000.0f) ? 5000.0f : v_agc.red_dc;
-                    float ratio = 155000.0f / dc;
+                    float ratio = 160000.0f / dc;
                     if (ratio > 2.0f) ratio = 2.0f;
                     if (ratio < 0.45f) ratio = 0.45f;
                     int val = (int)((float)nr * ratio + 0.5f);
@@ -781,9 +781,9 @@ static void run_live_hr_monitor(void) {
                 }
                 if (last_ppg.ir >= 245000UL) {
                     ni = (uint8_t)((ni * 55U) / 100U);
-                } else if (v_agc.ir_dc < 115000.0f || v_agc.ir_dc > 215000.0f) {
+                } else if (v_agc.ir_dc < 130000.0f || v_agc.ir_dc > 215000.0f) {
                     float dc = (v_agc.ir_dc < 5000.0f) ? 5000.0f : v_agc.ir_dc;
-                    float ratio = 155000.0f / dc;
+                    float ratio = 160000.0f / dc;
                     if (ratio > 2.0f) ratio = 2.0f;
                     if (ratio < 0.45f) ratio = 0.45f;
                     int val = (int)((float)ni * ratio + 0.5f);
@@ -2133,9 +2133,9 @@ static void run_raw_ppg_csv_dump(void) {
                 uint8_t nr = led_r, ni = led_i;
                 if (last_ppg.red >= 245000UL) {
                     nr = (uint8_t)((nr * 55U) / 100U);
-                } else if (v_agc.red_dc < 115000.0f || v_agc.red_dc > 215000.0f) {
+                } else if (v_agc.red_dc < 130000.0f || v_agc.red_dc > 215000.0f) {
                     float dc = (v_agc.red_dc < 5000.0f) ? 5000.0f : v_agc.red_dc;
-                    float ratio = 155000.0f / dc;
+                    float ratio = 160000.0f / dc;
                     if (ratio > 2.0f) ratio = 2.0f;
                     if (ratio < 0.45f) ratio = 0.45f;
                     int val = (int)((float)nr * ratio + 0.5f);
@@ -2145,9 +2145,9 @@ static void run_raw_ppg_csv_dump(void) {
                 }
                 if (last_ppg.ir >= 245000UL) {
                     ni = (uint8_t)((ni * 55U) / 100U);
-                } else if (v_agc.ir_dc < 115000.0f || v_agc.ir_dc > 215000.0f) {
+                } else if (v_agc.ir_dc < 130000.0f || v_agc.ir_dc > 215000.0f) {
                     float dc = (v_agc.ir_dc < 5000.0f) ? 5000.0f : v_agc.ir_dc;
-                    float ratio = 155000.0f / dc;
+                    float ratio = 160000.0f / dc;
                     if (ratio > 2.0f) ratio = 2.0f;
                     if (ratio < 0.45f) ratio = 0.45f;
                     int val = (int)((float)ni * ratio + 0.5f);
