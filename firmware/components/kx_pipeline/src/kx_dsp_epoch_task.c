@@ -1,6 +1,7 @@
 #include "kx_pipeline.h"
 
 #include <inttypes.h>
+#include <stdatomic.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
@@ -32,10 +33,37 @@ static const char *TAG = "kx_dsp_task";
 #define TEMP_READ_OFFSET_US    (((int64_t)EPOCH_PERIOD_SEC - 1LL) * 1000000LL)
 #define LIVE_VITALS_PERIOD_US  500000LL  /* Refresh UI vitals snapshot every 0.5s for fast lock feedback */
 #define LIVE_LOG_PERIOD_US     2000000LL /* Print live HR/SpO2 console log every 2s in ACTIVE_UI */
+#define HR_LIVE_LOG_PERIOD_US  60000000LL /* Record & push 1-minute HR log while in Tab 2 Live HR mode */
+#define SPO2_SPOT_TARGET_MS    15000U    /* 15 seconds of clean still measurement per on-demand SpO2 check */
+#define SPO2_SPOT_TIMEOUT_MS   30000U    /* 30 seconds max wall timeout if user moves continuously */
+#define SPO2_SPOT_MAX_SAMPLES  40U
 
 static kx_epoch_sink_cb_t s_epoch_sink = NULL;
 static kx_dsp_epoch_ctx_t s_dsp_ctx;
 static kx_sleep_algo_ctx_t s_algo_ctx;
+static _Atomic bool s_spo2_spot_start_req = false;
+static _Atomic bool s_spo2_spot_cancel_req = false;
+static _Atomic bool s_raw_ppg_dump_active = false;
+static _Atomic int64_t s_raw_ppg_dump_t0_us = 0;
+
+static void on_raw_ppg_dump_ctrl(void *handler_arg, esp_event_base_t base,
+                                 int32_t id, void *event_data) {
+    (void)handler_arg;
+    (void)base;
+    (void)id;
+    uint8_t mode = (event_data != NULL) ? (*(const uint8_t *)event_data) : 2U;
+    bool cur = atomic_load(&s_raw_ppg_dump_active);
+    bool next = (mode == 0U) ? false : ((mode == 1U) ? true : !cur);
+    if (next == cur) return;
+    if (next) {
+        atomic_store(&s_raw_ppg_dump_t0_us, esp_timer_get_time());
+        printf("PPG_HDR,t_ms,red,ir,ax,ay,az,led_r,led_ir,alc,opt,hr_dsp,sqi,coh\n");
+        atomic_store(&s_raw_ppg_dump_active, true);
+    } else {
+        atomic_store(&s_raw_ppg_dump_active, false);
+        printf("# PPG_END\n");
+    }
+}
 
 /* Session state updated via esp_event — protected by spinlock against Prio 6/5 preemption & 64-bit tearing */
 static portMUX_TYPE s_sess_mux = portMUX_INITIALIZER_UNLOCKED;
@@ -64,13 +92,162 @@ void kx_pipeline_get_latest_vitals(kx_latest_vitals_t *out) {
     portEXIT_CRITICAL(&s_vitals_mux);
 }
 
+void kx_pipeline_start_spo2_spot(void) {
+    portENTER_CRITICAL(&s_vitals_mux);
+    s_latest_vitals.spo2_spot_state = KX_SPO2_SPOT_MEASURING;
+    s_latest_vitals.spo2_spot_progress_pct = 0;
+    s_latest_vitals.spo2_spot_rem_sec = (uint8_t)(SPO2_SPOT_TARGET_MS / 1000U);
+    s_latest_vitals.spo2_spot_samples = 0;
+    portEXIT_CRITICAL(&s_vitals_mux);
+
+    atomic_store(&s_spo2_spot_cancel_req, false);
+    atomic_store(&s_spo2_spot_start_req, true);
+    kx_pipeline_set_meas_mode(KX_MEAS_MODE_SPO2);
+}
+
+void kx_pipeline_cancel_spo2_spot(void) {
+    atomic_store(&s_spo2_spot_start_req, false);
+    atomic_store(&s_spo2_spot_cancel_req, true);
+    portENTER_CRITICAL(&s_vitals_mux);
+    if (s_latest_vitals.spo2_spot_state == KX_SPO2_SPOT_MEASURING ||
+        s_latest_vitals.spo2_spot_state == KX_SPO2_SPOT_HOLD_STILL) {
+        s_latest_vitals.spo2_spot_state = KX_SPO2_SPOT_IDLE;
+        s_latest_vitals.spo2_spot_progress_pct = 0;
+        s_latest_vitals.spo2_spot_rem_sec = 0;
+    }
+    portEXIT_CRITICAL(&s_vitals_mux);
+    if (kx_pipeline_get_meas_mode() == KX_MEAS_MODE_SPO2) {
+        kx_pipeline_set_meas_mode(KX_MEAS_MODE_NORMAL);
+    }
+}
+
+static float compute_median_float(float *arr, uint8_t n) {
+    if (n == 0U) return 0.0f;
+    for (uint8_t i = 1U; i < n; i++) {
+        float key = arr[i];
+        int j = (int)i - 1;
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+    if ((n & 1U) != 0U) {
+        return arr[n / 2U];
+    }
+    return 0.5f * (arr[(n / 2U) - 1U] + arr[n / 2U]);
+}
+
+typedef struct {
+    bool     active;
+    int64_t  win_start_us;
+    float    clean_sum;
+    float    clean_min;
+    float    clean_max;
+    uint32_t clean_sqi_sum;
+    uint16_t clean_cnt;
+    float    all_sum;
+    float    all_min;
+    float    all_max;
+    uint32_t all_sqi_sum;
+    uint16_t all_cnt;
+} hr_live_log_accum_t;
+
+static void hr_live_log_clear_samples(hr_live_log_accum_t *a) {
+    a->clean_sum = 0.0f;
+    a->clean_min = 999.0f;
+    a->clean_max = 0.0f;
+    a->clean_sqi_sum = 0U;
+    a->clean_cnt = 0U;
+    a->all_sum = 0.0f;
+    a->all_min = 999.0f;
+    a->all_max = 0.0f;
+    a->all_sqi_sum = 0U;
+    a->all_cnt = 0U;
+}
+
+static void hr_live_log_feed(hr_live_log_accum_t *a, const kx_dsp_live_vitals_t *v) {
+    if (!a->active || v == NULL) return;
+    if (!v->wearing || !v->hr_valid || v->saturated) return;
+    if (v->hr_bpm < 30.0f || v->hr_bpm > 240.0f) return;
+
+    a->all_sum += v->hr_bpm;
+    if (v->hr_bpm < a->all_min) a->all_min = v->hr_bpm;
+    if (v->hr_bpm > a->all_max) a->all_max = v->hr_bpm;
+    a->all_sqi_sum += v->sqi;
+    a->all_cnt++;
+
+    if (v->acc_dyn_mg < 140U && !v->optical_unstable && v->sqi >= 40U) {
+        a->clean_sum += v->hr_bpm;
+        if (v->hr_bpm < a->clean_min) a->clean_min = v->hr_bpm;
+        if (v->hr_bpm > a->clean_max) a->clean_max = v->hr_bpm;
+        a->clean_sqi_sum += v->sqi;
+        a->clean_cnt++;
+    }
+}
+
+static void hr_live_log_emit_and_reset(hr_live_log_accum_t *a) {
+    bool use_clean = (a->clean_cnt > 0U);
+    uint16_t cnt = use_clean ? a->clean_cnt : a->all_cnt;
+    if (cnt > 0U) {
+        float mean_hr = (use_clean ? a->clean_sum : a->all_sum) / (float)cnt;
+        float min_hr  = use_clean ? a->clean_min : a->all_min;
+        float max_hr  = use_clean ? a->clean_max : a->all_max;
+        uint32_t sqi_sum = use_clean ? a->clean_sqi_sum : a->all_sqi_sum;
+        uint8_t sqi_avg = (uint8_t)(sqi_sum / cnt);
+        bool synced = kx_time_is_synced();
+
+        kx_hr_log_record_t rec = {
+            .recorded_at_utc = kx_time_now_utc(),
+            .hr_bpm_x10 = (uint16_t)(mean_hr * 10.0f + 0.5f),
+            .hr_min_x10 = (uint16_t)(min_hr * 10.0f + 0.5f),
+            .hr_max_x10 = (uint16_t)(max_hr * 10.0f + 0.5f),
+            .sample_count = cnt,
+            .sqi_avg = sqi_avg,
+            .flags = (uint8_t)(KX_HR_LOG_FLAG_WEARING | (synced ? KX_HR_LOG_FLAG_TIME_SYNCED : 0U)),
+            .reserved = 0U,
+        };
+
+        ESP_LOGI(TAG,
+                 "HR_LOG_1M | ts=%" PRIu32 " | HR=%.1f bpm (min=%.1f, max=%.1f, n=%u, SQI=%u, synced=%d)",
+                 rec.recorded_at_utc,
+                 rec.hr_bpm_x10 / 10.0f,
+                 rec.hr_min_x10 / 10.0f,
+                 rec.hr_max_x10 / 10.0f,
+                 (unsigned)rec.sample_count,
+                 (unsigned)rec.sqi_avg,
+                 synced ? 1 : 0);
+
+        esp_event_post_to(kx_events_get_loop(), KX_EVENTS, KX_EVT_HR_LOG_READY,
+                          &rec, sizeof(rec), pdMS_TO_TICKS(50));
+    } else {
+        ESP_LOGD(TAG, "HR_LOG_1M | skipped (no valid HR samples in 60s window)");
+    }
+    hr_live_log_clear_samples(a);
+}
+
 static void update_vitals_from_live(const kx_dsp_live_vitals_t *v) {
     portENTER_CRITICAL(&s_vitals_mux);
     s_latest_vitals.wearing = v->wearing;
     s_latest_vitals.hr_valid = v->hr_valid;
-    s_latest_vitals.spo2_valid = v->spo2_valid;
+    s_latest_vitals.saturated = v->saturated;
+    s_latest_vitals.motion_masked = v->motion_masked;
     s_latest_vitals.hr_x10 = v->hr_valid ? (uint16_t)(v->hr_bpm * 10.0f + 0.5f) : KX_INVALID_U16;
-    s_latest_vitals.spo2_x10 = v->spo2_valid ? (uint16_t)(v->spo2_pct * 10.0f + 0.5f) : KX_INVALID_U16;
+    /* Hide skin temperature immediately when watch is off-wrist (no copper pad contact) */
+    if (!v->wearing) {
+        s_latest_vitals.temp_valid = false;
+        s_latest_vitals.temp_c_x100 = KX_INVALID_I16;
+    }
+    /* NOTE: SpO2 is strictly on-demand in ACTIVE_UI (updated ONLY when a Tab 2 spot-check completes) */
+    s_latest_vitals.acc_dyn_mg = v->acc_dyn_mg;
+    float pi_c = (v->pi_pct < 0.0f) ? 0.0f : ((v->pi_pct > 99.99f) ? 99.99f : v->pi_pct);
+    s_latest_vitals.pi_x100 = (uint16_t)(pi_c * 100.0f + 0.5f);
+    if (v->last_r_val > 0.0f) {
+        float r_c = (v->last_r_val > 9.999f) ? 9.999f : v->last_r_val;
+        s_latest_vitals.r_x1000 = (uint16_t)(r_c * 1000.0f + 0.5f);
+    }
+    float coh_c = (v->red_ir_coh < 0.0f) ? 0.0f : ((v->red_ir_coh > 1.0f) ? 1.0f : v->red_ir_coh);
+    s_latest_vitals.coh_pct = (uint8_t)(coh_c * 100.0f + 0.5f);
     s_latest_vitals.sqi = v->sqi;
     portEXIT_CRITICAL(&s_vitals_mux);
 }
@@ -78,25 +255,35 @@ static void update_vitals_from_live(const kx_dsp_live_vitals_t *v) {
 static void update_vitals_temp(float temp_c) {
     if (temp_c < 15.0f || temp_c > 50.0f) return;
     portENTER_CRITICAL(&s_vitals_mux);
-    s_latest_vitals.temp_valid = true;
-    s_latest_vitals.temp_c_x100 = (int16_t)(temp_c * 100.0f);
+    if (s_latest_vitals.wearing) {
+        s_latest_vitals.temp_valid = true;
+        s_latest_vitals.temp_c_x100 = (int16_t)(temp_c * 100.0f + 0.5f);
+    } else {
+        s_latest_vitals.temp_valid = false;
+        s_latest_vitals.temp_c_x100 = KX_INVALID_I16;
+    }
     portEXIT_CRITICAL(&s_vitals_mux);
 }
 
-static void update_vitals_from_epoch(const kx_epoch_record_t *rec) {
+static void update_vitals_from_epoch(const kx_epoch_record_t *rec, bool emit_sleep) {
     portENTER_CRITICAL(&s_vitals_mux);
-    s_latest_vitals.wearing = (rec->flags & KX_FLAG_WEARING) != 0;
+    bool wearing = (rec->flags & KX_FLAG_WEARING) != 0;
+    s_latest_vitals.wearing = wearing;
     if ((rec->flags & KX_FLAG_HR_VALID) && rec->hr_mean_x10 != KX_INVALID_U16) {
         s_latest_vitals.hr_valid = true;
         s_latest_vitals.hr_x10 = rec->hr_mean_x10;
     }
-    if ((rec->flags & KX_FLAG_SPO2_VALID) && rec->spo2_mean_x10 != KX_INVALID_U16) {
+    /* Update SpO2 from 30s epoch ONLY during overnight SLEEP_MONITORING (not continuous in ACTIVE_UI) */
+    if (emit_sleep && (rec->flags & KX_FLAG_SPO2_VALID) && rec->spo2_mean_x10 != KX_INVALID_U16) {
         s_latest_vitals.spo2_valid = true;
         s_latest_vitals.spo2_x10 = rec->spo2_mean_x10;
     }
-    if ((rec->flags & KX_FLAG_TEMP_VALID) && rec->temp_c_x100 != KX_INVALID_I16) {
+    if (wearing && (rec->flags & KX_FLAG_TEMP_VALID) && rec->temp_c_x100 != KX_INVALID_I16) {
         s_latest_vitals.temp_valid = true;
         s_latest_vitals.temp_c_x100 = rec->temp_c_x100;
+    } else if (!wearing) {
+        s_latest_vitals.temp_valid = false;
+        s_latest_vitals.temp_c_x100 = KX_INVALID_I16;
     }
     s_latest_vitals.sqi = rec->ppg_sqi;
     portEXIT_CRITICAL(&s_vitals_mux);
@@ -184,6 +371,26 @@ static void dsp_epoch_task(void *arg) {
     uint8_t crit_spo2_consec = 0;
     uint8_t crit_hr_consec = 0;
     uint8_t crit_temp_consec = 0;
+    kx_meas_mode_t prev_meas_mode = KX_MEAS_MODE_NORMAL;
+
+    /* On-Demand 15s SpO2 Spot-Check state (owned by dsp_epoch_task) */
+    bool spot_active = false;
+    uint32_t spot_clean_ms = 0;
+    uint32_t spot_total_ms = 0;
+    uint8_t spot_sample_cnt = 0;
+    float spot_spo2_buf[SPO2_SPOT_MAX_SAMPLES];
+    float spot_r_buf[SPO2_SPOT_MAX_SAMPLES];
+
+    /* 1-Minute Live HR Logger state (runs ONLY in Tab 2 Dedicated HR mode) */
+    hr_live_log_accum_t hr_log = {0};
+    hr_live_log_clear_samples(&hr_log);
+
+    /* Fast On-Wrist TMP117 burst state (triggers immediate reading when watch is put on in ACTIVE_UI) */
+    bool prev_wearing_active = false;
+    int64_t quick_temp_read_at_us = 0;
+    int64_t quick_temp_next_trig_us = 0;
+    uint8_t quick_temp_rem = 0;
+    int64_t last_temp_live_log_us = 0;
 
     while (1) {
         if (xQueueReceive(q, &batch, portMAX_DELAY) != pdTRUE) {
@@ -214,9 +421,45 @@ static void dsp_epoch_task(void *arg) {
             crit_spo2_consec = 0;
             crit_hr_consec = 0;
             crit_temp_consec = 0;
+            spot_active = false;
+            hr_log.active = false;
+            hr_live_log_clear_samples(&hr_log);
+        }
+
+        if (atomic_exchange(&s_spo2_spot_cancel_req, false)) {
+            spot_active = false;
+        }
+        if (atomic_exchange(&s_spo2_spot_start_req, false) && !in_sleep) {
+            kx_dsp_reset_live_spo2(&s_dsp_ctx);
+            spot_active = true;
+            spot_clean_ms = 0;
+            spot_total_ms = 0;
+            spot_sample_cnt = 0;
+            ESP_LOGI(TAG, "SPO2_SPOT START | Measuring for %us (hold wrist still)...",
+                     (unsigned)(SPO2_SPOT_TARGET_MS / 1000U));
+        }
+
+        kx_meas_mode_t cur_meas_mode = in_sleep ? KX_MEAS_MODE_NORMAL : kx_pipeline_get_meas_mode();
+        if (cur_meas_mode != prev_meas_mode) {
+            if (cur_meas_mode == KX_MEAS_MODE_TEMP) {
+                off_wrist_since_us = 0;
+                off_wrist_notified = false;
+            }
+            if (cur_meas_mode == KX_MEAS_MODE_HR && !in_sleep) {
+                hr_log.active = true;
+                hr_log.win_start_us = esp_timer_get_time();
+                hr_live_log_clear_samples(&hr_log);
+                ESP_LOGI(TAG, "HR_LOG_1M START | Recording 1-minute heart rate logs (Tab 2 Live HR)");
+            } else if (hr_log.active) {
+                hr_log.active = false;
+                hr_live_log_clear_samples(&hr_log);
+                ESP_LOGI(TAG, "HR_LOG_1M STOP | Exited Tab 2 Live HR mode");
+            }
+            prev_meas_mode = cur_meas_mode;
         }
 
         bool blanked = kx_buzzer_is_blanked(batch.timestamp_us);
+        static kx_acc_sample_t s_last_raw_acc = {0.0f, 0.0f, 1.0f};
 
         switch (batch.type) {
         case KX_BATCH_ACC:
@@ -227,45 +470,171 @@ static void dsp_epoch_task(void *arg) {
                                 batch.data.acc[i].az_g,
                                 blanked);
             }
+            if (batch.count > 0U) {
+                s_last_raw_acc = batch.data.acc[batch.count - 1U];
+            }
             break;
 
-        case KX_BATCH_PPG:
+        case KX_BATCH_PPG: {
+            bool alc_ovf = ((batch.flags & KX_BATCH_FLAG_ALC_OVF) != 0U);
+            if (alc_ovf) {
+                kx_dsp_flag_ambient_ovf(&s_dsp_ctx);
+            }
+            bool dump_raw = atomic_load(&s_raw_ppg_dump_active);
+            int64_t batch_rel_ms = 0;
+            uint8_t led_r = 0U, led_i = 0U;
+            if (dump_raw) {
+                batch_rel_ms = (batch.timestamp_us - atomic_load(&s_raw_ppg_dump_t0_us)) / 1000LL;
+                if (batch_rel_ms < 0) batch_rel_ms = 0;
+                kx_pipeline_get_led_pa(&led_r, &led_i);
+            }
             for (uint16_t i = 0; i < batch.count; i++) {
                 kx_dsp_feed_ppg(&s_dsp_ctx,
                                 batch.data.ppg[i].red,
                                 batch.data.ppg[i].ir,
                                 blanked);
+                if (dump_raw) {
+                    kx_dsp_live_vitals_t v_raw;
+                    kx_dsp_get_live_vitals(&s_dsp_ctx, &v_raw);
+                    int64_t sample_ms = batch_rel_ms - (int64_t)(batch.count - 1U - i) * 20LL;
+                    if (sample_ms < 0) sample_ms = 0;
+                    printf("PPG_RAW,%" PRId64 ",%" PRIu32 ",%" PRIu32 ",%.3f,%.3f,%.3f,%u,%u,%d,%d,%.1f,%u,%.2f\n",
+                           sample_ms,
+                           batch.data.ppg[i].red, batch.data.ppg[i].ir,
+                           s_last_raw_acc.ax_g, s_last_raw_acc.ay_g, s_last_raw_acc.az_g,
+                           (unsigned)led_r, (unsigned)led_i,
+                           alc_ovf ? 1 : 0, v_raw.optical_unstable ? 1 : 0,
+                           v_raw.hr_valid ? v_raw.hr_bpm : 0.0f,
+                           (unsigned)v_raw.sqi, v_raw.red_ir_coh);
+                }
             }
             /* Track continuous off-wrist > 60s, refresh UI vitals every 0.5s, log every 2s in ACTIVE_UI */
             if (!in_sleep && kx_sys_fsm_get_state() == KX_STATE_ACTIVE_UI) {
                 bool due_vitals = (batch.timestamp_us - last_live_vitals_us) >= LIVE_VITALS_PERIOD_US;
                 bool due_log    = (batch.timestamp_us - last_live_log_us) >= LIVE_LOG_PERIOD_US;
                 if (due_vitals || due_log) {
+                    int64_t dt_ms_i64 = (batch.timestamp_us - last_live_vitals_us) / 1000LL;
+                    uint32_t dt_ms = (dt_ms_i64 > 0 && dt_ms_i64 < 3000) ? (uint32_t)dt_ms_i64 : 500U;
                     last_live_vitals_us = batch.timestamp_us;
                     kx_dsp_live_vitals_t v;
                     kx_dsp_get_live_vitals(&s_dsp_ctx, &v);
                     update_vitals_from_live(&v);
+                    if (!v.wearing) {
+                        s_dsp_ctx.temp_valid = false;
+                    }
+                    if (cur_meas_mode == KX_MEAS_MODE_NORMAL) {
+                        if (v.wearing && !prev_wearing_active) {
+                            /* Just put on wrist -> trigger immediate TMP117 One-Shot (~125ms) + 3 fast follow-ups */
+                            kx_pipeline_request_temp_trigger();
+                            quick_temp_read_at_us = batch.timestamp_us + 160000LL;
+                            quick_temp_rem = 3U;
+                            quick_temp_next_trig_us = batch.timestamp_us + 2000000LL;
+                            ESP_LOGI(TAG, "ON-WRIST detected -> triggering immediate TMP117 reading");
+                        } else if (!v.wearing && prev_wearing_active) {
+                            quick_temp_read_at_us = 0;
+                            quick_temp_next_trig_us = 0;
+                            quick_temp_rem = 0U;
+                            ESP_LOGI(TAG, "OFF-WRIST detected -> hiding skin temperature");
+                        }
+                        prev_wearing_active = v.wearing;
+                    }
+                    if (hr_log.active && cur_meas_mode == KX_MEAS_MODE_HR) {
+                        hr_live_log_feed(&hr_log, &v);
+                    }
+
+                    /* On-Demand 15s SpO2 Spot-Check Engine (runs ONLY when user taps Tab 2 -> Blood Oxygen) */
+                    if (spot_active) {
+                        spot_total_ms += dt_ms;
+                        bool still_ok = v.wearing && !v.saturated && !v.optical_unstable && (v.acc_dyn_mg < 40U);
+                        kx_spo2_spot_state_t next_st = KX_SPO2_SPOT_MEASURING;
+
+                        if (still_ok) {
+                            spot_clean_ms += dt_ms;
+                            if (v.spo2_valid && v.last_r_val > 0.0f && v.red_ir_coh >= 0.55f &&
+                                spot_sample_cnt < SPO2_SPOT_MAX_SAMPLES) {
+                                spot_spo2_buf[spot_sample_cnt] = v.spo2_pct;
+                                spot_r_buf[spot_sample_cnt] = v.last_r_val;
+                                spot_sample_cnt++;
+                            }
+                        } else {
+                            next_st = KX_SPO2_SPOT_HOLD_STILL;
+                        }
+
+                        uint32_t pct = (spot_clean_ms * 100U) / SPO2_SPOT_TARGET_MS;
+                        if (pct > 100U) pct = 100U;
+                        uint32_t rem_ms = (spot_clean_ms < SPO2_SPOT_TARGET_MS)
+                                              ? (SPO2_SPOT_TARGET_MS - spot_clean_ms)
+                                              : 0U;
+                        uint8_t rem_s = (uint8_t)((rem_ms + 999U) / 1000U);
+
+                        if (spot_clean_ms >= SPO2_SPOT_TARGET_MS || spot_total_ms >= SPO2_SPOT_TIMEOUT_MS) {
+                            spot_active = false;
+                            if (spot_sample_cnt >= 2U) {
+                                float final_spo2 = compute_median_float(spot_spo2_buf, spot_sample_cnt);
+                                float final_r = compute_median_float(spot_r_buf, spot_sample_cnt);
+                                portENTER_CRITICAL(&s_vitals_mux);
+                                s_latest_vitals.spo2_valid = true;
+                                s_latest_vitals.spo2_x10 = (uint16_t)(final_spo2 * 10.0f + 0.5f);
+                                s_latest_vitals.r_x1000 = (uint16_t)(final_r * 1000.0f + 0.5f);
+                                s_latest_vitals.spo2_spot_state = KX_SPO2_SPOT_DONE;
+                                s_latest_vitals.spo2_spot_progress_pct = 100U;
+                                s_latest_vitals.spo2_spot_rem_sec = 0U;
+                                s_latest_vitals.spo2_spot_samples = spot_sample_cnt;
+                                portEXIT_CRITICAL(&s_vitals_mux);
+                                ESP_LOGI(TAG, "SPO2_SPOT DONE | Final SpO2=%.1f%% (median of %u samples, R=%.3f)",
+                                         final_spo2, (unsigned)spot_sample_cnt, final_r);
+                            } else {
+                                portENTER_CRITICAL(&s_vitals_mux);
+                                s_latest_vitals.spo2_spot_state = KX_SPO2_SPOT_FAILED;
+                                s_latest_vitals.spo2_spot_progress_pct = 0U;
+                                s_latest_vitals.spo2_spot_rem_sec = 0U;
+                                s_latest_vitals.spo2_spot_samples = spot_sample_cnt;
+                                portEXIT_CRITICAL(&s_vitals_mux);
+                                ESP_LOGW(TAG, "SPO2_SPOT FAILED | Only %u clean samples in %.1fs (tighten strap / hold still)",
+                                         (unsigned)spot_sample_cnt, spot_total_ms / 1000.0f);
+                            }
+                            /* Measurement complete -> drop out of high-LED SpO2 mode back to normal */
+                            kx_pipeline_set_meas_mode(KX_MEAS_MODE_NORMAL);
+                        } else {
+                            portENTER_CRITICAL(&s_vitals_mux);
+                            s_latest_vitals.spo2_spot_state = next_st;
+                            s_latest_vitals.spo2_spot_progress_pct = (uint8_t)pct;
+                            s_latest_vitals.spo2_spot_rem_sec = rem_s;
+                            s_latest_vitals.spo2_spot_samples = spot_sample_cnt;
+                            portEXIT_CRITICAL(&s_vitals_mux);
+                        }
+                    }
+
                     if (due_log) {
                         last_live_log_us = batch.timestamp_us;
                         char hr_buf[16], spo2_buf[16];
                         if (v.hr_valid) snprintf(hr_buf, sizeof(hr_buf), "%.1f bpm", v.hr_bpm);
                         else snprintf(hr_buf, sizeof(hr_buf), "--");
-                        if (v.spo2_valid) snprintf(spo2_buf, sizeof(spo2_buf), "%.1f%%", v.spo2_pct);
-                        else snprintf(spo2_buf, sizeof(spo2_buf), "--");
+                        if (spot_active) {
+                            snprintf(spo2_buf, sizeof(spo2_buf), "SPOT(%u)", (unsigned)spot_sample_cnt);
+                        } else {
+                            kx_latest_vitals_t lv_snap;
+                            kx_pipeline_get_latest_vitals(&lv_snap);
+                            if (lv_snap.spo2_valid && lv_snap.spo2_x10 != KX_INVALID_U16) {
+                                snprintf(spo2_buf, sizeof(spo2_buf), "%.1f%%*", lv_snap.spo2_x10 / 10.0f);
+                            } else {
+                                snprintf(spo2_buf, sizeof(spo2_buf), "ON-DEMAND");
+                            }
+                        }
                         const char *contact = v.saturated ? "SATURATED"
                                             : (v.wearing ? (v.hr_valid ? "LOCKED" : "ACQUIRING") : "NO-FINGER");
                         ESP_LOGI(TAG,
-                                 "LIVE | HR=%s (IBI=%ums, n=%u, CONF=%.2f, COH=%.2f) | SpO2=%s | PI=%.2f%% | "
+                                 "LIVE | HR=%s (IBI=%ums, n=%u, CONF=%.2f, COH=%.2f) | SpO2=%s (R=%.3f) | PI=%.2f%% | "
                                  "SQI=%u | ACC=%umg%s | IR=%.0f R=%.0f | [%s]",
                                  hr_buf, (unsigned)v.last_ibi_ms, (unsigned)v.valid_ibi_count,
                                  v.acf_corr, v.red_ir_coh,
-                                 spo2_buf, v.pi_pct, (unsigned)v.sqi,
+                                 spo2_buf, v.last_r_val, v.pi_pct, (unsigned)v.sqi,
                                  (unsigned)v.acc_dyn_mg, v.motion_masked ? "(M)" : "",
                                  v.ir_dc, v.red_dc, contact);
                     }
                 }
 
-                if (!kx_dsp_is_wearing_instant(&s_dsp_ctx)) {
+                if (cur_meas_mode != KX_MEAS_MODE_TEMP && !kx_dsp_is_wearing_instant(&s_dsp_ctx)) {
                     if (off_wrist_since_us == 0) {
                         off_wrist_since_us = batch.timestamp_us;
                     } else if (!off_wrist_notified &&
@@ -280,22 +649,105 @@ static void dsp_epoch_task(void *arg) {
                 }
             }
             break;
+        }
 
-        case KX_BATCH_TEMP:
-            kx_dsp_feed_temp(&s_dsp_ctx, batch.data.temp_c);
-            update_vitals_temp(batch.data.temp_c);
+        case KX_BATCH_TEMP: {
+            bool cur_wear = false;
+            portENTER_CRITICAL(&s_vitals_mux);
+            cur_wear = s_latest_vitals.wearing;
+            portEXIT_CRITICAL(&s_vitals_mux);
+
+            if (cur_wear || in_sleep) {
+                kx_dsp_feed_temp(&s_dsp_ctx, batch.data.temp_c);
+                update_vitals_temp(batch.data.temp_c);
+            } else {
+                s_dsp_ctx.temp_valid = false;
+                update_vitals_temp(batch.data.temp_c); /* Clears temp_valid while off-wrist */
+            }
+            if (cur_meas_mode == KX_MEAS_MODE_TEMP) {
+                off_wrist_since_us = 0;
+                off_wrist_notified = false;
+                if ((batch.timestamp_us - last_temp_live_log_us) >= 1000000LL) {
+                    last_temp_live_log_us = batch.timestamp_us;
+                    ESP_LOGI(TAG, "TEMP_LIVE (4Hz) | TMP117 = %.2f C | %s",
+                             batch.data.temp_c,
+                             cur_wear ? "ON-WRIST (shown)" : "OFF-WRIST (hidden)");
+                }
+            }
             break;
         }
 
-        /* Thermal Isolation: Trigger TMP117 One-Shot at sec 28, fallback read at sec 29 if ISR missed */
+        case KX_BATCH_WEAR_PROBE: {
+            uint32_t ir_raw = batch.data.wear_ir_raw;
+            bool prev_w = false;
+            portENTER_CRITICAL(&s_vitals_mux);
+            prev_w = s_latest_vitals.wearing;
+            /* Hysteresis matching MAX30102 normal threshold: ON >= 20000, OFF < 15000 */
+            bool next_w = prev_w ? (ir_raw >= 15000UL) : (ir_raw >= 20000UL);
+            s_latest_vitals.wearing = next_w;
+            if (!next_w) {
+                s_latest_vitals.temp_valid = false;
+                s_latest_vitals.temp_c_x100 = KX_INVALID_I16;
+            }
+            portEXIT_CRITICAL(&s_vitals_mux);
+
+            if (!next_w) {
+                s_dsp_ctx.temp_valid = false;
+            }
+            if (next_w != prev_w) {
+                ESP_LOGI(TAG, "TEMP_WEAR_PROBE | IR=%" PRIu32 " -> %s",
+                         ir_raw, next_w ? "ON-WRIST" : "OFF-WRIST");
+            }
+            break;
+        }
+        }
+
+        /* Thermal Isolation: Trigger TMP117 One-Shot at sec 28 only in SLEEP or NORMAL mode
+         * (skipped in dedicated HR/SpO2 modes to keep I2C0 focused, and in TEMP mode where 4Hz continuous runs) */
         int64_t now_us = esp_timer_get_time();
         int64_t elapsed_us = now_us - window_start_us;
 
-        if (!temp_trig_sent && elapsed_us >= TEMP_TRIG_OFFSET_US) {
+        /* Service fast on-wrist TMP117 burst reads in ACTIVE_UI NORMAL mode */
+        if (!in_sleep && cur_meas_mode == KX_MEAS_MODE_NORMAL) {
+            if (quick_temp_read_at_us > 0 && now_us >= quick_temp_read_at_us) {
+                quick_temp_read_at_us = 0;
+                kx_pipeline_request_temp_read();
+            }
+            if (quick_temp_rem > 0U && quick_temp_next_trig_us > 0 && now_us >= quick_temp_next_trig_us) {
+                if (kx_dsp_is_wearing_instant(&s_dsp_ctx)) {
+                    kx_pipeline_request_temp_trigger();
+                    quick_temp_read_at_us = now_us + 160000LL;
+                    quick_temp_rem--;
+                    quick_temp_next_trig_us = (quick_temp_rem > 0U) ? (now_us + 3000000LL) : 0;
+                } else {
+                    quick_temp_rem = 0U;
+                    quick_temp_next_trig_us = 0;
+                }
+            }
+        } else {
+            quick_temp_read_at_us = 0;
+            quick_temp_next_trig_us = 0;
+            quick_temp_rem = 0U;
+        }
+
+        /* 1-Minute Live HR log cadence (strictly monotonic 60.000s while in Tab 2 Live HR) */
+        if (hr_log.active && !in_sleep && cur_meas_mode == KX_MEAS_MODE_HR &&
+            (now_us - hr_log.win_start_us) >= HR_LIVE_LOG_PERIOD_US) {
+            hr_live_log_emit_and_reset(&hr_log);
+            hr_log.win_start_us += HR_LIVE_LOG_PERIOD_US;
+            if ((now_us - hr_log.win_start_us) > HR_LIVE_LOG_PERIOD_US) {
+                hr_log.win_start_us = now_us;
+            }
+        }
+
+        bool allow_epoch_temp = in_sleep ||
+                                (cur_meas_mode == KX_MEAS_MODE_NORMAL &&
+                                 kx_dsp_is_wearing_instant(&s_dsp_ctx));
+        if (allow_epoch_temp && !temp_trig_sent && elapsed_us >= TEMP_TRIG_OFFSET_US) {
             temp_trig_sent = true;
             kx_pipeline_request_temp_trigger();
         }
-        if (!temp_read_sent && elapsed_us >= TEMP_READ_OFFSET_US) {
+        if (allow_epoch_temp && !temp_read_sent && elapsed_us >= TEMP_READ_OFFSET_US) {
             temp_read_sent = true;
             if (!s_dsp_ctx.temp_valid) {
                 kx_pipeline_request_temp_read();
@@ -320,7 +772,7 @@ static void dsp_epoch_task(void *arg) {
 
             kx_epoch_record_t rec;
             kx_dsp_finalize_epoch(&s_dsp_ctx, ep_ts, emit_sleep, &rec);
-            update_vitals_from_epoch(&rec);
+            update_vitals_from_epoch(&rec, emit_sleep);
 
 #if CONFIG_KX_ENABLE_A3_ML
             kx_sleep_algo_predict_epoch(&s_algo_ctx, &rec);
@@ -330,7 +782,8 @@ static void dsp_epoch_task(void *arg) {
             kx_alert_thresholds_t th;
             kx_sys_fsm_get_thresholds(&th);
 
-            if ((rec.flags & KX_FLAG_WEARING) && (rec.flags & KX_FLAG_SPO2_VALID) &&
+            /* Overnight SpO2 SOS check (only active during SLEEP_MONITORING; daytime SpO2 is on-demand) */
+            if (emit_sleep && (rec.flags & KX_FLAG_WEARING) && (rec.flags & KX_FLAG_SPO2_VALID) &&
                 rec.ppg_sqi >= 70U && rec.spo2_mean_x10 < th.spo2_low_x10) {
                 crit_spo2_consec++;
                 if (crit_spo2_consec >= 2U) {
@@ -403,6 +856,8 @@ esp_err_t kx_dsp_epoch_task_init(void) {
                                     on_session_event, NULL);
     esp_event_handler_register_with(kx_events_get_loop(), KX_EVENTS, KX_EVT_SESSION_END,
                                     on_session_event, NULL);
+    esp_event_handler_register_with(kx_events_get_loop(), KX_EVENTS, KX_EVT_RAW_PPG_DUMP_CTRL,
+                                    on_raw_ppg_dump_ctrl, NULL);
     return ESP_OK;
 }
 

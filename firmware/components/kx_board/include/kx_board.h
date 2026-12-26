@@ -38,8 +38,19 @@ i2c_master_bus_handle_t kx_board_i2c1_get_bus(void);
 esp_err_t kx_board_i2c0_recover(void);
 
 /**
+ * @brief Attempt I2C_NUM_1 bus recovery after NACK/timeout on CST816T touch bus.
+ */
+esp_err_t kx_board_i2c1_recover(void);
+
+/**
+ * @brief Idempotently install the ESP-IDF GPIO ISR service once across all components
+ *        (prevents spurious "GPIO isr service already installed" error logs at boot).
+ */
+esp_err_t kx_board_ensure_gpio_isr_service(void);
+
+/**
  * @brief Inverted-logic reset sequence for CST816T touch controller (GPIO47 via NMOS J8).
- *        Executes: GPIO47 = 1 (10 ms) -> GPIO47 = 0 (50 ms).
+ *        Executes: GPIO47 = 1 (10 ms) -> GPIO47 = 0 (100 ms).
  */
 void board_tp_reset(void);
 

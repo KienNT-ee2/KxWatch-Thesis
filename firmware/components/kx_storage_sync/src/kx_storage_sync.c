@@ -39,6 +39,8 @@ static const char *TAG = "kx_storage";
 #define KX_FS_PARTITION_LABEL   "littlefs"
 #define KX_EPOCH_RAM_BUF_CAP    8U  /* 8 epochs * 32B = 256B = 4 minutes per flash append */
 #define KX_MAX_PENDING_FILES    16U
+#define KX_HR_LOG_SPOOL_PATH    KX_FS_MOUNT_PATH "/hr_logs.bin"
+#define KX_HR_LOG_SPOOL_MAX_REC 240U /* Up to 4 hours of 1-minute offline HR logs (3.8 KB) */
 
 /* Wi-Fi Fast-Reconnect cache surviving Deep Sleep (RTC Slow Memory) */
 static RTC_DATA_ATTR bool    s_wifi_cache_valid = false;
@@ -66,6 +68,7 @@ typedef enum {
     SYNC_MSG_LIVE_DISCONNECT,
     SYNC_MSG_LIVE_STATUS,
     SYNC_MSG_MEASURE_REPLY,
+    SYNC_MSG_HR_LOG,
 } storage_msg_type_t;
 
 typedef struct {
@@ -75,6 +78,7 @@ typedef struct {
         kx_epoch_record_t      epoch;
         kx_session_end_evt_t   end;
         kx_alert_packet_t      alert;
+        kx_hr_log_record_t     hr_log;
         bool                   portal_saved;
     } u;
 } storage_msg_t;
@@ -389,6 +393,55 @@ static void list_littlefs_sessions(void) {
     if (count == 0) {
         ESP_LOGI(TAG, "  (empty — press 's' to start/stop a sleep session)");
     }
+}
+
+static void spool_append_hr_log(const kx_hr_log_record_t *rec) {
+    if (rec == NULL) return;
+    acquire_flash_wifi_locks();
+    struct stat st = {0};
+    if (stat(KX_HR_LOG_SPOOL_PATH, &st) == 0) {
+        size_t max_bytes = (size_t)KX_HR_LOG_SPOOL_MAX_REC * sizeof(kx_hr_log_record_t);
+        if ((size_t)st.st_size >= max_bytes) {
+            /* Keep newest half when offline spool is full */
+            FILE *fr = fopen(KX_HR_LOG_SPOOL_PATH, "rb");
+            if (fr != NULL) {
+                size_t keep_recs = KX_HR_LOG_SPOOL_MAX_REC / 2U;
+                size_t keep_bytes = keep_recs * sizeof(kx_hr_log_record_t);
+                uint8_t *tmp = (uint8_t *)malloc(keep_bytes);
+                if (tmp != NULL) {
+                    fseek(fr, -(long)keep_bytes, SEEK_END);
+                    size_t n = fread(tmp, 1, keep_bytes, fr);
+                    fclose(fr);
+                    FILE *fw = fopen(KX_HR_LOG_SPOOL_PATH, "wb");
+                    if (fw != NULL) {
+                        fwrite(tmp, 1, n, fw);
+                        fflush(fw);
+                        fsync(fileno(fw));
+                        fclose(fw);
+                    }
+                    free(tmp);
+                } else {
+                    fclose(fr);
+                }
+            }
+        }
+    }
+
+    FILE *f = fopen(KX_HR_LOG_SPOOL_PATH, "ab");
+    if (f != NULL) {
+        fwrite(rec, 1, sizeof(*rec), f);
+        fflush(f);
+        fsync(fileno(f));
+        fclose(f);
+        ESP_LOGI(TAG, "HR_LOG_1M buffered offline -> %s (HR=%.1f bpm, ts=%" PRIu32 ")",
+                 KX_HR_LOG_SPOOL_PATH, rec->hr_bpm_x10 / 10.0f, rec->recorded_at_utc);
+    }
+    release_flash_wifi_locks();
+}
+
+static bool has_spooled_hr_logs(void) {
+    struct stat st = {0};
+    return (stat(KX_HR_LOG_SPOOL_PATH, &st) == 0 && st.st_size >= (off_t)sizeof(kx_hr_log_record_t));
 }
 
 static void wifi_evt_handler(void *arg, esp_event_base_t base, int32_t id, void *data) {
@@ -739,7 +792,7 @@ static void mqtt_publish_status_json(esp_mqtt_client_handle_t client,
     } else {
         strcpy(spo2_json, "null");
     }
-    if (v.temp_valid && v.temp_c_x100 != KX_INVALID_I16) {
+    if (v.wearing && v.temp_valid && v.temp_c_x100 != KX_INVALID_I16) {
         snprintf(temp_json, sizeof(temp_json), "%.2f", v.temp_c_x100 / 100.0f);
     } else {
         strcpy(temp_json, "null");
@@ -770,6 +823,183 @@ static void mqtt_publish_status_json(esp_mqtt_client_handle_t client,
     ESP_LOGI(TAG, "MQTT QoS 1 status published -> %s", topic_status);
 }
 
+static bool mqtt_publish_hr_log_json(esp_mqtt_client_handle_t client,
+                                     uint32_t dev_id,
+                                     const kx_hr_log_record_t *rec) {
+    if (client == NULL || rec == NULL) return false;
+
+    char topic[64];
+    snprintf(topic, sizeof(topic), "kxwatch/%08" PRIX32 "/hr_log", dev_id);
+
+    uint32_t now_utc = kx_time_now_utc();
+    bool time_synced = (rec->flags & KX_HR_LOG_FLAG_TIME_SYNCED) != 0U;
+
+    char payload[288];
+    snprintf(payload, sizeof(payload),
+             "{\"device_id\":\"%08" PRIX32 "\",\"recorded_at_utc\":%" PRIu32 ","
+             "\"device_now_utc\":%" PRIu32 ",\"hr_bpm\":%.1f,\"hr_min_bpm\":%.1f,"
+             "\"hr_max_bpm\":%.1f,\"sqi\":%u,\"sample_count\":%u,"
+             "\"source\":\"LIVE_HR_TAB2\",\"time_synced\":%s}",
+             dev_id,
+             rec->recorded_at_utc,
+             now_utc,
+             rec->hr_bpm_x10 / 10.0f,
+             rec->hr_min_x10 / 10.0f,
+             rec->hr_max_x10 / 10.0f,
+             (unsigned)rec->sqi_avg,
+             (unsigned)rec->sample_count,
+             time_synced ? "true" : "false");
+
+    xEventGroupClearBits(s_mqtt_eg, MQTT_PUBLISHED_BIT);
+    int msg_id = esp_mqtt_client_publish(client, topic, payload, 0, 1, 0);
+    if (msg_id < 0) return false;
+    s_mqtt_expected_msg_id = msg_id;
+    EventBits_t pub = xEventGroupWaitBits(
+        s_mqtt_eg, MQTT_PUBLISHED_BIT, pdTRUE, pdFALSE, pdMS_TO_TICKS(2000));
+    bool ok = (pub & MQTT_PUBLISHED_BIT) != 0;
+    ESP_LOGI(TAG, "MQTT QoS 1 HR_LOG (%s) -> %s | HR=%.1f bpm ts=%" PRIu32,
+             ok ? "PUBACK OK" : "TIMEOUT", topic, rec->hr_bpm_x10 / 10.0f, rec->recorded_at_utc);
+    return ok;
+}
+
+static void flush_spooled_hr_logs_mqtt(esp_mqtt_client_handle_t client) {
+    if (client == NULL || !has_spooled_hr_logs()) return;
+
+    struct stat st = {0};
+    if (stat(KX_HR_LOG_SPOOL_PATH, &st) != 0 || st.st_size < (off_t)sizeof(kx_hr_log_record_t)) {
+        return;
+    }
+    size_t total_recs = (size_t)st.st_size / sizeof(kx_hr_log_record_t);
+    if (total_recs == 0U) return;
+
+    kx_hr_log_record_t *recs = (kx_hr_log_record_t *)malloc(total_recs * sizeof(kx_hr_log_record_t));
+    if (recs == NULL) return;
+
+    FILE *f = fopen(KX_HR_LOG_SPOOL_PATH, "rb");
+    size_t read_recs = 0;
+    if (f != NULL) {
+        read_recs = fread(recs, sizeof(kx_hr_log_record_t), total_recs, f);
+        fclose(f);
+    }
+
+    uint32_t dev_id = kx_board_get_device_id();
+    size_t sent = 0;
+    for (size_t i = 0; i < read_recs; i++) {
+        if (!mqtt_publish_hr_log_json(client, dev_id, &recs[i])) {
+            break;
+        }
+        sent++;
+    }
+
+    if (sent == read_recs) {
+        unlink(KX_HR_LOG_SPOOL_PATH);
+        ESP_LOGI(TAG, "Flushed %u spooled HR log(s) over MQTT & cleared spool", (unsigned)sent);
+    } else if (sent > 0U) {
+        FILE *fw = fopen(KX_HR_LOG_SPOOL_PATH, "wb");
+        if (fw != NULL) {
+            fwrite(&recs[sent], sizeof(kx_hr_log_record_t), read_recs - sent, fw);
+            fflush(fw);
+            fsync(fileno(fw));
+            fclose(fw);
+        }
+        ESP_LOGW(TAG, "Partially flushed %u/%u spooled HR logs over MQTT",
+                 (unsigned)sent, (unsigned)read_recs);
+    }
+    free(recs);
+}
+
+static bool build_hr_batch_url(const char *sync_url, char *out_url, size_t out_len) {
+    if (sync_url == NULL || sync_url[0] == '\0' || out_len < 32U) return false;
+    const char *needle = "/api/v1/sessions/binary";
+    const char *pos = strstr(sync_url, needle);
+    if (pos == NULL) return false;
+    size_t prefix_len = (size_t)(pos - sync_url);
+    int written = snprintf(out_url, out_len, "%.*s/api/v1/vitals/hr-logs/batch",
+                           (int)prefix_len, sync_url);
+    return (written > 0 && (size_t)written < out_len);
+}
+
+static void flush_spooled_hr_logs_http(void) {
+    if (!has_spooled_hr_logs()) return;
+
+    kx_net_config_t net_cfg;
+    kx_net_config_get(&net_cfg);
+    char batch_url[160];
+    if (!build_hr_batch_url(net_cfg.backend_url, batch_url, sizeof(batch_url))) {
+        return;
+    }
+
+    struct stat st = {0};
+    if (stat(KX_HR_LOG_SPOOL_PATH, &st) != 0 || st.st_size < (off_t)sizeof(kx_hr_log_record_t)) {
+        return;
+    }
+    size_t total_recs = (size_t)st.st_size / sizeof(kx_hr_log_record_t);
+    if (total_recs == 0U) return;
+
+    kx_hr_log_record_t *recs = (kx_hr_log_record_t *)malloc(total_recs * sizeof(kx_hr_log_record_t));
+    if (recs == NULL) return;
+    FILE *f = fopen(KX_HR_LOG_SPOOL_PATH, "rb");
+    size_t read_recs = 0;
+    if (f != NULL) {
+        read_recs = fread(recs, sizeof(kx_hr_log_record_t), total_recs, f);
+        fclose(f);
+    }
+    if (read_recs == 0U) {
+        free(recs);
+        return;
+    }
+
+    char dev_str[16];
+    snprintf(dev_str, sizeof(dev_str), "%08" PRIX32, kx_board_get_device_id());
+    uint32_t dev_now_utc = kx_time_now_utc();
+
+    cJSON *root = cJSON_CreateObject();
+    cJSON_AddStringToObject(root, "device_id", dev_str);
+    cJSON_AddNumberToObject(root, "device_now_utc", (double)dev_now_utc);
+    cJSON *arr = cJSON_AddArrayToObject(root, "records");
+    for (size_t i = 0; i < read_recs; i++) {
+        cJSON *item = cJSON_CreateObject();
+        cJSON_AddNumberToObject(item, "recorded_at_utc", (double)recs[i].recorded_at_utc);
+        cJSON_AddNumberToObject(item, "hr_bpm", recs[i].hr_bpm_x10 / 10.0);
+        cJSON_AddNumberToObject(item, "hr_min_bpm", recs[i].hr_min_x10 / 10.0);
+        cJSON_AddNumberToObject(item, "hr_max_bpm", recs[i].hr_max_x10 / 10.0);
+        cJSON_AddNumberToObject(item, "sqi", recs[i].sqi_avg);
+        cJSON_AddNumberToObject(item, "sample_count", recs[i].sample_count);
+        cJSON_AddStringToObject(item, "source", "LIVE_HR_TAB2");
+        cJSON_AddBoolToObject(item, "time_synced", (recs[i].flags & KX_HR_LOG_FLAG_TIME_SYNCED) != 0U);
+        cJSON_AddItemToArray(arr, item);
+    }
+    free(recs);
+
+    char *body = cJSON_PrintUnformatted(root);
+    cJSON_Delete(root);
+    if (body == NULL) return;
+
+    s_http_resp_len = 0;
+    s_http_resp[0] = '\0';
+    esp_http_client_config_t hcfg = {
+        .url = batch_url,
+        .method = HTTP_METHOD_POST,
+        .timeout_ms = 8000,
+        .event_handler = http_evt_handler,
+    };
+    esp_http_client_handle_t client = esp_http_client_init(&hcfg);
+    if (client != NULL) {
+        esp_http_client_set_header(client, "Content-Type", "application/json");
+        esp_http_client_set_post_field(client, body, (int)strlen(body));
+        esp_err_t perr = esp_http_client_perform(client);
+        int status = esp_http_client_get_status_code(client);
+        if (perr == ESP_OK && status == 200) {
+            unlink(KX_HR_LOG_SPOOL_PATH);
+            ESP_LOGI(TAG, "HTTP batch uploaded %u spooled HR log(s) -> %s", (unsigned)read_recs, batch_url);
+        } else {
+            ESP_LOGW(TAG, "HTTP batch HR log upload failed (err=%s status=%d)", esp_err_to_name(perr), status);
+        }
+        esp_http_client_cleanup(client);
+    }
+    free(body);
+}
+
 static void mqtt_exchange_status_and_cmd(int pending_sessions) {
     esp_mqtt_client_handle_t client = mqtt_connect_transient(4000);
     if (client == NULL) return;
@@ -782,6 +1012,7 @@ static void mqtt_exchange_status_and_cmd(int pending_sessions) {
 
     esp_mqtt_client_subscribe(client, topic_cmd, 1);
     mqtt_publish_status_json(client, dev_id, pending_sessions);
+    flush_spooled_hr_logs_mqtt(client);
 
     /* Brief window to drain any queued downlink commands on kxwatch/{id}/cmd */
     vTaskDelay(pdMS_TO_TICKS(1000));
@@ -1003,6 +1234,27 @@ static void handle_live_status_publish(void) {
     if (s_live_mqtt == NULL || !s_live_mqtt_connected) return;
     int pend = collect_pending_kxb_files(s_pending_paths, KX_MAX_PENDING_FILES);
     mqtt_publish_status_json(s_live_mqtt, kx_board_get_device_id(), pend);
+    if (has_spooled_hr_logs()) {
+        flush_spooled_hr_logs_mqtt(s_live_mqtt);
+    }
+}
+
+static void handle_hr_log_record(const kx_hr_log_record_t *rec) {
+    if (rec == NULL) return;
+    if (kx_net_portal_is_active()) {
+        spool_append_hr_log(rec);
+        return;
+    }
+    if (s_live_mqtt != NULL && s_live_mqtt_connected) {
+        if (has_spooled_hr_logs()) {
+            flush_spooled_hr_logs_mqtt(s_live_mqtt);
+        }
+        if (!mqtt_publish_hr_log_json(s_live_mqtt, kx_board_get_device_id(), rec)) {
+            spool_append_hr_log(rec);
+        }
+    } else {
+        spool_append_hr_log(rec);
+    }
 }
 
 static void handle_measure_vitals_reply(void) {
@@ -1126,8 +1378,15 @@ static void handle_sync_batch(void) {
         if (s_live_mqtt != NULL && s_live_mqtt_connected) {
             mqtt_publish_status_json(s_live_mqtt, kx_board_get_device_id(),
                                      remaining > 0 ? remaining : 0);
+            flush_spooled_hr_logs_mqtt(s_live_mqtt);
+            if (has_spooled_hr_logs()) {
+                flush_spooled_hr_logs_http();
+            }
         } else {
             mqtt_exchange_status_and_cmd(remaining > 0 ? remaining : 0);
+            if (has_spooled_hr_logs()) {
+                flush_spooled_hr_logs_http();
+            }
             if (!s_live_wifi_up) {
                 esp_wifi_stop();
                 s_wifi_sta_connected = false;
@@ -1235,6 +1494,11 @@ static void on_kx_event(void *arg, esp_event_base_t base, int32_t id, void *data
     case KX_EVT_ALERT_TRIGGER:
         msg.type = SYNC_MSG_ALERT_PKT;
         msg.u.alert = *(const kx_alert_packet_t *)data;
+        break;
+    case KX_EVT_HR_LOG_READY:
+        if (data == NULL) return;
+        msg.type = SYNC_MSG_HR_LOG;
+        msg.u.hr_log = *(const kx_hr_log_record_t *)data;
         break;
     case KX_EVT_LIST_SESSIONS:
         msg.type = SYNC_MSG_LIST_FILES;
@@ -1344,6 +1608,13 @@ static void storage_sync_task(void *arg) {
             handle_measure_vitals_reply();
 #endif
             break;
+        case SYNC_MSG_HR_LOG:
+#if CONFIG_KX_WIFI_ENABLE_SYNC
+            handle_hr_log_record(&msg.u.hr_log);
+#else
+            spool_append_hr_log(&msg.u.hr_log);
+#endif
+            break;
         }
     }
 }
@@ -1379,6 +1650,7 @@ esp_err_t kx_storage_sync_init(void) {
     esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_SESSION_END, on_kx_event, NULL);
     esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_SYNC_REQUEST, on_kx_event, NULL);
     esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_ALERT_TRIGGER, on_kx_event, NULL);
+    esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_HR_LOG_READY, on_kx_event, NULL);
     esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_LIST_SESSIONS, on_kx_event, NULL);
     esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_WIFI_PORTAL_START, on_kx_event, NULL);
     esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_WIFI_PORTAL_STOP, on_kx_event, NULL);

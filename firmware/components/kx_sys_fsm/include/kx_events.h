@@ -35,6 +35,10 @@ typedef enum {
     KX_EVT_WIFI_PORTAL_START,   /* Payload: none (start SoftAP 192.168.4.1 setup portal) */
     KX_EVT_WIFI_PORTAL_STOP,    /* Payload: kx_portal_done_evt_t */
     KX_EVT_UI_SCREEN_TOGGLE,    /* Payload: none (Hotkey short-press in ACTIVE_UI wakes/sleeps LCD) */
+    KX_EVT_UI_TOUCH_DIAG,       /* Payload: none (Run 5s I2C1 + TP_INT touch diagnostic on ui_task) */
+    KX_EVT_SENSOR_ISOLATE_CYCLE,/* Payload: none (Cycle I2C0 isolation: NORMAL -> PPG_SHDN -> ALL_PAUSED) */
+    KX_EVT_HR_LOG_READY,        /* Payload: kx_hr_log_record_t (1-min HR log from Tab 2 Live HR mode) */
+    KX_EVT_RAW_PPG_DUMP_CTRL,   /* Payload: uint8_t (0=stop, 1=start, 2=toggle 50 Hz PPG_RAW CSV dump) */
 } kx_event_id_t;
 
 typedef struct {
@@ -69,6 +73,21 @@ typedef struct {
     bool saved;
     char ssid[33];
 } kx_portal_done_evt_t;
+
+#define KX_HR_LOG_FLAG_TIME_SYNCED  (1U << 0)
+#define KX_HR_LOG_FLAG_WEARING      (1U << 1)
+
+/** 1-minute cardiovascular log emitted while in Tab 2 Dedicated Live HR mode (16 bytes) */
+typedef struct {
+    uint32_t recorded_at_utc;   /* Wall UTC timestamp (or uptime s if !time_synced) */
+    uint16_t hr_bpm_x10;        /* Mean HR over 1-min window (bpm * 10) */
+    uint16_t hr_min_x10;        /* Min HR in window (bpm * 10) */
+    uint16_t hr_max_x10;        /* Max HR in window (bpm * 10) */
+    uint16_t sample_count;      /* Number of valid live HR samples in window */
+    uint8_t  sqi_avg;           /* Average PPG SQI (0-100) */
+    uint8_t  flags;             /* KX_HR_LOG_FLAG_* */
+    uint16_t reserved;
+} kx_hr_log_record_t;
 
 const char *kx_fsm_state_name(kx_fsm_state_t state);
 

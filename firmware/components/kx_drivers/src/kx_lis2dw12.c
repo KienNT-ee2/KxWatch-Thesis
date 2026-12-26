@@ -2,6 +2,8 @@
 
 #include "board_pins.h"
 #include "esp_log.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 
 static const char *TAG = "kx_lis2dw12";
 
@@ -17,6 +19,7 @@ static const char *TAG = "kx_lis2dw12";
 #define REG_WAKE_UP_THS     0x34
 #define REG_WAKE_UP_DUR     0x35
 #define REG_WAKE_UP_SRC     0x38
+#define REG_ALL_INT_SRC     0x3B
 #define REG_CTRL7           0x3F
 
 #define I2C_TIMEOUT_MS      50
@@ -177,24 +180,39 @@ esp_err_t kx_lis2dw12_config_sleep_fifo(uint8_t watermark) {
 }
 
 esp_err_t kx_lis2dw12_config_wake_on_motion(uint8_t threshold_lsb) {
-    if (threshold_lsb == 0 || threshold_lsb > 63) threshold_lsb = 3;
+    if (threshold_lsb == 0 || threshold_lsb > 63) threshold_lsb = 6;
     esp_err_t err;
+    /* 1. Disable INT1 routing & interrupts first so any active FIFO watermark pin drops LOW */
+    err = write_reg(REG_CTRL7, 0x00);
+    if (err != ESP_OK) return err;
+    err = write_reg(REG_CTRL4_INT1, 0x00);
+    if (err != ESP_OK) return err;
     err = write_reg(REG_FIFO_CTRL, 0x00); /* Disable FIFO */
     if (err != ESP_OK) return err;
-    err = write_reg(REG_CTRL6, 0x10); /* +/-4g */
+    err = write_reg(REG_CTRL6, 0x10); /* +/-4g, FDS=0 (internal slope/HPF for wake-up) */
     if (err != ESP_OK) return err;
     s_scale_g = ACC_SCALE_4G;
-    err = write_reg(REG_WAKE_UP_DUR, 0x00);
+    /* Require 1 ODR sample (80ms @ 12.5Hz) sustained above threshold to reject single-sample noise */
+    err = write_reg(REG_WAKE_UP_DUR, 0x20);
     if (err != ESP_OK) return err;
     err = write_reg(REG_WAKE_UP_THS, (uint8_t)(threshold_lsb & 0x3FU));
     if (err != ESP_OK) return err;
-    /* Route Wake-Up interrupt to INT1 (GPIO7 RTC GPIO for Deep Sleep EXT1) */
+    /* 2. Start 12.5 Hz Low-Power Mode 1 (~1.6 uA) and wait >= 2 ODR cycles (~200ms)
+     *    so the internal wake-up reference settles BEFORE enabling INT1 (prevents instant
+     *    0g->1g transient wakeup / Deep Sleep reset loop!). */
+    err = write_reg(REG_CTRL1, 0x20);
+    if (err != ESP_OK) return err;
+    vTaskDelay(pdMS_TO_TICKS(200));
+
+    /* 3. Clear any latched wake-up / interrupt status bits before routing to INT1 */
+    uint8_t dummy = 0;
+    (void)read_regs(REG_WAKE_UP_SRC, &dummy, 1);
+    (void)read_regs(REG_ALL_INT_SRC, &dummy, 1);
+
+    /* 4. Route Wake-Up interrupt to INT1 (GPIO7 RTC GPIO for Deep Sleep EXT1) */
     err = write_reg(REG_CTRL4_INT1, 0x20);
     if (err != ESP_OK) return err;
-    err = write_reg(REG_CTRL7, 0x20);
-    if (err != ESP_OK) return err;
-    /* 12.5 Hz Low-Power Mode 1 (~1.6 uA) */
-    return write_reg(REG_CTRL1, 0x20);
+    return write_reg(REG_CTRL7, 0x20);
 }
 
 esp_err_t kx_lis2dw12_power_down(void) {

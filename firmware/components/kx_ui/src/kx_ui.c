@@ -42,6 +42,7 @@ static volatile bool s_portal_active = false;
 static volatile bool s_active_idle_off = false;
 static volatile bool s_tp_wake_irq = false;
 static volatile bool s_screen_toggle_req = false;
+static volatile bool s_touch_diag_req = false;
 static volatile bool s_ui_dirty = true;
 static volatile bool s_has_new_hr = false;
 static volatile float s_new_hr_bpm = 0.0f;
@@ -125,7 +126,9 @@ static void on_ui_event(void *arg, esp_event_base_t base, int32_t id, void *data
             const kx_epoch_record_t *r = (const kx_epoch_record_t *)data;
             portENTER_CRITICAL(&s_ui_mux);
             s_model.hr_x10 = r->hr_mean_x10;
-            s_model.spo2_x10 = r->spo2_mean_x10;
+            if (s_model.in_sleep_session) {
+                s_model.spo2_x10 = r->spo2_mean_x10;
+            }
             s_model.temp_c_x100 = r->temp_c_x100;
             s_model.ppg_sqi = r->ppg_sqi;
             s_model.epoch_flags = r->flags;
@@ -181,6 +184,11 @@ static void on_ui_event(void *arg, esp_event_base_t base, int32_t id, void *data
 
     case KX_EVT_UI_SCREEN_TOGGLE:
         s_screen_toggle_req = true;
+        notify_ui();
+        break;
+
+    case KX_EVT_UI_TOUCH_DIAG:
+        s_touch_diag_req = true;
         notify_ui();
         break;
 
@@ -259,8 +267,7 @@ static void ui_task(void *arg) {
         .intr_type = GPIO_INTR_NEGEDGE,
     };
     gpio_config(&tp_int_cfg);
-    esp_err_t isr_err = gpio_install_isr_service(0);
-    if (isr_err == ESP_OK || isr_err == ESP_ERR_INVALID_STATE) {
+    if (kx_board_ensure_gpio_isr_service() == ESP_OK) {
         gpio_isr_handler_add(KX_PIN_TP_INT, tp_isr_handler, NULL);
     }
 
@@ -279,6 +286,7 @@ static void ui_task(void *arg) {
     bool prev_portal_active = false;
     bool active_dimmed = false;
     int64_t next_sec_update_us = 0;
+    int64_t next_chart_push_us = 0;
     int64_t last_activity_us = esp_timer_get_time();
 #endif
 
@@ -289,6 +297,8 @@ static void ui_task(void *arg) {
         bool sos_active = (st == KX_STATE_ALERT_SOS) || (now_us < s_sos_banner_until_us);
 
         if (st == KX_STATE_SLEEP_MONITORING && !peek && !sos_active) {
+            kx_pipeline_cancel_spo2_spot();
+            kx_pipeline_set_meas_mode(KX_MEAS_MODE_NORMAL);
             s_active_idle_off = false;
             s_tp_wake_irq = false;
             s_screen_toggle_req = false;
@@ -305,6 +315,8 @@ static void ui_task(void *arg) {
         }
 
         if (st == KX_STATE_OFF_WRIST_DEEP_SLEEP) {
+            kx_pipeline_cancel_spo2_spot();
+            kx_pipeline_set_meas_mode(KX_MEAS_MODE_NORMAL);
             s_active_idle_off = false;
             enter_display_sleep(&display_asleep, true, true);
             kx_sys_fsm_ack_deep_sleep_ui();
@@ -328,6 +340,12 @@ static void ui_task(void *arg) {
         }
         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 #else
+        if (s_touch_diag_req) {
+            s_touch_diag_req = false;
+            kx_ui_port_run_touch_diag();
+            last_activity_us = esp_timer_get_time();
+        }
+
         if (kx_ui_screens_consume_sos_dismissed()) {
             s_sos_banner_until_us = 0;
             sos_active = (st == KX_STATE_ALERT_SOS);
@@ -338,10 +356,15 @@ static void ui_task(void *arg) {
                             !s_portal_active &&
                             (kx_ui_screens_current_view() == KX_UI_VIEW_ACTIVE);
 
-        /* Handle Hotkey short-press screen toggle in ACTIVE_UI */
+        /* Handle Hotkey short-press: exit dedicated measure view if open, else toggle LCD in ACTIVE_UI */
         if (s_screen_toggle_req) {
             s_screen_toggle_req = false;
-            if (s_active_idle_off) {
+            if (kx_ui_view_is_meas(kx_ui_screens_current_view())) {
+                kx_ui_screens_exit_meas_mode();
+                last_activity_us = now_us;
+                s_ui_dirty = true;
+                ESP_LOGI(TAG, "Exited dedicated measurement screen by Hotkey");
+            } else if (s_active_idle_off) {
                 /* Wake screen immediately on Hotkey short-press */
                 s_active_idle_off = false;
                 s_tp_wake_irq = false;
@@ -392,24 +415,29 @@ static void ui_task(void *arg) {
             bool need_tp_rst = display_asleep && (prev_state == KX_STATE_SLEEP_MONITORING ||
                                                   prev_state == KX_STATE_OFF_WRIST_DEEP_SLEEP);
             if (sos_active) {
+                kx_pipeline_set_meas_mode(KX_MEAS_MODE_NORMAL);
                 wake_display(&display_asleep, need_tp_rst, 100, "ALERT_SOS");
                 if (kx_ui_screens_current_view() != KX_UI_VIEW_SOS) {
                     kx_ui_screens_show(KX_UI_VIEW_SOS);
                 }
             } else if (st == KX_STATE_SLEEP_MONITORING && peek) {
+                kx_pipeline_set_meas_mode(KX_MEAS_MODE_NORMAL);
                 wake_display(&display_asleep, need_tp_rst, 15, "PEEK_5S_SLEEP");
                 if (kx_ui_screens_current_view() != KX_UI_VIEW_PEEK) {
                     kx_ui_screens_show(KX_UI_VIEW_PEEK);
                 }
             } else if (st == KX_STATE_SYNC_BATCH) {
+                kx_pipeline_set_meas_mode(KX_MEAS_MODE_NORMAL);
                 wake_display(&display_asleep, need_tp_rst, 40, "SYNCING_KXB");
                 kx_ui_screens_show(KX_UI_VIEW_SYNC);
             } else if (s_portal_active) {
+                kx_pipeline_set_meas_mode(KX_MEAS_MODE_NORMAL);
                 wake_display(&display_asleep, need_tp_rst, 80, "WIFI_PORTAL");
                 kx_ui_screens_show(KX_UI_VIEW_PORTAL);
             } else {
                 wake_display(&display_asleep, need_tp_rst, 70, "WATCHFACE_ACTIVE");
-                if (kx_ui_screens_current_view() != KX_UI_VIEW_COUNTDOWN) {
+                kx_ui_view_t cur_v = kx_ui_screens_current_view();
+                if (cur_v != KX_UI_VIEW_COUNTDOWN && !kx_ui_view_is_meas(cur_v)) {
                     kx_ui_screens_show(KX_UI_VIEW_ACTIVE);
                 }
             }
@@ -467,7 +495,11 @@ static void ui_task(void *arg) {
 
         if (s_ui_dirty || now_us >= next_sec_update_us) {
             s_ui_dirty = false;
-            next_sec_update_us = now_us + 1000000LL;
+            kx_ui_view_t cur_v = kx_ui_screens_current_view();
+            int64_t ui_period_us = (cur_v == KX_UI_VIEW_MEAS_TEMP)
+                                       ? 250000LL /* 4 Hz fast readout on Body Temp screen */
+                                       : (kx_ui_view_is_meas(cur_v) ? 500000LL : 1000000LL);
+            next_sec_update_us = now_us + ui_period_us;
 
             kx_ui_model_t snap;
             portENTER_CRITICAL(&s_ui_mux);
@@ -484,7 +516,7 @@ static void ui_task(void *arg) {
             strncpy(snap.wifi_ssid, net_cfg.ssid, sizeof(snap.wifi_ssid) - 1);
             snap.wifi_ssid[sizeof(snap.wifi_ssid) - 1] = '\0';
 
-            /* Merge 2s live vitals from dsp_epoch_task so ACTIVE_UI updates immediately */
+            /* Merge 0.5s live vitals from dsp_epoch_task so ACTIVE_UI & dedicated Measure screens update live */
             if (st == KX_STATE_ACTIVE_UI) {
                 kx_latest_vitals_t lv;
                 kx_pipeline_get_latest_vitals(&lv);
@@ -505,11 +537,37 @@ static void ui_task(void *arg) {
                     snap.spo2_x10 = KX_INVALID_U16;
                     snap.epoch_flags &= (uint8_t)~KX_FLAG_SPO2_VALID;
                 }
-                if (lv.temp_valid && lv.temp_c_x100 != KX_INVALID_I16) {
+                if (lv.wearing && lv.temp_valid && lv.temp_c_x100 != KX_INVALID_I16) {
                     snap.temp_c_x100 = lv.temp_c_x100;
                     snap.epoch_flags |= KX_FLAG_TEMP_VALID;
+                } else {
+                    snap.temp_c_x100 = KX_INVALID_I16;
+                    snap.epoch_flags &= (uint8_t)~KX_FLAG_TEMP_VALID;
                 }
+                snap.acc_dyn_mg = lv.acc_dyn_mg;
+                snap.pi_x100 = lv.pi_x100;
+                snap.r_x1000 = lv.r_x1000;
+                snap.coh_pct = lv.coh_pct;
+                snap.saturated = lv.saturated;
+                snap.motion_masked = lv.motion_masked;
                 snap.ppg_sqi = lv.sqi;
+                snap.spo2_spot_state = lv.spo2_spot_state;
+                snap.spo2_spot_progress_pct = lv.spo2_spot_progress_pct;
+                snap.spo2_spot_rem_sec = lv.spo2_spot_rem_sec;
+                snap.spo2_spot_samples = lv.spo2_spot_samples;
+
+                /* Feed live trend charts when viewing Dedicated HR (1 Hz) or Dedicated Body Temp (2 Hz, on-wrist only)
+                 * (pause HR chart push during strong motion hold-over so chart reflects clean readings) */
+                if (now_us >= next_chart_push_us) {
+                    next_chart_push_us = now_us + ((cur_v == KX_UI_VIEW_MEAS_TEMP) ? 500000LL : 1000000LL);
+                    if (cur_v == KX_UI_VIEW_MEAS_HR && lv.hr_valid && lv.hr_x10 != KX_INVALID_U16 &&
+                        lv.acc_dyn_mg < 140U && lv.sqi >= 60U) {
+                        kx_ui_screens_push_hr_point(lv.hr_x10 / 10.0f);
+                    } else if (cur_v == KX_UI_VIEW_MEAS_TEMP && lv.wearing && lv.temp_valid &&
+                               lv.temp_c_x100 != KX_INVALID_I16) {
+                        kx_ui_screens_push_temp_point(lv.temp_c_x100 / 100.0f);
+                    }
+                }
             }
 
             kx_ui_screens_update(&snap);
@@ -537,6 +595,7 @@ esp_err_t kx_ui_init(void) {
     esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_WIFI_PORTAL_START, on_ui_event, NULL);
     esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_WIFI_PORTAL_STOP, on_ui_event, NULL);
     esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_UI_SCREEN_TOGGLE, on_ui_event, NULL);
+    esp_event_handler_register_with(loop, KX_EVENTS, KX_EVT_UI_TOUCH_DIAG, on_ui_event, NULL);
     return ESP_OK;
 }
 

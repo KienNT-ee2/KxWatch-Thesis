@@ -1,5 +1,6 @@
 #include "kx_buzzer_hotkey.h"
 
+#include <stdatomic.h>
 #include <stdbool.h>
 
 #include "board_pins.h"
@@ -10,6 +11,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/timers.h"
+#include "kx_board.h"
 
 static const char *TAG = "kx_buz_key";
 
@@ -35,6 +37,9 @@ static int64_t s_press_start_us = 0;
 static bool s_hold5_fired = false;
 static uint8_t s_click_count = 0;
 static int64_t s_last_release_us = 0;
+static volatile bool s_isr_edge_pending = false;
+static volatile int64_t s_isr_edge_us = 0;
+static atomic_uint_fast32_t s_hotkey_isr_cnt = 0;
 
 esp_err_t kx_buzzer_init(void) {
     if (s_buzzer_inited) return ESP_OK;
@@ -95,29 +100,46 @@ static void stop_poll_and_rearm_gpio_intr(void) {
     gpio_intr_enable(ACTIVE_HOTKEY_PIN);
 }
 
-/* Tickless-Safe FreeRTOS timer: ONLY runs while button is held or waiting for multi-click window */
+/* Tickless-Safe FreeRTOS timer: ONLY runs while button is held or waiting for multi-click window.
+ * CRITICAL: Zero ESP_LOGI/printf calls inside Tmr Svc callback to guarantee stack safety! */
 static void hotkey_timer_cb(TimerHandle_t xTimer) {
     (void)xTimer;
     int level = gpio_get_level(ACTIVE_HOTKEY_PIN);
     int64_t now = esp_timer_get_time();
 
+    bool edge_pending = s_isr_edge_pending;
+    int64_t edge_us = s_isr_edge_us;
+    if (edge_pending) {
+        s_isr_edge_pending = false;
+    }
+
     if (level == 0) { /* Pressed (Active LOW) */
         if (!s_pressed) {
             s_pressed = true;
-            s_press_start_us = now;
+            s_press_start_us = (edge_pending && edge_us > 0 && edge_us <= now) ? edge_us : now;
             s_hold5_fired = false;
-            ESP_LOGI(TAG, "Hotkey GPIO%d pressed", (int)ACTIVE_HOTKEY_PIN);
         } else {
             int64_t held_ms = (now - s_press_start_us) / 1000LL;
             /* Fire SOS immediately at 5.0 s; defer HOLD_2S until release so 5s hold never toggles sleep! */
             if (!s_hold5_fired && held_ms >= 5000) {
                 s_hold5_fired = true;
                 s_click_count = 0;
-                ESP_LOGI(TAG, "Hotkey HOLD_5S (%lld ms) -> SOS", (long long)held_ms);
                 if (s_cb) s_cb(KX_HOTKEY_HOLD_5S, s_cb_ctx);
             }
         }
         return;
+    }
+
+    /* Fast tap that started on ISR falling edge and already released before first 15ms poll tick */
+    if (!s_pressed && edge_pending && edge_us > 0) {
+        s_click_count++;
+        s_last_release_us = now;
+        if (s_click_count >= 3) {
+            s_click_count = 0;
+            stop_poll_and_rearm_gpio_intr();
+            if (s_cb) s_cb(KX_HOTKEY_TRIPLE_CLICK, s_cb_ctx);
+            return;
+        }
     }
 
     /* Released */
@@ -129,39 +151,35 @@ static void hotkey_timer_cb(TimerHandle_t xTimer) {
             stop_poll_and_rearm_gpio_intr();
             return;
         }
-        if (held_ms >= 1800) {
+        if (held_ms >= 1500) {
             s_click_count = 0;
             stop_poll_and_rearm_gpio_intr();
-            ESP_LOGI(TAG, "Hotkey HOLD_2S (%lld ms) -> Toggle Sleep", (long long)held_ms);
             if (s_cb) s_cb(KX_HOTKEY_HOLD_2S, s_cb_ctx);
             return;
         }
-        if (held_ms >= 30 && held_ms < 800) {
+        if (held_ms >= 20 && held_ms < 1000) {
             s_click_count++;
             s_last_release_us = now;
             if (s_click_count >= 3) {
                 s_click_count = 0;
                 stop_poll_and_rearm_gpio_intr();
-                ESP_LOGI(TAG, "Hotkey TRIPLE_CLICK -> SOS");
                 if (s_cb) s_cb(KX_HOTKEY_TRIPLE_CLICK, s_cb_ctx);
                 return;
             }
         } else {
-            ESP_LOGI(TAG, "Hotkey released in dead-zone (%lld ms — hold <0.8s short or >=1.8s sleep)",
-                     (long long)held_ms);
+            /* Brief guard zone (1.0s..1.5s): ignore accidental ambiguous press */
             s_click_count = 0;
             stop_poll_and_rearm_gpio_intr();
             return;
         }
     }
 
-    /* Check multi-click timeout (450 ms) */
-    if (s_click_count > 0 && (now - s_last_release_us) >= 450000LL) {
+    /* Check multi-click timeout (400 ms) */
+    if (s_click_count > 0 && (now - s_last_release_us) >= 400000LL) {
         uint8_t clicks = s_click_count;
         s_click_count = 0;
         stop_poll_and_rearm_gpio_intr();
         if (clicks < 3 && s_cb) {
-            ESP_LOGI(TAG, "Hotkey SHORT_PRESS (clicks=%u)", (unsigned)clicks);
             s_cb(KX_HOTKEY_SHORT_PRESS, s_cb_ctx);
         }
     } else if (s_click_count == 0) {
@@ -173,9 +191,18 @@ static void IRAM_ATTR hotkey_isr_handler(void *arg) {
     (void)arg;
     /* Disable GPIO interrupt immediately so Light-Sleep LEVEL wakeup cannot storm ISR */
     gpio_intr_disable(ACTIVE_HOTKEY_PIN);
+    atomic_fetch_add_explicit(&s_hotkey_isr_cnt, 1U, memory_order_relaxed);
+    s_isr_edge_us = esp_timer_get_time();
+    s_isr_edge_pending = true;
     BaseType_t hp_woken = pdFALSE;
     if (s_poll_timer != NULL) {
-        xTimerStartFromISR(s_poll_timer, &hp_woken);
+        if (xTimerStartFromISR(s_poll_timer, &hp_woken) != pdPASS) {
+            /* Never leave Hotkey permanently locked out if timer command queue was full */
+            s_isr_edge_pending = false;
+            gpio_intr_enable(ACTIVE_HOTKEY_PIN);
+        }
+    } else {
+        gpio_intr_enable(ACTIVE_HOTKEY_PIN);
     }
     if (hp_woken == pdTRUE) {
         portYIELD_FROM_ISR();
@@ -200,12 +227,12 @@ esp_err_t kx_hotkey_init(kx_hotkey_cb_t cb, void *user_ctx) {
     if (err != ESP_OK) return err;
 
     if (s_poll_timer == NULL) {
-        s_poll_timer = xTimerCreate("kx_hotkey_tmr", pdMS_TO_TICKS(25), pdTRUE, NULL, hotkey_timer_cb);
+        s_poll_timer = xTimerCreate("kx_hotkey_tmr", pdMS_TO_TICKS(15), pdTRUE, NULL, hotkey_timer_cb);
         if (s_poll_timer == NULL) return ESP_ERR_NO_MEM;
     }
 
-    err = gpio_install_isr_service(0);
-    if (err != ESP_OK && err != ESP_ERR_INVALID_STATE) {
+    err = kx_board_ensure_gpio_isr_service();
+    if (err != ESP_OK) {
         return err;
     }
     err = gpio_isr_handler_add(ACTIVE_HOTKEY_PIN, hotkey_isr_handler, NULL);
@@ -225,6 +252,10 @@ esp_err_t kx_hotkey_init(kx_hotkey_cb_t cb, void *user_ctx) {
         }
     }
     return err;
+}
+
+uint32_t kx_hotkey_get_isr_count(void) {
+    return (uint32_t)atomic_load_explicit(&s_hotkey_isr_cnt, memory_order_relaxed);
 }
 
 void kx_hotkey_set_light_sleep_wakeup(bool enable) {

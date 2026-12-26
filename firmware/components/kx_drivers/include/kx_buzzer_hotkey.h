@@ -38,6 +38,11 @@ esp_err_t kx_hotkey_init(kx_hotkey_cb_t cb, void *user_ctx);
  */
 void kx_hotkey_set_light_sleep_wakeup(bool enable);
 
+/**
+ * @brief Return total number of falling-edge interrupts observed on the Hotkey GPIO (diagnostics).
+ */
+uint32_t kx_hotkey_get_isr_count(void);
+
 #ifdef __cplusplus
 }
 #endif

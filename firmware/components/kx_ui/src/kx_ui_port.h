@@ -39,6 +39,9 @@ void kx_ui_port_swallow_touch_until_release(uint32_t max_ms);
 /** Get active LVGL display handle */
 lv_display_t *kx_ui_port_get_display(void);
 
+/** Run a 5-second interactive I2C1 + TP_INT diagnostic (must be called from ui_task, Single-Owner I2C1) */
+void kx_ui_port_run_touch_diag(void);
+
 #ifdef __cplusplus
 }
 #endif

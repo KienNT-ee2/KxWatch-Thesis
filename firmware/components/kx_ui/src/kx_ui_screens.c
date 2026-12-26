@@ -11,6 +11,7 @@
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "kx_net_config.h"
+#include "kx_pipeline.h"
 #include "kx_sys_fsm.h"
 #include "lvgl.h"
 
@@ -165,18 +166,46 @@ static lv_obj_t *s_wf_spo2_val = NULL;
 static lv_obj_t *s_wf_temp_val = NULL;
 static hold_btn_t s_hb_start_sleep;
 
-/* Page 2: Live Vitals + HR Sparkline */
-static lv_obj_t *s_vit_sqi_badge = NULL;
-static lv_obj_t *s_vit_sqi_lbl = NULL;
-static lv_obj_t *s_vit_hr_val = NULL;
-static lv_obj_t *s_vit_hr_st = NULL;
-static lv_obj_t *s_vit_spo2_val = NULL;
-static lv_obj_t *s_vit_spo2_st = NULL;
-static lv_obj_t *s_vit_temp_val = NULL;
-static lv_obj_t *s_vit_wear_val = NULL;
-static lv_obj_t *s_vit_a3_lbl = NULL;
-static lv_obj_t *s_vit_chart = NULL;
-static lv_chart_series_t *s_vit_hr_ser = NULL;
+/* Page 1 (Tab 2): Health Measure Function List */
+static lv_obj_t *s_menu_wear_lbl = NULL;
+static lv_obj_t *s_menu_hr_val = NULL;
+static lv_obj_t *s_menu_spo2_val = NULL;
+static lv_obj_t *s_menu_temp_val = NULL;
+
+/* Dedicated Measurement Screen 1: Live Heart Rate */
+static lv_obj_t *s_scr_meas_hr = NULL;
+static lv_obj_t *s_mhr_sqi_badge = NULL;
+static lv_obj_t *s_mhr_sqi_lbl = NULL;
+static lv_obj_t *s_mhr_val = NULL;
+static lv_obj_t *s_mhr_status = NULL;
+static lv_obj_t *s_mhr_meta = NULL;
+static lv_obj_t *s_mhr_chart = NULL;
+static lv_chart_series_t *s_mhr_ser = NULL;
+
+/* Dedicated Measurement Screen 2: On-Demand 15s SpO2 Spot-Check */
+static lv_obj_t *s_scr_meas_spo2 = NULL;
+static lv_obj_t *s_msp_sqi_badge = NULL;
+static lv_obj_t *s_msp_sqi_lbl = NULL;
+static lv_obj_t *s_msp_arc = NULL;
+static lv_obj_t *s_msp_val = NULL;
+static lv_obj_t *s_msp_unit = NULL;
+static lv_obj_t *s_msp_info_card = NULL;
+static lv_obj_t *s_msp_status = NULL;
+static lv_obj_t *s_msp_meta = NULL;
+static lv_obj_t *s_msp_done_lbl = NULL;
+static lv_obj_t *s_msp_retry_btn = NULL;
+static lv_obj_t *s_msp_retry_lbl = NULL;
+
+/* Dedicated Measurement Screen 3: Live Body Temp (TMP117 4Hz, PPG Isolated + IR Wear Probe) */
+static lv_obj_t *s_scr_meas_temp = NULL;
+static lv_obj_t *s_mtp_val = NULL;
+static lv_obj_t *s_mtp_status = NULL;
+static lv_obj_t *s_mtp_meta = NULL;
+static lv_obj_t *s_mtp_chart = NULL;
+static lv_chart_series_t *s_mtp_ser = NULL;
+static int16_t s_mtp_ref_x100 = KX_INVALID_I16;
+static int64_t s_mtp_ref_us = 0;
+static bool s_mtp_warming = false;
 
 /* Page 3: Sync & Device Controls */
 static lv_obj_t *s_dev_id_lbl = NULL;
@@ -279,6 +308,51 @@ static void on_dismiss_sos_confirmed(void) {
     ESP_LOGI(TAG, "UI SOS overlay dismissed");
     hold_btn_reset(&s_hb_dismiss_sos);
     s_sos_dismissed = true;
+}
+
+static void clear_chart_series(lv_obj_t *chart, lv_chart_series_t *ser, uint16_t n) {
+    if (chart == NULL || ser == NULL) return;
+    for (uint16_t i = 0; i < n; i++) {
+        lv_chart_set_next_value(chart, ser, LV_CHART_POINT_NONE);
+    }
+    lv_chart_refresh(chart);
+}
+
+static void on_open_meas_hr_cb(lv_event_t *e) {
+    (void)e;
+    ESP_LOGI(TAG, "Tab 2 -> Opening Dedicated HEART RATE mode");
+    clear_chart_series(s_mhr_chart, s_mhr_ser, 20);
+    kx_pipeline_set_meas_mode(KX_MEAS_MODE_HR);
+    kx_ui_screens_show(KX_UI_VIEW_MEAS_HR);
+}
+
+static void on_open_meas_spo2_cb(lv_event_t *e) {
+    (void)e;
+    ESP_LOGI(TAG, "Tab 2 -> Starting On-Demand 15s SpO2 spot-check");
+    kx_pipeline_start_spo2_spot();
+    kx_ui_screens_show(KX_UI_VIEW_MEAS_SPO2);
+}
+
+static void on_spo2_remeasure_cb(lv_event_t *e) {
+    (void)e;
+    ESP_LOGI(TAG, "SpO2 Screen -> Re-measure 15s spot-check");
+    kx_pipeline_start_spo2_spot();
+}
+
+static void on_open_meas_temp_cb(lv_event_t *e) {
+    (void)e;
+    ESP_LOGI(TAG, "Tab 2 -> Opening Dedicated BODY TEMP mode (TMP117 4Hz + IR Wear Probe)");
+    s_mtp_ref_x100 = KX_INVALID_I16;
+    s_mtp_ref_us = 0;
+    s_mtp_warming = false;
+    clear_chart_series(s_mtp_chart, s_mtp_ser, 20);
+    kx_pipeline_set_meas_mode(KX_MEAS_MODE_TEMP);
+    kx_ui_screens_show(KX_UI_VIEW_MEAS_TEMP);
+}
+
+static void on_meas_back_cb(lv_event_t *e) {
+    (void)e;
+    kx_ui_screens_exit_meas_mode();
 }
 
 static void on_tile_changed_cb(lv_event_t *e) {
@@ -440,111 +514,108 @@ static void build_active_screen(void) {
                     &lv_font_montserrat_14, "HOLD 1s  •  START SLEEP",
                     on_start_sleep_confirmed);
 
-    /* ---------- PAGE 1: LIVE VITALS + HR SPARKLINE ---------- */
-    lv_obj_t *vit_hdr = lv_label_create(t1);
-    lv_label_set_text(vit_hdr, "LIVE VITALS");
-    lv_obj_set_pos(vit_hdr, 14, 15);
-    lv_obj_set_style_text_font(vit_hdr, &lv_font_montserrat_14, 0);
-    lv_obj_set_style_text_color(vit_hdr, C_CYAN, 0);
+    /* ---------- PAGE 1 (TAB 2): HEALTH MEASURE FUNCTION LIST ---------- */
+    lv_obj_t *m_hdr = lv_label_create(t1);
+    lv_label_set_text(m_hdr, "HEALTH MEASURE");
+    lv_obj_set_pos(m_hdr, 14, 15);
+    lv_obj_set_style_text_font(m_hdr, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(m_hdr, C_CYAN, 0);
 
-    s_vit_sqi_badge = lv_obj_create(t1);
-    lv_obj_set_size(s_vit_sqi_badge, 76, 22);
-    lv_obj_align(s_vit_sqi_badge, LV_ALIGN_TOP_RIGHT, -14, 12);
-    lv_obj_set_scrollable(s_vit_sqi_badge, false);
-    lv_obj_set_style_pad_all(s_vit_sqi_badge, 0, 0);
-    lv_obj_set_style_radius(s_vit_sqi_badge, 11, 0);
-    lv_obj_set_style_border_width(s_vit_sqi_badge, 0, 0);
-    lv_obj_set_style_bg_color(s_vit_sqi_badge, C_BORDER, 0);
-    s_vit_sqi_lbl = lv_label_create(s_vit_sqi_badge);
-    lv_label_set_text(s_vit_sqi_lbl, "SQI --");
-    lv_obj_set_style_text_font(s_vit_sqi_lbl, &lv_font_montserrat_12, 0);
-    lv_obj_set_style_text_color(s_vit_sqi_lbl, C_TEXT, 0);
-    lv_obj_center(s_vit_sqi_lbl);
+    s_menu_wear_lbl = lv_label_create(t1);
+    lv_label_set_text(s_menu_wear_lbl, "OFF WRIST");
+    lv_obj_align(s_menu_wear_lbl, LV_ALIGN_TOP_RIGHT, -14, 16);
+    lv_obj_set_style_text_font(s_menu_wear_lbl, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(s_menu_wear_lbl, C_MUTED, 0);
 
-    /* Large HR Card */
-    lv_obj_t *v_hr_c = make_card(t1, 12, 40, 104, 78, 14, C_RED);
-    lv_obj_t *vh_t = lv_label_create(v_hr_c);
-    lv_label_set_text(vh_t, "HEART RATE");
-    lv_obj_set_style_text_font(vh_t, &lv_font_montserrat_12, 0);
-    lv_obj_set_style_text_color(vh_t, C_RED, 0);
-    lv_obj_align(vh_t, LV_ALIGN_TOP_MID, 0, 7);
-    s_vit_hr_val = lv_label_create(v_hr_c);
-    lv_label_set_text(s_vit_hr_val, "--");
-    lv_obj_set_style_text_font(s_vit_hr_val, &lv_font_montserrat_28, 0);
-    lv_obj_set_style_text_color(s_vit_hr_val, C_TEXT, 0);
-    lv_obj_align(s_vit_hr_val, LV_ALIGN_CENTER, 0, 3);
-    s_vit_hr_st = lv_label_create(v_hr_c);
-    lv_label_set_text(s_vit_hr_st, "WAITING");
-    lv_obj_set_style_text_font(s_vit_hr_st, &lv_font_montserrat_12, 0);
-    lv_obj_set_style_text_color(s_vit_hr_st, C_MUTED, 0);
-    lv_obj_align(s_vit_hr_st, LV_ALIGN_BOTTOM_MID, 0, -5);
+    /* Item 1: Live Heart Rate (y = 44..106) */
+    lv_obj_t *btn_mhr = lv_button_create(t1);
+    lv_obj_set_pos(btn_mhr, 12, 44);
+    lv_obj_set_size(btn_mhr, 216, 62);
+    lv_obj_set_style_pad_all(btn_mhr, 0, 0);
+    lv_obj_set_style_radius(btn_mhr, 14, 0);
+    lv_obj_set_style_bg_color(btn_mhr, C_CARD, 0);
+    lv_obj_set_style_bg_color(btn_mhr, lv_color_hex(0x231726), LV_STATE_PRESSED);
+    lv_obj_set_style_border_width(btn_mhr, 2, 0);
+    lv_obj_set_style_border_color(btn_mhr, C_RED, 0);
+    lv_obj_add_event_cb(btn_mhr, on_open_meas_hr_cb, LV_EVENT_CLICKED, NULL);
 
-    /* Large SpO2 Card */
-    lv_obj_t *v_sp_c = make_card(t1, 124, 40, 104, 78, 14, C_CYAN);
-    lv_obj_t *vs_t = lv_label_create(v_sp_c);
-    lv_label_set_text(vs_t, "OXYGEN");
-    lv_obj_set_style_text_font(vs_t, &lv_font_montserrat_12, 0);
-    lv_obj_set_style_text_color(vs_t, C_CYAN, 0);
-    lv_obj_align(vs_t, LV_ALIGN_TOP_MID, 0, 7);
-    s_vit_spo2_val = lv_label_create(v_sp_c);
-    lv_label_set_text(s_vit_spo2_val, "--");
-    lv_obj_set_style_text_font(s_vit_spo2_val, &lv_font_montserrat_28, 0);
-    lv_obj_set_style_text_color(s_vit_spo2_val, C_TEXT, 0);
-    lv_obj_align(s_vit_spo2_val, LV_ALIGN_CENTER, 0, 3);
-    s_vit_spo2_st = lv_label_create(v_sp_c);
-    lv_label_set_text(s_vit_spo2_st, "SpO2 %");
-    lv_obj_set_style_text_font(s_vit_spo2_st, &lv_font_montserrat_12, 0);
-    lv_obj_set_style_text_color(s_vit_spo2_st, C_MUTED, 0);
-    lv_obj_align(s_vit_spo2_st, LV_ALIGN_BOTTOM_MID, 0, -5);
+    lv_obj_t *mhr_t = lv_label_create(btn_mhr);
+    lv_label_set_text(mhr_t, "1. HEART RATE");
+    lv_obj_set_pos(mhr_t, 12, 11);
+    lv_obj_set_style_text_font(mhr_t, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(mhr_t, C_RED, 0);
 
-    /* Temp & Wear/ML Row (y = 126..182) */
-    lv_obj_t *v_tp_c = make_card(t1, 12, 126, 104, 56, 12, C_AMBER);
-    lv_obj_t *vt_t = lv_label_create(v_tp_c);
-    lv_label_set_text(vt_t, "SKIN TEMP");
-    lv_obj_set_style_text_font(vt_t, &lv_font_montserrat_12, 0);
-    lv_obj_set_style_text_color(vt_t, C_AMBER, 0);
-    lv_obj_align(vt_t, LV_ALIGN_TOP_MID, 0, 6);
-    s_vit_temp_val = lv_label_create(v_tp_c);
-    lv_label_set_text(s_vit_temp_val, "--.- C");
-    lv_obj_set_style_text_font(s_vit_temp_val, &lv_font_montserrat_20, 0);
-    lv_obj_set_style_text_color(s_vit_temp_val, C_TEXT, 0);
-    lv_obj_align(s_vit_temp_val, LV_ALIGN_BOTTOM_MID, 0, -6);
+    lv_obj_t *mhr_s = lv_label_create(btn_mhr);
+    lv_label_set_text(mhr_s, "Live BPM & Trend");
+    lv_obj_set_pos(mhr_s, 12, 34);
+    lv_obj_set_style_text_font(mhr_s, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(mhr_s, C_MUTED, 0);
 
-    lv_obj_t *v_wr_c = make_card(t1, 124, 126, 104, 56, 12, C_BORDER);
-    s_vit_wear_val = lv_label_create(v_wr_c);
-    lv_label_set_text(s_vit_wear_val, "OFF WRIST");
-    lv_obj_set_style_text_font(s_vit_wear_val, &lv_font_montserrat_14, 0);
-    lv_obj_set_style_text_color(s_vit_wear_val, C_MUTED, 0);
-    lv_obj_align(s_vit_wear_val, LV_ALIGN_TOP_MID, 0, 10);
-    s_vit_a3_lbl = lv_label_create(v_wr_c);
-    lv_label_set_text(s_vit_a3_lbl, "ML: --");
-    lv_obj_set_style_text_font(s_vit_a3_lbl, &lv_font_montserrat_12, 0);
-    lv_obj_set_style_text_color(s_vit_a3_lbl, C_INDIGO, 0);
-    lv_obj_align(s_vit_a3_lbl, LV_ALIGN_BOTTOM_MID, 0, -8);
+    s_menu_hr_val = lv_label_create(btn_mhr);
+    lv_label_set_text(s_menu_hr_val, "-- >");
+    lv_obj_align(s_menu_hr_val, LV_ALIGN_RIGHT_MID, -12, 0);
+    lv_obj_set_style_text_font(s_menu_hr_val, &lv_font_montserrat_16, 0);
+    lv_obj_set_style_text_color(s_menu_hr_val, C_TEXT, 0);
 
-    /* HR Sparkline Chart Card (y = 190..256) */
-    lv_obj_t *v_ch_c = make_card(t1, 12, 190, 216, 66, 12, C_BORDER);
-    lv_obj_t *ch_lbl = lv_label_create(v_ch_c);
-    lv_label_set_text(ch_lbl, "HR TREND (BPM)");
-    lv_obj_set_style_text_font(ch_lbl, &lv_font_montserrat_12, 0);
-    lv_obj_set_style_text_color(ch_lbl, C_MUTED, 0);
-    lv_obj_set_pos(ch_lbl, 8, 4);
+    /* Item 2: Live SpO2 (y = 116..178) */
+    lv_obj_t *btn_msp = lv_button_create(t1);
+    lv_obj_set_pos(btn_msp, 12, 116);
+    lv_obj_set_size(btn_msp, 216, 62);
+    lv_obj_set_style_pad_all(btn_msp, 0, 0);
+    lv_obj_set_style_radius(btn_msp, 14, 0);
+    lv_obj_set_style_bg_color(btn_msp, C_CARD, 0);
+    lv_obj_set_style_bg_color(btn_msp, lv_color_hex(0x13283A), LV_STATE_PRESSED);
+    lv_obj_set_style_border_width(btn_msp, 2, 0);
+    lv_obj_set_style_border_color(btn_msp, C_CYAN, 0);
+    lv_obj_add_event_cb(btn_msp, on_open_meas_spo2_cb, LV_EVENT_CLICKED, NULL);
 
-    s_vit_chart = lv_chart_create(v_ch_c);
-    lv_obj_set_pos(s_vit_chart, 6, 18);
-    lv_obj_set_size(s_vit_chart, 204, 44);
-    lv_chart_set_type(s_vit_chart, LV_CHART_TYPE_LINE);
-    lv_chart_set_point_count(s_vit_chart, 16);
-    lv_chart_set_axis_range(s_vit_chart, LV_CHART_AXIS_PRIMARY_Y, 45, 130);
-    lv_obj_set_style_bg_opa(s_vit_chart, LV_OPA_TRANSP, 0);
-    lv_obj_set_style_border_width(s_vit_chart, 0, 0);
-    lv_obj_set_style_line_color(s_vit_chart, lv_color_hex(0x1E2D4A), LV_PART_MAIN);
-    lv_obj_set_style_size(s_vit_chart, 0, 0, LV_PART_INDICATOR);
-    lv_obj_set_style_line_width(s_vit_chart, 2, LV_PART_ITEMS);
-    s_vit_hr_ser = lv_chart_add_series(s_vit_chart, C_RED, LV_CHART_AXIS_PRIMARY_Y);
-    for (int i = 0; i < 16; i++) {
-        lv_chart_set_next_value(s_vit_chart, s_vit_hr_ser, LV_CHART_POINT_NONE);
-    }
+    lv_obj_t *msp_t = lv_label_create(btn_msp);
+    lv_label_set_text(msp_t, "2. BLOOD OXYGEN");
+    lv_obj_set_pos(msp_t, 12, 11);
+    lv_obj_set_style_text_font(msp_t, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(msp_t, C_CYAN, 0);
+
+    lv_obj_t *msp_s = lv_label_create(btn_msp);
+    lv_label_set_text(msp_s, "Tap to measure (15s)");
+    lv_obj_set_pos(msp_s, 12, 34);
+    lv_obj_set_style_text_font(msp_s, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(msp_s, C_MUTED, 0);
+
+    s_menu_spo2_val = lv_label_create(btn_msp);
+    lv_label_set_text(s_menu_spo2_val, "--% >");
+    lv_obj_align(s_menu_spo2_val, LV_ALIGN_RIGHT_MID, -12, 0);
+    lv_obj_set_style_text_font(s_menu_spo2_val, &lv_font_montserrat_16, 0);
+    lv_obj_set_style_text_color(s_menu_spo2_val, C_TEXT, 0);
+
+    /* Item 3: Live Body Temp (y = 188..250) */
+    lv_obj_t *btn_mtp = lv_button_create(t1);
+    lv_obj_set_pos(btn_mtp, 12, 188);
+    lv_obj_set_size(btn_mtp, 216, 62);
+    lv_obj_set_style_pad_all(btn_mtp, 0, 0);
+    lv_obj_set_style_radius(btn_mtp, 14, 0);
+    lv_obj_set_style_bg_color(btn_mtp, C_CARD, 0);
+    lv_obj_set_style_bg_color(btn_mtp, lv_color_hex(0x2A2315), LV_STATE_PRESSED);
+    lv_obj_set_style_border_width(btn_mtp, 2, 0);
+    lv_obj_set_style_border_color(btn_mtp, C_AMBER, 0);
+    lv_obj_add_event_cb(btn_mtp, on_open_meas_temp_cb, LV_EVENT_CLICKED, NULL);
+
+    lv_obj_t *mtp_t = lv_label_create(btn_mtp);
+    lv_label_set_text(mtp_t, "3. BODY TEMP");
+    lv_obj_set_pos(mtp_t, 12, 11);
+    lv_obj_set_style_text_font(mtp_t, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(mtp_t, C_AMBER, 0);
+
+    lv_obj_t *mtp_s = lv_label_create(btn_mtp);
+    lv_label_set_text(mtp_s, "TMP117 4Hz (Isolated)");
+    lv_obj_set_pos(mtp_s, 12, 34);
+    lv_obj_set_style_text_font(mtp_s, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(mtp_s, C_MUTED, 0);
+
+    s_menu_temp_val = lv_label_create(btn_mtp);
+    lv_label_set_text(s_menu_temp_val, "--.- >");
+    lv_obj_align(s_menu_temp_val, LV_ALIGN_RIGHT_MID, -12, 0);
+    lv_obj_set_style_text_font(s_menu_temp_val, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(s_menu_temp_val, C_TEXT, 0);
 
     /* ---------- PAGE 2: SYNC & DEVICE ---------- */
     lv_obj_t *dev_hdr = lv_label_create(t2);
@@ -854,6 +925,257 @@ static void build_portal_screen(void) {
     lv_obj_center(le);
 }
 
+/* Helper to build consistent top bar with < BACK button for dedicated measurement screens */
+static lv_obj_t *make_meas_topbar(lv_obj_t *scr, const char *title, lv_color_t title_col) {
+    lv_obj_t *btn_bk = lv_button_create(scr);
+    lv_obj_set_pos(btn_bk, 10, 10);
+    lv_obj_set_size(btn_bk, 64, 30);
+    lv_obj_set_style_pad_all(btn_bk, 0, 0);
+    lv_obj_set_style_radius(btn_bk, 15, 0);
+    lv_obj_set_style_bg_color(btn_bk, C_CARD, 0);
+    lv_obj_set_style_border_width(btn_bk, 1, 0);
+    lv_obj_set_style_border_color(btn_bk, C_BORDER, 0);
+    lv_obj_add_event_cb(btn_bk, on_meas_back_cb, LV_EVENT_CLICKED, NULL);
+    lv_obj_t *lbk = lv_label_create(btn_bk);
+    lv_label_set_text(lbk, LV_SYMBOL_LEFT " BACK");
+    lv_obj_set_style_text_font(lbk, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(lbk, C_TEXT, 0);
+    lv_obj_center(lbk);
+
+    lv_obj_t *lbl = lv_label_create(scr);
+    lv_label_set_text(lbl, title);
+    lv_obj_set_style_text_font(lbl, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(lbl, title_col, 0);
+    lv_obj_align(lbl, LV_ALIGN_TOP_MID, 6, 17);
+    return btn_bk;
+}
+
+static void build_meas_hr_screen(void) {
+    s_scr_meas_hr = lv_obj_create(NULL);
+    lv_obj_set_style_bg_color(s_scr_meas_hr, C_BG, 0);
+    lv_obj_set_style_bg_opa(s_scr_meas_hr, LV_OPA_COVER, 0);
+    lv_obj_set_scrollable(s_scr_meas_hr, false);
+
+    make_meas_topbar(s_scr_meas_hr, "HEART RATE", C_RED);
+
+    s_mhr_sqi_badge = lv_obj_create(s_scr_meas_hr);
+    lv_obj_set_size(s_mhr_sqi_badge, 58, 24);
+    lv_obj_align(s_mhr_sqi_badge, LV_ALIGN_TOP_RIGHT, -10, 13);
+    lv_obj_set_scrollable(s_mhr_sqi_badge, false);
+    lv_obj_set_style_pad_all(s_mhr_sqi_badge, 0, 0);
+    lv_obj_set_style_radius(s_mhr_sqi_badge, 12, 0);
+    lv_obj_set_style_border_width(s_mhr_sqi_badge, 0, 0);
+    lv_obj_set_style_bg_color(s_mhr_sqi_badge, C_BORDER, 0);
+    s_mhr_sqi_lbl = lv_label_create(s_mhr_sqi_badge);
+    lv_label_set_text(s_mhr_sqi_lbl, "SQI--");
+    lv_obj_set_style_text_font(s_mhr_sqi_lbl, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(s_mhr_sqi_lbl, C_TEXT, 0);
+    lv_obj_center(s_mhr_sqi_lbl);
+
+    /* Hero HR Card (y = 48..158) */
+    lv_obj_t *hero = make_card(s_scr_meas_hr, 12, 48, 216, 110, 16, C_RED);
+
+    s_mhr_val = lv_label_create(hero);
+    lv_label_set_text(s_mhr_val, "--");
+    lv_obj_set_style_text_font(s_mhr_val, &lv_font_montserrat_48, 0);
+    lv_obj_set_style_text_color(s_mhr_val, C_TEXT, 0);
+    lv_obj_align(s_mhr_val, LV_ALIGN_TOP_MID, -16, 10);
+
+    lv_obj_t *unit = lv_label_create(hero);
+    lv_label_set_text(unit, "BPM");
+    lv_obj_set_style_text_font(unit, &lv_font_montserrat_16, 0);
+    lv_obj_set_style_text_color(unit, C_RED, 0);
+    lv_obj_align(unit, LV_ALIGN_TOP_RIGHT, -22, 34);
+
+    s_mhr_status = lv_label_create(hero);
+    lv_label_set_text(s_mhr_status, "WEAR ON WRIST");
+    lv_obj_set_style_text_font(s_mhr_status, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(s_mhr_status, C_AMBER, 0);
+    lv_obj_align(s_mhr_status, LV_ALIGN_BOTTOM_MID, 0, -24);
+
+    s_mhr_meta = lv_label_create(hero);
+    lv_label_set_text(s_mhr_meta, "PI: --%  •  ACC: -- mg");
+    lv_obj_set_style_text_font(s_mhr_meta, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(s_mhr_meta, C_MUTED, 0);
+    lv_obj_align(s_mhr_meta, LV_ALIGN_BOTTOM_MID, 0, -6);
+
+    /* Live HR Trend Chart (y = 166..266) */
+    lv_obj_t *ch_card = make_card(s_scr_meas_hr, 12, 166, 216, 100, 14, C_BORDER);
+    lv_obj_t *ch_lbl = lv_label_create(ch_card);
+    lv_label_set_text(ch_lbl, "LIVE HR TREND (1 Hz)");
+    lv_obj_set_pos(ch_lbl, 10, 6);
+    lv_obj_set_style_text_font(ch_lbl, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(ch_lbl, C_MUTED, 0);
+
+    s_mhr_chart = lv_chart_create(ch_card);
+    lv_obj_set_pos(s_mhr_chart, 6, 22);
+    lv_obj_set_size(s_mhr_chart, 204, 72);
+    lv_chart_set_type(s_mhr_chart, LV_CHART_TYPE_LINE);
+    lv_chart_set_point_count(s_mhr_chart, 20);
+    lv_chart_set_axis_range(s_mhr_chart, LV_CHART_AXIS_PRIMARY_Y, 45, 140);
+    lv_obj_set_style_bg_opa(s_mhr_chart, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_mhr_chart, 0, 0);
+    lv_obj_set_style_line_color(s_mhr_chart, lv_color_hex(0x1E2D4A), LV_PART_MAIN);
+    lv_obj_set_style_size(s_mhr_chart, 0, 0, LV_PART_INDICATOR);
+    lv_obj_set_style_line_width(s_mhr_chart, 2, LV_PART_ITEMS);
+    s_mhr_ser = lv_chart_add_series(s_mhr_chart, C_RED, LV_CHART_AXIS_PRIMARY_Y);
+    clear_chart_series(s_mhr_chart, s_mhr_ser, 20);
+}
+
+static void build_meas_spo2_screen(void) {
+    s_scr_meas_spo2 = lv_obj_create(NULL);
+    lv_obj_set_style_bg_color(s_scr_meas_spo2, C_BG, 0);
+    lv_obj_set_style_bg_opa(s_scr_meas_spo2, LV_OPA_COVER, 0);
+    lv_obj_set_scrollable(s_scr_meas_spo2, false);
+
+    make_meas_topbar(s_scr_meas_spo2, "SpO2", C_CYAN);
+
+    s_msp_sqi_badge = lv_obj_create(s_scr_meas_spo2);
+    lv_obj_set_size(s_msp_sqi_badge, 58, 24);
+    lv_obj_align(s_msp_sqi_badge, LV_ALIGN_TOP_RIGHT, -10, 13);
+    lv_obj_set_scrollable(s_msp_sqi_badge, false);
+    lv_obj_set_style_pad_all(s_msp_sqi_badge, 0, 0);
+    lv_obj_set_style_radius(s_msp_sqi_badge, 12, 0);
+    lv_obj_set_style_border_width(s_msp_sqi_badge, 0, 0);
+    lv_obj_set_style_bg_color(s_msp_sqi_badge, C_BORDER, 0);
+    s_msp_sqi_lbl = lv_label_create(s_msp_sqi_badge);
+    lv_label_set_text(s_msp_sqi_lbl, "SQI--");
+    lv_obj_set_style_text_font(s_msp_sqi_lbl, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(s_msp_sqi_lbl, C_TEXT, 0);
+    lv_obj_center(s_msp_sqi_lbl);
+
+    /* Center SpO2 Progress / Result Arc Gauge (y = 46..180) */
+    s_msp_arc = lv_arc_create(s_scr_meas_spo2);
+    lv_obj_set_size(s_msp_arc, 136, 136);
+    lv_obj_align(s_msp_arc, LV_ALIGN_TOP_MID, 0, 46);
+    lv_arc_set_range(s_msp_arc, 0, 100);
+    lv_arc_set_bg_angles(s_msp_arc, 0, 360);
+    lv_arc_set_rotation(s_msp_arc, 270);
+    lv_arc_set_value(s_msp_arc, 0);
+    lv_obj_remove_style(s_msp_arc, NULL, LV_PART_KNOB);
+    lv_obj_set_clickable(s_msp_arc, false);
+    lv_obj_set_style_arc_width(s_msp_arc, 9, LV_PART_MAIN);
+    lv_obj_set_style_arc_width(s_msp_arc, 9, LV_PART_INDICATOR);
+    lv_obj_set_style_arc_color(s_msp_arc, C_CARD, LV_PART_MAIN);
+    lv_obj_set_style_arc_color(s_msp_arc, C_CYAN, LV_PART_INDICATOR);
+
+    s_msp_val = lv_label_create(s_scr_meas_spo2);
+    lv_label_set_text(s_msp_val, "15s");
+    lv_obj_set_style_text_font(s_msp_val, &lv_font_montserrat_48, 0);
+    lv_obj_set_style_text_color(s_msp_val, C_TEXT, 0);
+    lv_obj_align(s_msp_val, LV_ALIGN_TOP_MID, 0, 78);
+
+    s_msp_unit = lv_label_create(s_scr_meas_spo2);
+    lv_label_set_text(s_msp_unit, "MEASURING");
+    lv_obj_set_style_text_font(s_msp_unit, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(s_msp_unit, C_CYAN, 0);
+    lv_obj_align(s_msp_unit, LV_ALIGN_TOP_MID, 0, 134);
+
+    /* Measuring Guidance Card (visible while MEASURING / HOLD_STILL, y = 192..262) */
+    s_msp_info_card = make_card(s_scr_meas_spo2, 12, 192, 216, 70, 14, C_BORDER);
+    s_msp_status = lv_label_create(s_msp_info_card);
+    lv_label_set_text(s_msp_status, "HOLD WRIST STILL...");
+    lv_obj_set_style_text_font(s_msp_status, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(s_msp_status, C_CYAN, 0);
+    lv_obj_align(s_msp_status, LV_ALIGN_TOP_MID, 0, 12);
+
+    s_msp_meta = lv_label_create(s_msp_info_card);
+    lv_label_set_text(s_msp_meta, "COH:--%  ACC:--mg  n:0");
+    lv_obj_set_style_text_font(s_msp_meta, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(s_msp_meta, C_MUTED, 0);
+    lv_obj_align(s_msp_meta, LV_ALIGN_BOTTOM_MID, 0, -10);
+
+    /* Result Summary + RE-MEASURE Button (visible when DONE / FAILED) */
+    s_msp_done_lbl = lv_label_create(s_scr_meas_spo2);
+    lv_label_set_text(s_msp_done_lbl, "DONE  •  NORMAL");
+    lv_obj_set_style_text_font(s_msp_done_lbl, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(s_msp_done_lbl, C_GREEN, 0);
+    lv_obj_align(s_msp_done_lbl, LV_ALIGN_TOP_MID, 0, 190);
+    lv_obj_set_hidden(s_msp_done_lbl, true);
+
+    s_msp_retry_btn = lv_button_create(s_scr_meas_spo2);
+    lv_obj_set_pos(s_msp_retry_btn, 28, 218);
+    lv_obj_set_size(s_msp_retry_btn, 184, 42);
+    lv_obj_set_style_radius(s_msp_retry_btn, 21, 0);
+    lv_obj_set_style_bg_color(s_msp_retry_btn, lv_color_hex(0x14334A), 0);
+    lv_obj_set_style_border_width(s_msp_retry_btn, 2, 0);
+    lv_obj_set_style_border_color(s_msp_retry_btn, C_CYAN, 0);
+    lv_obj_add_event_cb(s_msp_retry_btn, on_spo2_remeasure_cb, LV_EVENT_CLICKED, NULL);
+    s_msp_retry_lbl = lv_label_create(s_msp_retry_btn);
+    lv_label_set_text(s_msp_retry_lbl, LV_SYMBOL_REFRESH "  RE-MEASURE");
+    lv_obj_set_style_text_font(s_msp_retry_lbl, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(s_msp_retry_lbl, C_TEXT, 0);
+    lv_obj_center(s_msp_retry_lbl);
+    lv_obj_set_hidden(s_msp_retry_btn, true);
+}
+
+static void build_meas_temp_screen(void) {
+    s_scr_meas_temp = lv_obj_create(NULL);
+    lv_obj_set_style_bg_color(s_scr_meas_temp, C_BG, 0);
+    lv_obj_set_style_bg_opa(s_scr_meas_temp, LV_OPA_COVER, 0);
+    lv_obj_set_scrollable(s_scr_meas_temp, false);
+
+    make_meas_topbar(s_scr_meas_temp, "BODY TEMP", C_AMBER);
+
+    /* Green badge highlighting MAX30102 LED hardware shutdown for clean thermal isolation */
+    lv_obj_t *iso_b = lv_obj_create(s_scr_meas_temp);
+    lv_obj_set_size(iso_b, 60, 24);
+    lv_obj_align(iso_b, LV_ALIGN_TOP_RIGHT, -10, 13);
+    lv_obj_set_scrollable(iso_b, false);
+    lv_obj_set_style_pad_all(iso_b, 0, 0);
+    lv_obj_set_style_radius(iso_b, 12, 0);
+    lv_obj_set_style_border_width(iso_b, 0, 0);
+    lv_obj_set_style_bg_color(iso_b, C_GREEN, 0);
+    lv_obj_t *iso_l = lv_label_create(iso_b);
+    lv_label_set_text(iso_l, "4Hz ISO");
+    lv_obj_set_style_text_font(iso_l, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(iso_l, C_BG, 0);
+    lv_obj_center(iso_l);
+
+    /* Hero Temp Card (y = 48..158) */
+    lv_obj_t *hero = make_card(s_scr_meas_temp, 12, 48, 216, 110, 16, C_AMBER);
+
+    s_mtp_val = lv_label_create(hero);
+    lv_label_set_text(s_mtp_val, "--.--");
+    lv_obj_set_style_text_font(s_mtp_val, &lv_font_montserrat_48, 0);
+    lv_obj_set_style_text_color(s_mtp_val, C_TEXT, 0);
+    lv_obj_align(s_mtp_val, LV_ALIGN_TOP_MID, 0, 8);
+
+    s_mtp_status = lv_label_create(hero);
+    lv_label_set_text(s_mtp_status, "WEAR ON WRIST");
+    lv_obj_set_style_text_font(s_mtp_status, &lv_font_montserrat_14, 0);
+    lv_obj_set_style_text_color(s_mtp_status, C_AMBER, 0);
+    lv_obj_align(s_mtp_status, LV_ALIGN_BOTTOM_MID, 0, -24);
+
+    s_mtp_meta = lv_label_create(hero);
+    lv_label_set_text(s_mtp_meta, "deg C  •  TMP117 4Hz Isolated");
+    lv_obj_set_style_text_font(s_mtp_meta, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(s_mtp_meta, C_MUTED, 0);
+    lv_obj_align(s_mtp_meta, LV_ALIGN_BOTTOM_MID, 0, -6);
+
+    /* Live Temp Trend Chart (y = 166..266) */
+    lv_obj_t *ch_card = make_card(s_scr_meas_temp, 12, 166, 216, 100, 14, C_BORDER);
+    lv_obj_t *ch_lbl = lv_label_create(ch_card);
+    lv_label_set_text(ch_lbl, "LIVE TEMP TREND (24-40 C)");
+    lv_obj_set_pos(ch_lbl, 10, 6);
+    lv_obj_set_style_text_font(ch_lbl, &lv_font_montserrat_12, 0);
+    lv_obj_set_style_text_color(ch_lbl, C_MUTED, 0);
+
+    s_mtp_chart = lv_chart_create(ch_card);
+    lv_obj_set_pos(s_mtp_chart, 6, 22);
+    lv_obj_set_size(s_mtp_chart, 204, 72);
+    lv_chart_set_type(s_mtp_chart, LV_CHART_TYPE_LINE);
+    lv_chart_set_point_count(s_mtp_chart, 20);
+    lv_chart_set_axis_range(s_mtp_chart, LV_CHART_AXIS_PRIMARY_Y, 240, 400); /* x10 deg C */
+    lv_obj_set_style_bg_opa(s_mtp_chart, LV_OPA_TRANSP, 0);
+    lv_obj_set_style_border_width(s_mtp_chart, 0, 0);
+    lv_obj_set_style_line_color(s_mtp_chart, lv_color_hex(0x1E2D4A), LV_PART_MAIN);
+    lv_obj_set_style_size(s_mtp_chart, 0, 0, LV_PART_INDICATOR);
+    lv_obj_set_style_line_width(s_mtp_chart, 2, LV_PART_ITEMS);
+    s_mtp_ser = lv_chart_add_series(s_mtp_chart, C_AMBER, LV_CHART_AXIS_PRIMARY_Y);
+    clear_chart_series(s_mtp_chart, s_mtp_ser, 20);
+}
+
 /* ============================================================================
  * Public API
  * ============================================================================ */
@@ -864,6 +1186,9 @@ void kx_ui_screens_init(void) {
     build_sync_screen();
     build_sos_screen();
     build_portal_screen();
+    build_meas_hr_screen();
+    build_meas_spo2_screen();
+    build_meas_temp_screen();
     s_cur_view = KX_UI_VIEW_ACTIVE;
     lv_screen_load(s_scr_active);
 }
@@ -892,6 +1217,15 @@ void kx_ui_screens_show(kx_ui_view_t view) {
     case KX_UI_VIEW_PORTAL:
         lv_screen_load(s_scr_portal);
         break;
+    case KX_UI_VIEW_MEAS_HR:
+        lv_screen_load(s_scr_meas_hr);
+        break;
+    case KX_UI_VIEW_MEAS_SPO2:
+        lv_screen_load(s_scr_meas_spo2);
+        break;
+    case KX_UI_VIEW_MEAS_TEMP:
+        lv_screen_load(s_scr_meas_temp);
+        break;
     case KX_UI_VIEW_ACTIVE:
     default:
         hold_btn_reset(&s_hb_start_sleep);
@@ -899,6 +1233,13 @@ void kx_ui_screens_show(kx_ui_view_t view) {
         lv_screen_load(s_scr_active);
         break;
     }
+}
+
+void kx_ui_screens_exit_meas_mode(void) {
+    ESP_LOGI(TAG, "Exiting dedicated measurement screen -> restoring NORMAL sensor mode");
+    kx_pipeline_cancel_spo2_spot();
+    kx_pipeline_set_meas_mode(KX_MEAS_MODE_NORMAL);
+    kx_ui_screens_show(KX_UI_VIEW_ACTIVE);
 }
 
 kx_ui_view_t kx_ui_screens_current_view(void) {
@@ -966,53 +1307,202 @@ void kx_ui_screens_update(const kx_ui_model_t *m) {
     lv_label_set_text_fmt(s_wf_bat_lbl, "%u%% %s", (unsigned)m->bat_pct, bat_icon_for_pct(m->bat_pct));
     lv_obj_set_style_text_color(s_wf_bat_lbl, bat_col, 0);
 
-    /* 3. Vitals (Page 0 & Page 1) */
+    /* 3. Vitals (Page 0 Watchface + Tab 2 Menu + 3 Dedicated Measurement Screens) */
+    lv_label_set_text(s_menu_wear_lbl, wearing ? "ON WRIST" : "OFF WRIST");
+    lv_obj_set_style_text_color(s_menu_wear_lbl, wearing ? C_GREEN : C_MUTED, 0);
+
+    lv_color_t sqi_col = (m->ppg_sqi >= 70) ? C_GREEN : (m->ppg_sqi >= 40 ? C_AMBER : C_BORDER);
+    lv_color_t sqi_txt = (m->ppg_sqi >= 40) ? C_BG : C_TEXT;
+
     if (m->hr_x10 != KX_INVALID_U16 && m->hr_x10 > 0) {
         unsigned hr_int = (unsigned)((m->hr_x10 + 5U) / 10U);
         lv_label_set_text_fmt(s_wf_hr_val, "%u", hr_int);
-        lv_label_set_text_fmt(s_vit_hr_val, "%u", hr_int);
-        lv_label_set_text(s_vit_hr_st, (m->epoch_flags & KX_FLAG_HR_VALID) ? "LOCKED" : "ESTIMATE");
+        lv_label_set_text_fmt(s_menu_hr_val, "%u >", hr_int);
+        lv_label_set_text_fmt(s_mhr_val, "%u", hr_int);
+        if (m->acc_dyn_mg >= 140U || m->ppg_sqi < 60U) {
+            lv_label_set_text(s_mhr_status, "HOLDING  •  MOTION");
+            lv_obj_set_style_text_color(s_mhr_status, C_AMBER, 0);
+        } else if (m->acc_dyn_mg >= 65U) {
+            lv_label_set_text(s_mhr_status, m->motion_masked ? "MOTION MASKED" : "TRACKING  •  MOVING");
+            lv_obj_set_style_text_color(s_mhr_status, C_AMBER, 0);
+        } else {
+            lv_label_set_text(s_mhr_status, "LOCKED  •  STEADY");
+            lv_obj_set_style_text_color(s_mhr_status, C_GREEN, 0);
+        }
     } else {
         lv_label_set_text(s_wf_hr_val, "--");
-        lv_label_set_text(s_vit_hr_val, "--");
-        lv_label_set_text(s_vit_hr_st, wearing ? "ACQUIRING" : "NO WRIST");
+        lv_label_set_text(s_menu_hr_val, "-- >");
+        lv_label_set_text(s_mhr_val, "--");
+        if (!wearing) {
+            lv_label_set_text(s_mhr_status, "WEAR ON WRIST");
+            lv_obj_set_style_text_color(s_mhr_status, C_MUTED, 0);
+        } else if (m->saturated) {
+            lv_label_set_text(s_mhr_status, "ADJUSTING LED...");
+            lv_obj_set_style_text_color(s_mhr_status, C_AMBER, 0);
+        } else if (m->acc_dyn_mg >= 65U) {
+            lv_label_set_text(s_mhr_status, "HOLD WRIST STILL!");
+            lv_obj_set_style_text_color(s_mhr_status, C_AMBER, 0);
+        } else {
+            lv_label_set_text(s_mhr_status, "ACQUIRING PULSE...");
+            lv_obj_set_style_text_color(s_mhr_status, C_CYAN, 0);
+        }
     }
+    lv_label_set_text_fmt(s_mhr_sqi_lbl, "SQI%u", (unsigned)m->ppg_sqi);
+    lv_obj_set_style_bg_color(s_mhr_sqi_badge, sqi_col, 0);
+    lv_obj_set_style_text_color(s_mhr_sqi_lbl, sqi_txt, 0);
+    lv_label_set_text_fmt(s_mhr_meta, "PI: %u.%02u%%  •  ACC: %u mg",
+                          (unsigned)(m->pi_x100 / 100U), (unsigned)(m->pi_x100 % 100U),
+                          (unsigned)m->acc_dyn_mg);
 
+    /* SpO2: Watchface & Tab 2 show last completed spot-check value (or -- if not yet measured) */
     if (m->spo2_x10 != KX_INVALID_U16 && m->spo2_x10 > 0) {
         unsigned sp_int = (unsigned)((m->spo2_x10 + 5U) / 10U);
+        if (sp_int > 100U) sp_int = 100U;
         lv_label_set_text_fmt(s_wf_spo2_val, "%u", sp_int);
-        lv_label_set_text_fmt(s_vit_spo2_val, "%u%%", sp_int);
-        lv_label_set_text(s_vit_spo2_st, (sp_int >= 94U) ? "NORMAL" : "LOW!");
+        lv_label_set_text_fmt(s_menu_spo2_val, "%u%% >", sp_int);
     } else {
         lv_label_set_text(s_wf_spo2_val, "--");
-        lv_label_set_text(s_vit_spo2_val, "--");
-        lv_label_set_text(s_vit_spo2_st, "SpO2 %");
+        lv_label_set_text(s_menu_spo2_val, "--% >");
     }
 
-    if (m->temp_c_x100 != KX_INVALID_I16 && m->temp_c_x100 > 0) {
+    /* Dedicated On-Demand 15s SpO2 Spot-Check Screen */
+    lv_label_set_text_fmt(s_msp_sqi_lbl, "SQI%u", (unsigned)m->ppg_sqi);
+    lv_obj_set_style_bg_color(s_msp_sqi_badge, sqi_col, 0);
+    lv_obj_set_style_text_color(s_msp_sqi_lbl, sqi_txt, 0);
+
+    if (m->spo2_spot_state == KX_SPO2_SPOT_MEASURING ||
+        m->spo2_spot_state == KX_SPO2_SPOT_HOLD_STILL) {
+        lv_obj_set_hidden(s_msp_info_card, false);
+        lv_obj_set_hidden(s_msp_done_lbl, true);
+        lv_obj_set_hidden(s_msp_retry_btn, true);
+
+        lv_arc_set_value(s_msp_arc, (int32_t)m->spo2_spot_progress_pct);
+        lv_label_set_text_fmt(s_msp_val, "%us", (unsigned)m->spo2_spot_rem_sec);
+
+        if (m->spo2_spot_state == KX_SPO2_SPOT_HOLD_STILL) {
+            lv_obj_set_style_arc_color(s_msp_arc, C_AMBER, LV_PART_INDICATOR);
+            lv_label_set_text(s_msp_unit, "PAUSED");
+            lv_obj_set_style_text_color(s_msp_unit, C_AMBER, 0);
+            if (!wearing) {
+                lv_label_set_text(s_msp_status, "WEAR TIGHTLY ON WRIST");
+            } else if (m->saturated) {
+                lv_label_set_text(s_msp_status, "ADJUSTING LED...");
+            } else {
+                lv_label_set_text(s_msp_status, "HOLD WRIST STILL!");
+            }
+            lv_obj_set_style_text_color(s_msp_status, C_AMBER, 0);
+        } else {
+            lv_obj_set_style_arc_color(s_msp_arc, C_CYAN, LV_PART_INDICATOR);
+            lv_label_set_text_fmt(s_msp_unit, "MEASURING %u%%", (unsigned)m->spo2_spot_progress_pct);
+            lv_obj_set_style_text_color(s_msp_unit, C_CYAN, 0);
+            lv_label_set_text(s_msp_status, "KEEP WRIST STILL...");
+            lv_obj_set_style_text_color(s_msp_status, C_CYAN, 0);
+        }
+        lv_label_set_text_fmt(s_msp_meta, "COH:%u%%  ACC:%umg  n:%u",
+                              (unsigned)m->coh_pct, (unsigned)m->acc_dyn_mg,
+                              (unsigned)m->spo2_spot_samples);
+    } else if (m->spo2_spot_state == KX_SPO2_SPOT_DONE &&
+               m->spo2_x10 != KX_INVALID_U16 && m->spo2_x10 > 0) {
+        unsigned sp_int = (unsigned)((m->spo2_x10 + 5U) / 10U);
+        if (sp_int > 100U) sp_int = 100U;
+        lv_obj_set_hidden(s_msp_info_card, true);
+        lv_obj_set_hidden(s_msp_done_lbl, false);
+        lv_obj_set_hidden(s_msp_retry_btn, false);
+
+        lv_arc_set_value(s_msp_arc, 100);
+        lv_label_set_text_fmt(s_msp_val, "%u", sp_int);
+        lv_label_set_text(s_msp_unit, "% SpO2");
+        if (sp_int >= 94U) {
+            lv_obj_set_style_arc_color(s_msp_arc, C_GREEN, LV_PART_INDICATOR);
+            lv_obj_set_style_text_color(s_msp_unit, C_GREEN, 0);
+            lv_label_set_text_fmt(s_msp_done_lbl, "DONE • NORMAL (R=%u.%02u)",
+                                  (unsigned)(m->r_x1000 / 1000U), (unsigned)((m->r_x1000 % 1000U) / 10U));
+            lv_obj_set_style_text_color(s_msp_done_lbl, C_GREEN, 0);
+        } else {
+            lv_obj_set_style_arc_color(s_msp_arc, C_RED, LV_PART_INDICATOR);
+            lv_obj_set_style_text_color(s_msp_unit, C_RED, 0);
+            lv_label_set_text_fmt(s_msp_done_lbl, "DONE • LOW (R=%u.%02u)",
+                                  (unsigned)(m->r_x1000 / 1000U), (unsigned)((m->r_x1000 % 1000U) / 10U));
+            lv_obj_set_style_text_color(s_msp_done_lbl, C_RED, 0);
+        }
+        lv_label_set_text(s_msp_retry_lbl, LV_SYMBOL_REFRESH "  RE-MEASURE");
+    } else if (m->spo2_spot_state == KX_SPO2_SPOT_FAILED) {
+        lv_obj_set_hidden(s_msp_info_card, true);
+        lv_obj_set_hidden(s_msp_done_lbl, false);
+        lv_obj_set_hidden(s_msp_retry_btn, false);
+
+        lv_arc_set_value(s_msp_arc, 100);
+        lv_obj_set_style_arc_color(s_msp_arc, C_RED, LV_PART_INDICATOR);
+        lv_label_set_text(s_msp_val, "--");
+        lv_label_set_text(s_msp_unit, "NO SIGNAL");
+        lv_obj_set_style_text_color(s_msp_unit, C_RED, 0);
+        lv_label_set_text(s_msp_done_lbl, "TIGHTEN STRAP & HOLD STILL");
+        lv_obj_set_style_text_color(s_msp_done_lbl, C_AMBER, 0);
+        lv_label_set_text(s_msp_retry_lbl, LV_SYMBOL_REFRESH "  RETRY");
+    } else {
+        /* IDLE fallback */
+        lv_obj_set_hidden(s_msp_info_card, true);
+        lv_obj_set_hidden(s_msp_done_lbl, false);
+        lv_obj_set_hidden(s_msp_retry_btn, false);
+        lv_arc_set_value(s_msp_arc, 0);
+        lv_label_set_text(s_msp_val, "--");
+        lv_label_set_text(s_msp_unit, "% SpO2");
+        lv_label_set_text(s_msp_done_lbl, "TAP TO START 15s CHECK");
+        lv_obj_set_style_text_color(s_msp_done_lbl, C_CYAN, 0);
+        lv_label_set_text(s_msp_retry_lbl, LV_SYMBOL_PLAY "  START");
+    }
+
+    if (!wearing) {
+        /* Off-wrist: never show ambient air temperature as skin temperature */
+        lv_label_set_text(s_wf_temp_val, "--");
+        lv_label_set_text(s_menu_temp_val, "--.- >");
+        lv_label_set_text(s_mtp_val, "--.--");
+        lv_label_set_text(s_mtp_status, "WEAR ON WRIST");
+        lv_obj_set_style_text_color(s_mtp_status, C_MUTED, 0);
+        lv_label_set_text(s_mtp_meta, "Contact copper pad to measure");
+        s_mtp_ref_x100 = KX_INVALID_I16;
+        s_mtp_ref_us = 0;
+        s_mtp_warming = false;
+    } else if (m->temp_c_x100 != KX_INVALID_I16 && m->temp_c_x100 > 0) {
         int t_int = m->temp_c_x100 / 100;
-        int t_dec = (m->temp_c_x100 % 100) / 10;
-        if (t_dec < 0) t_dec = -t_dec;
-        lv_label_set_text_fmt(s_wf_temp_val, "%d.%d", t_int, t_dec);
-        lv_label_set_text_fmt(s_vit_temp_val, "%d.%d C", t_int, t_dec);
+        int t_frac = m->temp_c_x100 % 100;
+        if (t_frac < 0) t_frac = -t_frac;
+        int t_dec1 = t_frac / 10;
+        lv_label_set_text_fmt(s_wf_temp_val, "%d.%d", t_int, t_dec1);
+        lv_label_set_text_fmt(s_menu_temp_val, "%d.%dC >", t_int, t_dec1);
+        lv_label_set_text_fmt(s_mtp_val, "%d.%02d", t_int, t_frac);
+        lv_label_set_text(s_mtp_meta, "deg C  •  TMP117 4Hz Isolated");
+
+        /* Evaluate warming rate over ~2.0s window (clean at 4 Hz UI cadence) */
+        int64_t now_us = esp_timer_get_time();
+        if (s_mtp_ref_x100 == KX_INVALID_I16 || s_mtp_ref_us == 0) {
+            s_mtp_ref_x100 = m->temp_c_x100;
+            s_mtp_ref_us = now_us;
+            s_mtp_warming = (m->temp_c_x100 < 3200);
+        } else if ((now_us - s_mtp_ref_us) >= 2000000LL) {
+            int delta_x100 = (int)m->temp_c_x100 - (int)s_mtp_ref_x100;
+            s_mtp_warming = (delta_x100 >= 6); /* >= +0.03 degC/s */
+            s_mtp_ref_x100 = m->temp_c_x100;
+            s_mtp_ref_us = now_us;
+        }
+
+        if (m->temp_c_x100 >= 3800) {
+            lv_label_set_text(s_mtp_status, "HIGH TEMPERATURE!");
+            lv_obj_set_style_text_color(s_mtp_status, C_RED, 0);
+        } else if (m->temp_c_x100 < 3050 || s_mtp_warming) {
+            lv_label_set_text(s_mtp_status, "WARMING UP...");
+            lv_obj_set_style_text_color(s_mtp_status, C_AMBER, 0);
+        } else {
+            lv_label_set_text(s_mtp_status, "ON SKIN  •  STABLE");
+            lv_obj_set_style_text_color(s_mtp_status, C_GREEN, 0);
+        }
     } else {
         lv_label_set_text(s_wf_temp_val, "--");
-        lv_label_set_text(s_vit_temp_val, "--.- C");
-    }
-
-    /* SQI badge + Wearing + A3 Edge ML */
-    lv_label_set_text_fmt(s_vit_sqi_lbl, "SQI %u%%", (unsigned)m->ppg_sqi);
-    lv_color_t sqi_col = (m->ppg_sqi >= 70) ? C_GREEN : (m->ppg_sqi >= 40 ? C_AMBER : C_BORDER);
-    lv_obj_set_style_bg_color(s_vit_sqi_badge, sqi_col, 0);
-    lv_obj_set_style_text_color(s_vit_sqi_lbl, (m->ppg_sqi >= 40) ? C_BG : C_TEXT, 0);
-
-    lv_label_set_text(s_vit_wear_val, wearing ? "ON WRIST" : "OFF WRIST");
-    lv_obj_set_style_text_color(s_vit_wear_val, wearing ? C_GREEN : C_MUTED, 0);
-    if (m->epoch_flags & KX_FLAG_EDGE_PRED_VALID) {
-        unsigned sleep_pct = ((unsigned)m->edge_sleep_prob * 100U) / 255U;
-        lv_label_set_text_fmt(s_vit_a3_lbl, "SLEEP %u%%", sleep_pct);
-    } else {
-        lv_label_set_text(s_vit_a3_lbl, "ML: WAIT");
+        lv_label_set_text(s_menu_temp_val, "--.- >");
+        lv_label_set_text(s_mtp_val, "--.--");
+        lv_label_set_text(s_mtp_status, "READING TMP117...");
+        lv_obj_set_style_text_color(s_mtp_status, C_CYAN, 0);
+        lv_label_set_text(s_mtp_meta, "deg C  •  TMP117 4Hz Isolated");
     }
 
     /* 4. Page 2: Sync & Device Info */
@@ -1060,12 +1550,21 @@ void kx_ui_screens_update(const kx_ui_model_t *m) {
 }
 
 void kx_ui_screens_push_hr_point(float hr_bpm) {
-    if (s_vit_chart == NULL || s_vit_hr_ser == NULL) return;
+    if (s_mhr_chart == NULL || s_mhr_ser == NULL) return;
     int32_t v = (int32_t)(hr_bpm + 0.5f);
     if (v < 45) v = 45;
-    if (v > 130) v = 130;
-    lv_chart_set_next_value(s_vit_chart, s_vit_hr_ser, v);
-    lv_chart_refresh(s_vit_chart);
+    if (v > 140) v = 140;
+    lv_chart_set_next_value(s_mhr_chart, s_mhr_ser, v);
+    lv_chart_refresh(s_mhr_chart);
+}
+
+void kx_ui_screens_push_temp_point(float temp_c) {
+    if (s_mtp_chart == NULL || s_mtp_ser == NULL) return;
+    int32_t v = (int32_t)(temp_c * 10.0f + 0.5f);
+    if (v < 240) v = 240;
+    if (v > 400) v = 400;
+    lv_chart_set_next_value(s_mtp_chart, s_mtp_ser, v);
+    lv_chart_refresh(s_mtp_chart);
 }
 
 void kx_ui_screens_tick(void) {
@@ -1097,6 +1596,8 @@ void kx_ui_screens_show(kx_ui_view_t view) { (void)view; }
 kx_ui_view_t kx_ui_screens_current_view(void) { return KX_UI_VIEW_ACTIVE; }
 void kx_ui_screens_update(const kx_ui_model_t *m) { (void)m; }
 void kx_ui_screens_push_hr_point(float hr_bpm) { (void)hr_bpm; }
+void kx_ui_screens_push_temp_point(float temp_c) { (void)temp_c; }
+void kx_ui_screens_exit_meas_mode(void) {}
 void kx_ui_screens_tick(void) {}
 bool kx_ui_screens_consume_sos_dismissed(void) { return false; }
 

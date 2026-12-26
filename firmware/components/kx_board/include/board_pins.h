@@ -65,13 +65,14 @@
 #define KX_PIN_TP_SDA GPIO_NUM_17
 #define KX_PIN_TP_SCL GPIO_NUM_18
 #define KX_I2C_TOUCH_FREQ_HZ 400000
+#define KX_I2C_TOUCH_SAFE_FREQ_HZ 100000
 #define KX_PIN_TP_INT GPIO_NUM_8 /* RTC GPIO, Active LOW */
 #define KX_PIN_TP_RESET_ASSERT                                                 \
   GPIO_NUM_47 /* INVERTED via NMOS J8: 1=Reset, 0=Run */
 #define KX_TP_RESET_LEVEL_ASSERT 1
 #define KX_TP_RESET_LEVEL_RUN 0
 #define KX_TP_RESET_HOLD_MS 10
-#define KX_TP_RESET_WAIT_MS 50
+#define KX_TP_RESET_WAIT_MS 100
 
 #define KX_I2C_ADDR_CST816T 0x15 /* ChipID (0xA7) = 0xB4/0xB5/0xB6 */
 

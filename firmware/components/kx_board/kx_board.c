@@ -23,6 +23,7 @@ static const char *TAG = "kx_board";
 
 static bool s_board_inited = false;
 static bool s_hw_buses_inited = false;
+static bool s_gpio_isr_installed = false;
 static i2c_master_bus_handle_t s_i2c0_bus = NULL;
 static i2c_master_bus_handle_t s_i2c1_bus = NULL;
 static adc_oneshot_unit_handle_t s_adc1_handle = NULL;
@@ -91,6 +92,9 @@ static esp_err_t init_battery_adc(void) {
     };
     if (adc_cali_create_scheme_curve_fitting(&cali_cfg, &s_adc_cali_handle) == ESP_OK) {
         s_adc_cali_enabled = true;
+        ESP_LOGI(TAG, "Battery ADC1_CH0 curve-fitting calibration enabled");
+    } else {
+        ESP_LOGW(TAG, "Battery ADC1_CH0 eFuse calibration unavailable (using linear fallback)");
     }
 #endif
     if (s_adc_mutex == NULL) {
@@ -133,7 +137,8 @@ static esp_err_t init_hw_buses(void) {
             .scl_io_num = KX_PIN_TP_SCL,
             .clk_source = I2C_CLK_SRC_DEFAULT,
             .glitch_ignore_cnt = 7,
-            .flags.enable_internal_pullup = false, /* External 4.7k R21/R22 on Mainboard */
+            /* Enable internal pull-up as safe backup alongside external 4.7k R21/R22 */
+            .flags.enable_internal_pullup = true,
         };
         esp_err_t err = i2c_new_master_bus(&i2c1_cfg, &s_i2c1_bus);
         if (err != ESP_OK) {
@@ -200,6 +205,30 @@ esp_err_t kx_board_i2c0_recover(void) {
     esp_err_t err = i2c_master_bus_reset(s_i2c0_bus);
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "I2C0 bus reset failed: %s", esp_err_to_name(err));
+    }
+    return err;
+}
+
+esp_err_t kx_board_i2c1_recover(void) {
+    if (s_i2c1_bus == NULL) {
+        return ESP_ERR_INVALID_STATE;
+    }
+    ESP_LOGW(TAG, "Attempting I2C1 bus recovery (GPIO17/18)...");
+    esp_err_t err = i2c_master_bus_reset(s_i2c1_bus);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "I2C1 bus reset failed: %s", esp_err_to_name(err));
+    }
+    return err;
+}
+
+esp_err_t kx_board_ensure_gpio_isr_service(void) {
+    if (s_gpio_isr_installed) {
+        return ESP_OK;
+    }
+    esp_err_t err = gpio_install_isr_service(0);
+    if (err == ESP_OK || err == ESP_ERR_INVALID_STATE) {
+        s_gpio_isr_installed = true;
+        return ESP_OK;
     }
     return err;
 }

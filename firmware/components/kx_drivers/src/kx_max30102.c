@@ -25,6 +25,7 @@ static const char *TAG = "kx_max30102";
 #define I2C_TIMEOUT_MS      50
 
 static i2c_master_dev_handle_t s_dev = NULL;
+static bool s_last_alc_ovf = false;
 
 static esp_err_t write_reg(uint8_t reg, uint8_t val) {
     if (s_dev == NULL) return ESP_ERR_INVALID_STATE;
@@ -147,13 +148,76 @@ esp_err_t kx_max30102_set_shutdown(bool enable) {
     return write_reg(REG_MODE_CONFIG, enable ? 0x83 : 0x03);
 }
 
+esp_err_t kx_max30102_probe_ir_wearing(uint8_t ir_led_pa, uint32_t *out_ir_raw) {
+    if (out_ir_raw == NULL) return ESP_ERR_INVALID_ARG;
+    *out_ir_raw = 0U;
+
+    /* Disable interrupts & reset FIFO so probe never spurs PPG_INT */
+    esp_err_t err = write_reg(REG_INTR_ENABLE_1, 0x00);
+    if (err != ESP_OK) return err;
+    (void)write_reg(REG_INTR_ENABLE_2, 0x00);
+    (void)write_reg(REG_FIFO_WR_PTR, 0x00);
+    (void)write_reg(REG_OVF_COUNTER, 0x00);
+    (void)write_reg(REG_FIFO_RD_PTR, 0x00);
+
+    /* SMP_AVE=1 (0x00), FIFO_ROLLOVER_EN=1 (0x10); same 8192nA/200Hz/411us ADC scale as normal mode */
+    err = write_reg(REG_FIFO_CONFIG, 0x10);
+    if (err != ESP_OK) {
+        (void)kx_max30102_set_shutdown(true);
+        return err;
+    }
+    err = write_reg(REG_SPO2_CONFIG, 0x4B);
+    if (err != ESP_OK) {
+        (void)kx_max30102_set_shutdown(true);
+        return err;
+    }
+
+    /* Red LED completely OFF (0 mA); IR LED at calibrated proximity current for ~20 ms (~3-4 samples) */
+    (void)write_reg(REG_LED1_PA, 0x00);
+    (void)write_reg(REG_LED2_PA, ir_led_pa);
+    err = write_reg(REG_MODE_CONFIG, 0x03);
+    if (err != ESP_OK) {
+        (void)kx_max30102_set_shutdown(true);
+        return err;
+    }
+
+    vTaskDelay(pdMS_TO_TICKS(22));
+
+    kx_ppg_sample_t samples[8];
+    uint16_t cnt = 0;
+    esp_err_t rd_err = kx_max30102_read_fifo(samples, 8, &cnt);
+
+    /* Immediately return MAX30102 to hardware shutdown (~0.7 uA) to preserve thermal isolation */
+    (void)write_reg(REG_LED2_PA, 0x00);
+    (void)write_reg(REG_MODE_CONFIG, 0x83);
+
+    if (rd_err != ESP_OK) return rd_err;
+    if (cnt == 0U) return ESP_ERR_TIMEOUT;
+
+    /* Skip first wake-up settling sample if multiple samples are available */
+    uint16_t start = (cnt > 1U) ? 1U : 0U;
+    uint64_t sum_ir = 0;
+    uint16_t n = 0;
+    for (uint16_t i = start; i < cnt; i++) {
+        sum_ir += samples[i].ir;
+        n++;
+    }
+    *out_ir_raw = (n > 0U) ? (uint32_t)(sum_ir / n) : 0U;
+    return ESP_OK;
+}
+
+bool kx_max30102_last_alc_ovf(void) {
+    return s_last_alc_ovf;
+}
+
 esp_err_t kx_max30102_read_fifo(kx_ppg_sample_t *out, uint16_t max_samples, uint16_t *out_count) {
     if (out == NULL || out_count == NULL) return ESP_ERR_INVALID_ARG;
     *out_count = 0;
 
-    /* Clear interrupt status registers */
+    /* Clear interrupt status registers (bit 5 of INTR_STATUS_1 = ALC_OVF ambient light overflow) */
     uint8_t intr[2] = {0};
     (void)read_regs(REG_INTR_STATUS_1, intr, 2);
+    s_last_alc_ovf = ((intr[0] & 0x20U) != 0U);
 
     uint8_t ptrs[3] = {0};
     esp_err_t err = read_regs(REG_FIFO_WR_PTR, ptrs, 3);

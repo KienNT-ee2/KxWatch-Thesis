@@ -7,6 +7,15 @@ menu "KxWatch Firmware Configuration"
             Boot straight into interactive hardware bring-up CLI over serial/USB-JTAG
             instead of the Dual-Plane production/mock application.
 
+    config KX_BRINGUP_AUTO_SENSOR_TEST
+        bool "Auto-run 15s Sensor Detection & Stability Test on boot"
+        depends on KX_BRINGUP_MODE
+        default y
+        help
+            Automatically scan I2C0, verify LIS2DW12/MAX30102/TMP117 IDs, and run a
+            15-second continuous stability + interrupt test immediately after boot
+            before entering the interactive bring-up CLI menu.
+
     config KX_MOCK_MODE
         bool "Enable Mock/Replay Sensor Mode (Test on bare ESP32-S3-N16R8 dev kit)"
         default y
@@ -32,12 +41,39 @@ menu "KxWatch Firmware Configuration"
             Disable (=n) while debugging logs over USB-JTAG / UART on bench.
             Enable (=y) for power profiling and overnight battery runs (< 4.5 mA target).
 
+    config KX_OFF_WRIST_DEEP_SLEEP
+        bool "Enable Automatic OFF_WRIST_DEEP_SLEEP after 60s off-wrist in ACTIVE_UI"
+        default KX_PM_LIGHT_SLEEP
+        help
+            When enabled (=y), automatically enters ESP32-S3 Deep Sleep (wake via LIS2DW12
+            Wake-on-Motion on GPIO7 ACC_INT1) after 60s off-wrist in ACTIVE_UI.
+            Keep disabled (=n) during USB-JTAG bench debugging because Deep Sleep drops USB
+            and GPIO39 (Hotkey) is not an RTC GPIO so it cannot wake Deep Sleep.
+
+    config KX_ENABLE_SERIAL_CLI
+        bool "Enable Interactive Serial CLI over USB-JTAG (bench control: s/y/a/l/t)"
+        depends on !KX_PM_LIGHT_SLEEP
+        default y
+        help
+            Enables single-key control over USB-JTAG in both Mock and Hardware modes
+            so sessions, LittleFS .kxb sync, and MQTT SOS alerts can be tested without LCD.
+
     config KX_ENABLE_A3_ML
         bool "Enable Phase 2 On-Device Sleep/Wake Inference Hook (A3)"
         default y
         help
             Run kx_sleep_algo on each 30s epoch inside dsp_epoch_task and populate
             edge_sleep_prob + KX_FLAG_EDGE_PRED_VALID.
+
+    config KX_UI_IDLE_TIMEOUT_SEC
+        int "ACTIVE_UI auto screen-off timeout (seconds, 0 = always on)"
+        range 0 300
+        default 30
+        help
+            Automatically dim (last 5s) and turn off the ST7789 display (BL=0% + SLPIN)
+            after this many seconds of no touch or hotkey interaction in ACTIVE_UI.
+            Tap the touchscreen or short-press Hotkey (GPIO39) to wake immediately.
+            Set to 0 to keep the screen permanently on.
 
     menu "Network & Backend Sync Settings"
         config KX_WIFI_ENABLE_SYNC
@@ -46,6 +82,17 @@ menu "KxWatch Firmware Configuration"
             help
                 When disabled in Mock Mode, SYNC_BATCH verifies the .kxb file on LittleFS,
                 prints protocol/CRC summary, and simulates server_utc ACK without Wi-Fi.
+
+        config KX_SLEEP_KEEP_MQTT_ALIVE
+            bool "Keep low-power MQTT (WIFI_PS_MAX_MODEM) alive during SLEEP_MONITORING"
+            depends on KX_WIFI_ENABLE_SYNC
+            default n
+            help
+                Keep Wi-Fi in Modem Sleep (WIFI_PS_MAX_MODEM) and the persistent MQTT
+                session alive during SLEEP_MONITORING so remote app commands
+                (stop_sleep, ring_buzzer, measure_vitals, trigger_sos) execute in <1s.
+                Disable (=n) for strict <4.5 mA overnight Tickless Light Sleep benchmarks
+                (Wi-Fi is completely stopped via esp_wifi_stop() during sleep).
 
         config KX_WIFI_SSID
             string "Wi-Fi SSID"

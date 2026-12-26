@@ -7,6 +7,7 @@
 
 #include "board_pins.h"
 #include "driver/gpio.h"
+#include "driver/rtc_io.h"
 #include "esp_event.h"
 #include "esp_log.h"
 #include "esp_pm.h"
@@ -18,6 +19,7 @@
 #include "freertos/task.h"
 #include "kx_board.h"
 #include "kx_buzzer_hotkey.h"
+#include "kx_cst816t.h"
 #include "kx_mock_source.h"
 #include "kx_time.h"
 
@@ -31,10 +33,14 @@ static _Atomic int64_t g_buzzer_blank_until_us = 0;
 /* Runtime sensor presence & dynamic physiological alert thresholds */
 static _Atomic bool s_acc_present = true;
 static _Atomic uint32_t s_cached_bat_mv = 3900U;
+static _Atomic uint32_t s_cached_bat_raw_mv = 3900U;
+static _Atomic uint32_t s_cached_bat_min_mv = 3900U;
 static _Atomic uint8_t s_cached_bat_pct = 70U;
+static _Atomic bool s_cached_bat_chg = false;
 static EventGroupHandle_t s_deep_sleep_eg = NULL;
 #define DEEP_SLEEP_ACK_PIPELINE BIT0
 #define DEEP_SLEEP_ACK_UI       BIT1
+#define KX_BAT_REFRESH_PERIOD_US (15LL * 1000000LL) /* 15s in ACTIVE_UI; stopped in Sleep */
 
 static portMUX_TYPE s_th_mux = portMUX_INITIALIZER_UNLOCKED;
 static kx_alert_thresholds_t s_thresholds = {
@@ -135,6 +141,7 @@ static bool s_peek_active = false;
 static bool s_portal_active = false;
 
 static esp_pm_lock_handle_t s_pm_no_ls_lock = NULL;
+static esp_pm_lock_handle_t s_pm_apb_lock = NULL;
 static bool s_pm_lock_held = false;
 static esp_timer_handle_t s_peek_timer = NULL;
 static esp_timer_handle_t s_rc_recal_timer = NULL;
@@ -159,8 +166,14 @@ static void set_no_light_sleep_lock(bool acquire) {
     if (s_pm_no_ls_lock == NULL) return;
     if (acquire && !s_pm_lock_held) {
         esp_pm_lock_acquire(s_pm_no_ls_lock);
+        if (s_pm_apb_lock != NULL) {
+            esp_pm_lock_acquire(s_pm_apb_lock);
+        }
         s_pm_lock_held = true;
     } else if (!acquire && s_pm_lock_held) {
+        if (s_pm_apb_lock != NULL) {
+            esp_pm_lock_release(s_pm_apb_lock);
+        }
         esp_pm_lock_release(s_pm_no_ls_lock);
         s_pm_lock_held = false;
     }
@@ -178,7 +191,7 @@ static void transition_state(kx_fsm_state_t next_state) {
     if (s_bat_refresh_timer != NULL) {
         if (next_state == KX_STATE_ACTIVE_UI) {
             esp_timer_stop(s_bat_refresh_timer);
-            esp_timer_start_periodic(s_bat_refresh_timer, 60LL * 1000000LL);
+            esp_timer_start_periodic(s_bat_refresh_timer, KX_BAT_REFRESH_PERIOD_US);
         } else {
             /* Zero periodic wakeups in SLEEP_MONITORING / Deep Sleep (Tickless-Safe) */
             esp_timer_stop(s_bat_refresh_timer);
@@ -195,8 +208,10 @@ static void fire_buzzer_with_blanking(uint32_t freq_hz, uint32_t duration_ms) {
 
 /* Battery filter & anti-rebound state (owned exclusively by sys_fsm_task) */
 static bool s_bat_filter_inited = false;
+static uint32_t s_bat_raw_mv = 3900U;
 static uint32_t s_bat_filt_mv = 3900U;
 static uint32_t s_bat_min_mv = 3900U;
+static uint32_t s_bat_chg_peak_mv = 3900U;
 static uint8_t s_bat_displayed_pct = 70U;
 static uint8_t s_bat_rise_streak = 0U;
 static bool s_bat_charging_inferred = false;
@@ -206,10 +221,12 @@ static uint8_t read_battery_pct_safe(void) {
     if (board_battery_read_mv(&raw_mv) != ESP_OK) {
         return atomic_load(&s_cached_bat_pct);
     }
+    s_bat_raw_mv = raw_mv;
 
     if (!s_bat_filter_inited) {
         s_bat_filt_mv = raw_mv;
         s_bat_min_mv = raw_mv;
+        s_bat_chg_peak_mv = raw_mv;
         s_bat_displayed_pct = board_battery_mv_to_pct(raw_mv);
         s_bat_rise_streak = 0U;
         s_bat_charging_inferred = false;
@@ -217,47 +234,57 @@ static uint8_t read_battery_pct_safe(void) {
     } else {
         uint32_t prev_filt = s_bat_filt_mv;
 
-        /* Infer active charging (TP4056 CHRG/STDBY not wired to MCU):
-         * require a clear sustained voltage rise well above load-rebound noise (~15..40 mV). */
-        if (raw_mv >= prev_filt + 12U) {
-            if (s_bat_rise_streak < 255U) {
-                s_bat_rise_streak++;
-            }
-        } else if (raw_mv + 15U < prev_filt) {
-            s_bat_rise_streak = 0U;
-            s_bat_charging_inferred = false;
-        } else if (raw_mv < prev_filt) {
-            s_bat_rise_streak = 0U;
-        }
-
-        if (!s_bat_charging_inferred) {
-            bool strong_jump = (raw_mv >= s_bat_min_mv + 65U);
-            bool sustained_rise = (s_bat_rise_streak >= 3U && raw_mv >= s_bat_min_mv + 35U);
-            bool top_off_cv = (raw_mv >= 4185U && raw_mv >= s_bat_min_mv + 25U &&
-                               s_bat_rise_streak >= 2U && s_bat_displayed_pct < 100U);
-            if (strong_jump || sustained_rise || top_off_cv) {
-                s_bat_charging_inferred = true;
-            }
-        }
-
-        /* Exponential Moving Average: alpha=0.5 on large step (>120 mV), else alpha=0.25 */
-        if (raw_mv >= prev_filt + 120U || prev_filt >= raw_mv + 120U) {
+        /* Exponential Moving Average: alpha=0.5 on large step (>=100 mV), else alpha=0.25 */
+        if (raw_mv >= prev_filt + 100U || prev_filt >= raw_mv + 100U) {
             s_bat_filt_mv = (prev_filt + raw_mv + 1U) / 2U;
         } else {
             s_bat_filt_mv = (3U * prev_filt + raw_mv + 2U) / 4U;
         }
 
+        /* Infer active charging (TP4056 CHRG/STDBY not wired to MCU):
+         * In the Li-Po mid-plateau (~3.75..3.85V / ~50%), voltage climbs slowly (~2-3 mV/min
+         * at ~193 mA), so track small consistent positive deltas and cumulative rise above min
+         * instead of requiring large per-sample jumps. */
+        if (raw_mv >= prev_filt + 2U) {
+            if (s_bat_rise_streak < 255U) {
+                s_bat_rise_streak++;
+            }
+        } else if (raw_mv + 5U < prev_filt) {
+            s_bat_rise_streak = 0U;
+        }
+
+        if (!s_bat_charging_inferred) {
+            bool strong_jump = (s_bat_filt_mv >= s_bat_min_mv + 40U) ||
+                               (raw_mv >= s_bat_min_mv + 50U);
+            bool sustained_rise = (s_bat_rise_streak >= 3U && s_bat_filt_mv >= s_bat_min_mv + 20U);
+            bool top_off_cv = (s_bat_filt_mv >= 4170U && s_bat_filt_mv >= s_bat_min_mv + 12U &&
+                               s_bat_displayed_pct < 100U);
+            if (strong_jump || sustained_rise || top_off_cv) {
+                s_bat_charging_inferred = true;
+                s_bat_chg_peak_mv = s_bat_filt_mv;
+            }
+        }
+
         uint8_t cand_pct = board_battery_mv_to_pct(s_bat_filt_mv);
         if (s_bat_charging_inferred) {
+            if (s_bat_filt_mv > s_bat_chg_peak_mv) {
+                s_bat_chg_peak_mv = s_bat_filt_mv;
+            }
             if (cand_pct > s_bat_displayed_pct) {
                 s_bat_displayed_pct = cand_pct;
-            } else if (cand_pct < s_bat_displayed_pct) {
-                s_bat_displayed_pct = cand_pct;
-                s_bat_charging_inferred = false;
             }
-            s_bat_min_mv = s_bat_filt_mv;
+            /* Require a clear >=30 mV drop below charging peak before leaving charging state
+             * so minor load/ADC ripple (~5-15 mV) cannot relatch the % at the 50% plateau. */
+            if (s_bat_filt_mv + 30U <= s_bat_chg_peak_mv) {
+                s_bat_charging_inferred = false;
+                s_bat_rise_streak = 0U;
+                s_bat_min_mv = s_bat_filt_mv;
+                if (cand_pct < s_bat_displayed_pct) {
+                    s_bat_displayed_pct = cand_pct;
+                }
+            }
         } else {
-            /* Monotonic discharge latch: never jump upward from load-off voltage rebound */
+            /* Monotonic discharge latch: ignore small load-off voltage rebound (~15..35 mV) */
             if (cand_pct < s_bat_displayed_pct) {
                 s_bat_displayed_pct = cand_pct;
             }
@@ -267,8 +294,11 @@ static uint8_t read_battery_pct_safe(void) {
         }
     }
 
+    atomic_store(&s_cached_bat_raw_mv, s_bat_raw_mv);
     atomic_store(&s_cached_bat_mv, s_bat_filt_mv);
+    atomic_store(&s_cached_bat_min_mv, s_bat_min_mv);
     atomic_store(&s_cached_bat_pct, s_bat_displayed_pct);
+    atomic_store(&s_cached_bat_chg, s_bat_charging_inferred);
     return s_bat_displayed_pct;
 }
 
@@ -437,6 +467,8 @@ static void handle_off_wrist(void) {
     if (s_state != KX_STATE_ACTIVE_UI || s_portal_active) return;
 #if CONFIG_KX_MOCK_MODE
     ESP_LOGW(TAG, "[MOCK] OFF_WRIST_DEEP_SLEEP triggered! (In real PCB: LIS2DW12 WoM -> EXT1 GPIO7 Deep Sleep; skipped in MOCK_MODE to keep console alive)");
+#elif !CONFIG_KX_OFF_WRIST_DEEP_SLEEP
+    ESP_LOGI(TAG, "OFF_WRIST detected (>60s) -> CONFIG_KX_OFF_WRIST_DEEP_SLEEP=n, staying in ACTIVE_UI (USB-JTAG/Hotkey remain active)");
 #else
     if (!kx_sys_fsm_is_acc_present()) {
         ESP_LOGW(TAG, "OFF_WRIST detected, but LIS2DW12 is absent -> skipping EXT1 Deep Sleep (GPIO39 cannot wake Deep Sleep)");
@@ -458,7 +490,19 @@ static void handle_off_wrist(void) {
     } else {
         vTaskDelay(pdMS_TO_TICKS(250));
     }
+
+    /* Safety guard: if ACC_INT1 (GPIO7) is still HIGH after WoM settle, abort Deep Sleep
+     * instead of entering an instant EXT1 wakeup reset loop! */
+    if (gpio_get_level(KX_PIN_ACC_INT1) != 0) {
+        ESP_LOGW(TAG, "ACC_INT1 (GPIO%d) is HIGH after WoM setup -> aborting Deep Sleep to prevent reset loop",
+                 (int)KX_PIN_ACC_INT1);
+        transition_state(KX_STATE_ACTIVE_UI);
+        return;
+    }
+
     /* CRITICAL GOTCHA: GPIO39 is NOT an RTC GPIO! Use GPIO7 (ACC_INT1) for EXT1 Deep Sleep wakeup! */
+    rtc_gpio_pullup_dis(KX_PIN_ACC_INT1);
+    rtc_gpio_pulldown_en(KX_PIN_ACC_INT1);
     esp_sleep_enable_ext1_wakeup(1ULL << KX_PIN_ACC_INT1, ESP_EXT1_WAKEUP_ANY_HIGH);
     esp_deep_sleep_start();
 #endif
@@ -517,6 +561,9 @@ static void serial_console_help(void) {
            "  l : List & verify saved .kxb files on LittleFS\n"
            "  w : Toggle Wi-Fi Setup Portal (SoftAP KxWatch-Setup @ 192.168.4.1)\n"
            "  t : Print FSM state, Battery, RTC Time, Sensors, Thresholds\n"
+           "  d : Run 5s Touch & I2C1 Diagnostic (scan 0x08..0x77 + TP_INT monitor)\n"
+           "  x : Cycle Sensor Isolation (NORMAL -> MAX30102 SHDN -> ALL I2C0 PAUSED)\n"
+           "  r : Toggle RAW PPG 50 Hz CSV Dump (for datalog/record_ppg_raw.py, 'q' stop)\n"
            "  u : Sync wall-clock to sample UTC (1795820400) [offline test]\n"
 #if CONFIG_KX_MOCK_MODE
            "  1 : Mock Scenario -> AUTO_CYCLE (Wake->Sleep->WASO->Sleep)\n"
@@ -543,6 +590,7 @@ static void serial_console_task(void *arg) {
     while (1) {
         int ch = getchar();
         if (ch == EOF) {
+            clearerr(stdin);
             vTaskDelay(pdMS_TO_TICKS(100));
             continue;
         }
@@ -580,21 +628,51 @@ static void serial_console_task(void *arg) {
             }
             break;
         case 't': case 'T': {
+            if (s_state == KX_STATE_ACTIVE_UI && s_cmd_queue != NULL) {
+                fsm_cmd_t bat_cmd = {.type = FSM_CMD_BAT_REFRESH_TICK};
+                (void)xQueueSend(s_cmd_queue, &bat_cmd, pdMS_TO_TICKS(20));
+                vTaskDelay(pdMS_TO_TICKS(35)); /* Wait for Single-Owner sys_fsm_task ADC sample */
+            }
             uint32_t mv = 0;
             uint8_t pct = 0;
             kx_sys_fsm_get_cached_battery(&mv, &pct);
+            uint32_t raw_mv = atomic_load(&s_cached_bat_raw_mv);
+            uint32_t min_mv = atomic_load(&s_cached_bat_min_mv);
+            bool chg = atomic_load(&s_cached_bat_chg);
             kx_alert_thresholds_t th;
             kx_sys_fsm_get_thresholds(&th);
             ESP_LOGI(TAG,
-                     "STATUS | State=%s | Bat=%" PRIu32 "mV(%u%%) | UTC=%" PRIu32 "(%s) | ACC=%s | "
-                     "HOTKEY(GPIO39)=%d | TH[HR %.0f..%.0f, SpO2<%.0f%%, T>%.1fC]",
-                     kx_fsm_state_name(s_state), mv, (unsigned)pct,
+                     "STATUS | State=%s | Bat=%" PRIu32 "mV(%u%%, raw=%" PRIu32 "mV, min=%" PRIu32 "mV, chg=%d) | UTC=%" PRIu32 "(%s) | ACC=%s(INT1=%d) | "
+                     "HOTKEY(GPIO39)=%d(irqs=%" PRIu32 ") | TP(GPIO8=%d, probed=%s@%lukHz) | "
+                     "TH[HR %.0f..%.0f, SpO2<%.0f%%, T>%.1fC]",
+                     kx_fsm_state_name(s_state), mv, (unsigned)pct, raw_mv, min_mv, chg ? 1 : 0,
                      kx_time_now_utc(), kx_time_is_synced() ? "SYNCED" : "UNSYNCED",
                      kx_sys_fsm_is_acc_present() ? "OK" : "BYPASSED",
+                     gpio_get_level(KX_PIN_ACC_INT1),
                      gpio_get_level(KX_PIN_BTN_HOTKEY),
+                     kx_hotkey_get_isr_count(),
+                     gpio_get_level(KX_PIN_TP_INT),
+                     kx_cst816t_is_probed() ? "OK" : "IDLE",
+                     (unsigned long)(kx_cst816t_get_i2c_freq_hz() / 1000U),
                      th.hr_low_x10 / 10.0f, th.hr_high_x10 / 10.0f,
                      th.spo2_low_x10 / 10.0f, th.temp_high_x100 / 100.0f);
             kx_board_log_hardware_info();
+            break;
+        }
+        case 'd': case 'D':
+            esp_event_post_to(s_event_loop, KX_EVENTS, KX_EVT_UI_TOUCH_DIAG, NULL, 0, pdMS_TO_TICKS(50));
+            break;
+        case 'x': case 'X':
+            esp_event_post_to(s_event_loop, KX_EVENTS, KX_EVT_SENSOR_ISOLATE_CYCLE, NULL, 0, pdMS_TO_TICKS(50));
+            break;
+        case 'r': case 'R': {
+            uint8_t mode = 2U; /* toggle */
+            esp_event_post_to(s_event_loop, KX_EVENTS, KX_EVT_RAW_PPG_DUMP_CTRL, &mode, sizeof(mode), pdMS_TO_TICKS(50));
+            break;
+        }
+        case 'q': case 'Q': {
+            uint8_t mode = 0U; /* stop raw dump */
+            esp_event_post_to(s_event_loop, KX_EVENTS, KX_EVT_RAW_PPG_DUMP_CTRL, &mode, sizeof(mode), pdMS_TO_TICKS(50));
             break;
         }
         case 'h': case 'H': case '?':
@@ -623,16 +701,16 @@ static void sys_fsm_task(void *arg) {
         case FSM_CMD_HOTKEY:
             switch (cmd.u.hotkey) {
             case KX_HOTKEY_SHORT_PRESS:
+                ESP_LOGI(TAG, "Hotkey SHORT_PRESS in %s", kx_fsm_state_name(s_state));
                 if (s_state == KX_STATE_SLEEP_MONITORING) {
                     handle_peek_start();
                 } else if (s_state == KX_STATE_ACTIVE_UI) {
                     esp_event_post_to(s_event_loop, KX_EVENTS, KX_EVT_UI_SCREEN_TOGGLE,
                                       NULL, 0, pdMS_TO_TICKS(50));
-                } else {
-                    ESP_LOGI(TAG, "Hotkey short press in %s", kx_fsm_state_name(s_state));
                 }
                 break;
             case KX_HOTKEY_HOLD_2S:
+                ESP_LOGI(TAG, "Hotkey HOLD_2S in %s -> Toggle Sleep", kx_fsm_state_name(s_state));
                 if (s_state == KX_STATE_SLEEP_MONITORING) {
                     exit_sleep_to_sync(KX_TRIG_HOTKEY);
                 } else if (s_state == KX_STATE_ACTIVE_UI) {
@@ -641,6 +719,8 @@ static void sys_fsm_task(void *arg) {
                 break;
             case KX_HOTKEY_HOLD_5S:
             case KX_HOTKEY_TRIPLE_CLICK: {
+                ESP_LOGW(TAG, "Hotkey %s -> ALERT_SOS",
+                         (cmd.u.hotkey == KX_HOTKEY_HOLD_5S) ? "HOLD_5S" : "TRIPLE_CLICK");
                 kx_alert_packet_t pkt = {
                     .alert_type = KX_ALERT_SOS_BUTTON,
                     .severity = 2,
@@ -765,7 +845,8 @@ esp_err_t kx_sys_fsm_init(void) {
         ESP_LOGW(TAG, "esp_pm_configure returned %s", esp_err_to_name(pm_err));
     }
     esp_pm_lock_create(ESP_PM_NO_LIGHT_SLEEP, 0, "kx_fsm_no_ls", &s_pm_no_ls_lock);
-    set_no_light_sleep_lock(true); /* Held in ACTIVE_UI */
+    esp_pm_lock_create(ESP_PM_APB_FREQ_MAX, 0, "kx_fsm_apb_max", &s_pm_apb_lock);
+    set_no_light_sleep_lock(true); /* Held in ACTIVE_UI (keeps APB=80MHz stable for I2C1/SPI2/LVGL) */
 #endif
 
     esp_event_loop_args_t loop_args = {
@@ -803,7 +884,7 @@ esp_err_t kx_sys_fsm_init(void) {
     esp_timer_create_args_t bat_args = {.callback = bat_refresh_timer_cb, .name = "kx_bat_tmr"};
     esp_timer_create(&bat_args, &s_bat_refresh_timer);
     if (s_bat_refresh_timer != NULL) {
-        esp_timer_start_periodic(s_bat_refresh_timer, 60LL * 1000000LL);
+        esp_timer_start_periodic(s_bat_refresh_timer, KX_BAT_REFRESH_PERIOD_US);
     }
 
     kx_time_init();

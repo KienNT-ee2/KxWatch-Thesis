@@ -126,9 +126,9 @@ static void install_sensor_interrupts_once(void) {
     };
     gpio_config(&int_high);
 
-    esp_err_t err = gpio_install_isr_service(0);
-    if (err != ESP_OK && err != ESP_ERR_INVALID_STATE) {
-        ESP_LOGW(TAG, "gpio_install_isr_service returned: %s", esp_err_to_name(err));
+    esp_err_t err = kx_board_ensure_gpio_isr_service();
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "kx_board_ensure_gpio_isr_service returned: %s", esp_err_to_name(err));
         return;
     }
 
@@ -745,6 +745,9 @@ static void run_live_hr_monitor(void) {
 
         uint16_t cnt = 0;
         if (kx_max30102_read_fifo(s_ppg_buf, KX_MAX_BATCH_SAMPLES, &cnt) == ESP_OK) {
+            if (kx_max30102_last_alc_ovf()) {
+                kx_dsp_flag_ambient_ovf(&s_bringup_dsp);
+            }
             for (uint16_t i = 0; i < cnt; i++) {
                 kx_dsp_feed_ppg(&s_bringup_dsp, s_ppg_buf[i].red, s_ppg_buf[i].ir, false);
             }
@@ -766,9 +769,9 @@ static void run_live_hr_monitor(void) {
                 uint8_t nr = led_red_pa, ni = led_ir_pa;
                 if (last_ppg.red >= 245000UL) {
                     nr = (uint8_t)((nr * 55U) / 100U);
-                } else if (v_agc.red_dc < 75000.0f || v_agc.red_dc > 205000.0f) {
+                } else if (v_agc.red_dc < 115000.0f || v_agc.red_dc > 215000.0f) {
                     float dc = (v_agc.red_dc < 5000.0f) ? 5000.0f : v_agc.red_dc;
-                    float ratio = 135000.0f / dc;
+                    float ratio = 155000.0f / dc;
                     if (ratio > 2.0f) ratio = 2.0f;
                     if (ratio < 0.45f) ratio = 0.45f;
                     int val = (int)((float)nr * ratio + 0.5f);
@@ -778,9 +781,9 @@ static void run_live_hr_monitor(void) {
                 }
                 if (last_ppg.ir >= 245000UL) {
                     ni = (uint8_t)((ni * 55U) / 100U);
-                } else if (v_agc.ir_dc < 75000.0f || v_agc.ir_dc > 205000.0f) {
+                } else if (v_agc.ir_dc < 115000.0f || v_agc.ir_dc > 215000.0f) {
                     float dc = (v_agc.ir_dc < 5000.0f) ? 5000.0f : v_agc.ir_dc;
-                    float ratio = 135000.0f / dc;
+                    float ratio = 155000.0f / dc;
                     if (ratio > 2.0f) ratio = 2.0f;
                     if (ratio < 0.45f) ratio = 0.45f;
                     int val = (int)((float)ni * ratio + 0.5f);
@@ -809,6 +812,10 @@ static void run_live_hr_monitor(void) {
             const char *state = "NO-FINGER";
             if (v.saturated || last_ppg.ir >= BRINGUP_PPG_SAT_THRESHOLD || last_ppg.red >= BRINGUP_PPG_SAT_THRESHOLD) {
                 state = "SATURATED";
+            } else if (v.optical_unstable && v.hr_valid) {
+                state = "HOLD-OPT";
+            } else if (v.optical_unstable && v.wearing) {
+                state = "OPT-LEAK";
             } else if (v.hr_valid) {
                 state = "LOCKED";
             } else if (v.wearing) {
@@ -2030,10 +2037,150 @@ static void run_hotkey_test(void) {
     printf("[HOTKEY TEST] Exited.\n");
 }
 
+/**
+ * Raw 50 Hz MAX30102 + LIS2DW12 + kx_dsp CSV streamer for PC recording & offline waveform analysis.
+ * Format: PPG_RAW,t_ms,red,ir,ax,ay,az,led_r,led_ir,alc,opt,hr_dsp,sqi,coh
+ * Keys: 'g' toggle Dual-AGC (default ON), '+'/'-' manual LED PA, 'q' stop.
+ */
+static void run_raw_ppg_csv_dump(void) {
+    flush_input_buffer();
+    install_sensor_interrupts_once();
+    detect_and_start_sensors(NULL, NULL, NULL);
+    if (!s_max_ok) {
+        printf("# PPG_ERR,MAX30102_NOT_FOUND\n");
+        return;
+    }
+
+    uint8_t led_r = BRINGUP_PPG_LED_PA;
+    uint8_t led_i = BRINGUP_PPG_LED_PA;
+    bool auto_agc = true;
+    kx_dsp_epoch_init(&s_bringup_dsp);
+    kx_acc_sample_t last_acc = {0.0f, 0.0f, 1.0f};
+    kx_ppg_sample_t last_ppg = {0U, 0U};
+
+    int64_t t0 = esp_timer_get_time();
+    int64_t next_agc_us = t0 + 500000LL;
+    uint64_t sample_idx = 0ULL;
+
+    printf("PPG_HDR,t_ms,red,ir,ax,ay,az,led_r,led_ir,alc,opt,hr_dsp,sqi,coh\n");
+
+    while (1) {
+        int ch = poll_key_nonblocking();
+        if (ch == 'q' || ch == 'Q' || ch == 0x03) {
+            break;
+        } else if (ch == 'g' || ch == 'G') {
+            auto_agc = !auto_agc;
+            printf("# PPG_INFO,AGC=%s\n", auto_agc ? "ON" : "OFF");
+        } else if (ch == '+' || ch == '=') {
+            auto_agc = false;
+            if (led_r <= 0x98U) led_r += 0x08U;
+            if (led_i <= 0x98U) led_i += 0x08U;
+            (void)kx_max30102_set_led_pa(led_r, led_i);
+            printf("# PPG_INFO,LED=0x%02X/0x%02X\n", (unsigned)led_r, (unsigned)led_i);
+        } else if (ch == '-' || ch == '_') {
+            auto_agc = false;
+            if (led_r >= 0x18U) led_r -= 0x08U;
+            if (led_i >= 0x18U) led_i -= 0x08U;
+            (void)kx_max30102_set_led_pa(led_r, led_i);
+            printf("# PPG_INFO,LED=0x%02X/0x%02X\n", (unsigned)led_r, (unsigned)led_i);
+        }
+
+        if (s_lis_ok) {
+            uint16_t acnt = 0;
+            if (kx_lis2dw12_read_fifo(s_acc_buf, KX_MAX_BATCH_SAMPLES, &acnt) == ESP_OK && acnt > 0U) {
+                for (uint16_t i = 0; i < acnt; i++) {
+                    kx_dsp_feed_acc(&s_bringup_dsp,
+                                    s_acc_buf[i].ax_g, s_acc_buf[i].ay_g, s_acc_buf[i].az_g, false);
+                }
+                last_acc = s_acc_buf[acnt - 1U];
+            }
+        }
+
+        uint16_t pcnt = 0;
+        if (kx_max30102_read_fifo(s_ppg_buf, KX_MAX_BATCH_SAMPLES, &pcnt) == ESP_OK && pcnt > 0U) {
+            bool alc = kx_max30102_last_alc_ovf();
+            if (alc) {
+                kx_dsp_flag_ambient_ovf(&s_bringup_dsp);
+            }
+            int64_t batch_ms = (esp_timer_get_time() - t0) / 1000LL;
+            for (uint16_t i = 0; i < pcnt; i++) {
+                kx_dsp_feed_ppg(&s_bringup_dsp, s_ppg_buf[i].red, s_ppg_buf[i].ir, false);
+                kx_dsp_live_vitals_t v;
+                kx_dsp_get_live_vitals(&s_bringup_dsp, &v);
+
+                int64_t sample_ms = batch_ms - (int64_t)(pcnt - 1U - i) * 20LL;
+                if (sample_ms < 0) sample_ms = (int64_t)(sample_idx * 20ULL);
+                sample_idx++;
+
+                printf("PPG_RAW,%" PRId64 ",%" PRIu32 ",%" PRIu32 ",%.3f,%.3f,%.3f,%u,%u,%d,%d,%.1f,%u,%.2f\n",
+                       sample_ms,
+                       s_ppg_buf[i].red, s_ppg_buf[i].ir,
+                       last_acc.ax_g, last_acc.ay_g, last_acc.az_g,
+                       (unsigned)led_r, (unsigned)led_i,
+                       alc ? 1 : 0, v.optical_unstable ? 1 : 0,
+                       v.hr_valid ? v.hr_bpm : 0.0f,
+                       (unsigned)v.sqi, v.red_ir_coh);
+            }
+            last_ppg = s_ppg_buf[pcnt - 1U];
+        }
+
+        int64_t now = esp_timer_get_time();
+        if (auto_agc && now >= next_agc_us) {
+            next_agc_us = now + 500000LL;
+            kx_dsp_live_vitals_t v_agc;
+            kx_dsp_get_live_vitals(&s_bringup_dsp, &v_agc);
+            if (v_agc.wearing || last_ppg.ir >= 15000UL) {
+                uint8_t nr = led_r, ni = led_i;
+                if (last_ppg.red >= 245000UL) {
+                    nr = (uint8_t)((nr * 55U) / 100U);
+                } else if (v_agc.red_dc < 115000.0f || v_agc.red_dc > 215000.0f) {
+                    float dc = (v_agc.red_dc < 5000.0f) ? 5000.0f : v_agc.red_dc;
+                    float ratio = 155000.0f / dc;
+                    if (ratio > 2.0f) ratio = 2.0f;
+                    if (ratio < 0.45f) ratio = 0.45f;
+                    int val = (int)((float)nr * ratio + 0.5f);
+                    if (val < 0x10) val = 0x10;
+                    if (val > 0xA0) val = 0xA0;
+                    nr = (uint8_t)val;
+                }
+                if (last_ppg.ir >= 245000UL) {
+                    ni = (uint8_t)((ni * 55U) / 100U);
+                } else if (v_agc.ir_dc < 115000.0f || v_agc.ir_dc > 215000.0f) {
+                    float dc = (v_agc.ir_dc < 5000.0f) ? 5000.0f : v_agc.ir_dc;
+                    float ratio = 155000.0f / dc;
+                    if (ratio > 2.0f) ratio = 2.0f;
+                    if (ratio < 0.45f) ratio = 0.45f;
+                    int val = (int)((float)ni * ratio + 0.5f);
+                    if (val < 0x10) val = 0x10;
+                    if (val > 0xA0) val = 0xA0;
+                    ni = (uint8_t)val;
+                }
+                if (nr < 0x10U) nr = 0x10U;
+                if (ni < 0x10U) ni = 0x10U;
+                uint8_t dr = (nr > led_r) ? (nr - led_r) : (led_r - nr);
+                uint8_t di = (ni > led_i) ? (ni - led_i) : (led_i - ni);
+                if (dr >= 4U || di >= 4U) {
+                    if (kx_max30102_set_led_pa(nr, ni) == ESP_OK) {
+                        led_r = nr;
+                        led_i = ni;
+                        next_agc_us = now + 1000000LL;
+                    }
+                }
+            }
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(40));
+    }
+
+    (void)kx_max30102_set_shutdown(true);
+    printf("# PPG_END\n");
+}
+
 static void print_menu(void) {
     printf("\n================ KxWatch Bring-up & Sensor Test CLI (gerber-kxwatch_Y2) ================\n"
            "  a : AUTO Sensor Detection & Stability Test (30s soak + ODR + ISR + PASS/FAIL report)\n"
            "  r : LIVE Heart Rate & SpO2 Monitor (1 Hz BPM/SpO2/SQI via kx_dsp, '+'/'-' LED, 'q' stop)\n"
+           "  p : RAW PPG 50 Hz CSV Dump (for datalog/record_ppg_raw.py & waveform plotting, 'q' stop)\n"
            "  t : LIVE Skin Temp Monitor (TMP117 1 Hz, 'm' 1SH/CONT, 'a' AVG, 'b' Base, 'p' PPG-Heat)\n"
            "  m : LIVE Accelerometer & Motion Monitor (LIS2DW12 1 Hz, 'f' FS, 'o' ODR, 'n' LN, 'w' WoM, 'c' 1g)\n"
            "  u : LIVE KxWatch Demo UI on ST7789 (Watchface + RGBW + Touch dot, 'r' rot, 'i' inv, 'q' stop)\n"
@@ -2083,6 +2230,12 @@ void kx_bringup_run(void) {
         case 'r':
         case 'R':
             run_live_hr_monitor();
+            print_menu();
+            break;
+
+        case 'p':
+        case 'P':
+            run_raw_ppg_csv_dump();
             print_menu();
             break;
 

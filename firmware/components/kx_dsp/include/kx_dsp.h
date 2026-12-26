@@ -63,6 +63,8 @@ typedef struct {
     uint16_t acc_dyn_mg;      /**< 3-axis high-pass dynamic wrist motion in mg */
     bool     saturated;       /**< True when MAX30102 ADC is near 18-bit ceiling */
     bool     motion_masked;   /**< True when ACC spectral masking suppressed a motion harmonic */
+    bool     optical_unstable;/**< True when DC drift, Red/IR shift, PI spike, or ALC_OVF detected */
+    float    spec_psr;        /**< Spectral Peak-to-Second-Peak Ratio (non-harmonic unimodality, >1.8 clean) */
 } kx_dsp_live_vitals_t;
 
 typedef struct {
@@ -97,6 +99,8 @@ typedef struct {
     double   ppg_red_ac_sq_sum;
     float    ppg_ir_dc_ema;
     float    ppg_red_dc_ema;
+    float    ppg_ir_dc_slow;
+    float    ppg_red_dc_slow;
     float    ppg_ir_ac_prev1;
     float    ppg_ir_ac_prev2;
     float    ppg_ir_ac_env;
@@ -132,12 +136,16 @@ typedef struct {
     uint32_t live_last_red_raw;
     uint32_t live_since_beat_samples;
     uint16_t live_sat_cooldown;
+    uint16_t live_optical_cooldown;
     uint16_t live_off_samples;
     uint8_t  live_warmup_skip;
     bool     live_saturated;
+    bool     live_optical_unstable;
     bool     live_motion_masked;
     float    live_ir_ac_sq_ema;
     float    live_red_ac_sq_ema;
+    float    live_pi_base_pct;
+    float    live_r_base;
     float    live_acc_enmo_ema_g;
     float    live_acc_dyn_ema_g;  /**< 3-axis HPF dynamic acceleration EMA (g) */
     uint32_t live_ppg_samples;
@@ -158,6 +166,7 @@ typedef struct {
 
     float    live_spec_hr;
     float    live_spec_conf;
+    float    live_spec_psr;
     float    live_red_ir_coh;
     float    live_spec_spo2;
     float    live_spec_r_val;
@@ -166,6 +175,7 @@ typedef struct {
     float    live_hr_jump_cand;
     uint8_t  live_hr_hold_ticks;
     uint8_t  live_hr_jump_cnt;
+    uint16_t live_hr_lock_ticks;
     float    live_hr_avg_ring[KX_DSP_HR_AVG_WINDOW];
     uint8_t  live_hr_avg_head;
     uint8_t  live_hr_avg_count;
@@ -181,6 +191,52 @@ typedef struct {
 
     /* Artifact / Operational flags */
     bool buzzer_active;
+
+#ifdef KX_DSP_ENABLE_TRACE
+#define KX_DSP_TRACE_SPEC_BINS 124U
+#define KX_DSP_TRACE_BPM_MIN   36U
+    /* Compile-time optional stage trace (0 bytes RAM / 0 CPU overhead on ESP32 when undefined) */
+    struct {
+        float    ir_raw;
+        float    red_raw;
+        float    ir_dc_ema;
+        float    ir_dc_slow;
+        float    red_dc_ema;
+        float    ir_raw_ac;       /**< Step 1: After DC baseline subtraction */
+        float    red_raw_ac;
+        float    ir_hp;           /**< Step 2: After 4th-order HPF (0.60 Hz) */
+        float    red_hp;
+        float    ir_bp;           /**< Step 3: After 4th-order LPF (3.50 Hz) bandpass */
+        float    red_bp;
+        float    ir_ring_in;      /**< Step 4: Value pushed into 5s spectral ring (0 when blanked) */
+        float    red_ring_in;
+        float    peak_thresh;     /**< Step 5: Adaptive time-domain peak threshold */
+        uint8_t  peak_event;      /**< 0=none, 1=accepted_systolic_beat, 2=blocked_refractory_peak */
+        bool     blanked;         /**< True when saturation or optical-leak blanked spectral input */
+        bool     optical_unstable;
+        bool     saturated;
+        bool     spec_updated;    /**< True on samples where update_spectral_hr_spo2() ran */
+    } trace_sample;
+
+    struct {
+        uint16_t window_n;
+        float    p_ir[KX_DSP_TRACE_SPEC_BINS];           /**< Step 6a: IR-only Goertzel power */
+        float    p_cross_raw[KX_DSP_TRACE_SPEC_BINS];    /**< Step 6b: Red*IR cross-spectrum BEFORE ACC mask */
+        float    p_acc[KX_DSP_TRACE_SPEC_BINS];          /**< Step 6c: 3-axis ACC motion spectrum */
+        float    p_cross_masked[KX_DSP_TRACE_SPEC_BINS]; /**< Step 6d: Cross-spectrum AFTER ACC mask */
+        float    cohs[KX_DSP_TRACE_SPEC_BINS];           /**< Red-IR phase coherence per BPM bin */
+        float    exact_bpm;
+        float    psr;
+        float    conf;
+        float    coh;
+        float    acc_rms_g;
+        bool     acc_mask_active;
+        bool     good_hr_obs;
+        uint16_t best_bpm;
+        uint16_t second_bpm;      /**< Strongest non-harmonic competing peak BPM (0 if none) */
+    } trace_spec;
+    bool trace_spec_valid;
+#endif
 } kx_dsp_epoch_ctx_t;
 
 void kx_dsp_epoch_init(kx_dsp_epoch_ctx_t *ctx);
@@ -195,6 +251,9 @@ void kx_dsp_feed_acc(kx_dsp_epoch_ctx_t *ctx, float ax_g, float ay_g, float az_g
 /** Feed one PPG Red+IR sample (50 Hz, raw ADC counts). Skipped & flagged if buzzer_blanked=true. */
 void kx_dsp_feed_ppg(kx_dsp_epoch_ctx_t *ctx, uint32_t red, uint32_t ir,
                      bool buzzer_blanked);
+
+/** Flag MAX30102 hardware ALC_OVF (Ambient Light Cancellation Overflow) to freeze HR/SpO2 updates. */
+void kx_dsp_flag_ambient_ovf(kx_dsp_epoch_ctx_t *ctx);
 
 /** Feed latest TMP117 skin temperature sample (degC). */
 void kx_dsp_feed_temp(kx_dsp_epoch_ctx_t *ctx, float temp_c);

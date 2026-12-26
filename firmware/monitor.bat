@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-set "PORT=COM9"
+set "PORT=COM12"
 set "ACTION=monitor"
 
 if /i "%~1"=="build" (

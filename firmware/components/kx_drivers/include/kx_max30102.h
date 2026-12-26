@@ -21,8 +21,16 @@ esp_err_t kx_max30102_config_sleep_fifo(uint8_t led_red_pa, uint8_t led_ir_pa);
 esp_err_t kx_max30102_set_led_pa(uint8_t led_red_pa, uint8_t led_ir_pa);
 /** Put MAX30102 into hardware shutdown (~0.7 uA) or wake it up */
 esp_err_t kx_max30102_set_shutdown(bool enable);
+/**
+ * @brief Ultra-low-duty IR-only proximity probe (~20 ms, Red LED OFF -> ~0.02 mW avg @ 0.5 Hz)
+ *        for wrist-contact detection during thermally isolated BODY TEMP mode.
+ *        Always leaves MAX30102 in hardware shutdown (~0.7 uA) before returning.
+ */
+esp_err_t kx_max30102_probe_ir_wearing(uint8_t ir_led_pa, uint32_t *out_ir_raw);
 /** Burst-read available Red+IR samples from FIFO */
 esp_err_t kx_max30102_read_fifo(kx_ppg_sample_t *out, uint16_t max_samples, uint16_t *out_count);
+/** Returns true if the most recent FIFO read observed MAX30102 ALC_OVF (Ambient Light Overflow) */
+bool kx_max30102_last_alc_ovf(void);
 
 #ifdef __cplusplus
 }
